@@ -13,8 +13,8 @@ EV={'badge':'CHALLENGE','priority':'HIGH','purpose':'APPROPRIATE_FOR_ALL_USERS',
     'publishStart':'2026-12-04T09:00:00Z','eventStart':'2026-12-05T06:00:00Z','eventEnd':'2027-01-04T20:00:00Z'}
 LOC={
  'tr':('3 Saniye Meydan Okuması','Her gün 3 pozisyon, karar için 3 saniye','Herkes aynı 3 pozisyonu görüyor. Görüntü temas anında donuyor: 3 saniyede karar ver, skorunu paylaş, serini koru.'),
- 'en-US':('3 Seconds Challenge','3 incidents a day, 3 seconds to decide','Everyone gets the same 3 incidents. The replay freezes on contact: decide in 3 seconds, share your score, keep your streak.'),
- 'en-GB':('3 Seconds Challenge','3 incidents a day, 3 seconds to decide','Everyone gets the same 3 incidents. The replay freezes on contact: decide in 3 seconds, share your score, keep your streak.'),
+ 'en-US':('3 Seconds Challenge','3 incidents a day, 3 seconds to decide','Everyone gets the same 3 incidents. The replay freezes on contact: decide in 3 seconds and share your score.'),
+ 'en-GB':('3 Seconds Challenge','3 incidents a day, 3 seconds to decide','Everyone gets the same 3 incidents. The replay freezes on contact: decide in 3 seconds and share your score.'),
  'de-DE':('3-Sekunden-Challenge','Täglich 3 Szenen, 3 Sekunden zum Entscheiden','Alle sehen dieselben 3 Szenen. Das Bild friert beim Kontakt ein: Entscheide in 3 Sekunden und teile dein Ergebnis.'),
  'es-ES':('Reto 3 Segundos','3 jugadas al día, 3 segundos para decidir','Todos ven las mismas 3 jugadas. La imagen se congela en el contacto: decide en 3 segundos y comparte tu resultado.'),
  'es-MX':('Reto 3 Segundos','3 jugadas al día, 3 segundos para decidir','Todos ven las mismas 3 jugadas. La imagen se congela en el contacto: decide en 3 segundos y comparte tu resultado.')}
