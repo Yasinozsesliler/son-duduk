@@ -8968,7 +8968,7 @@ function wdDraw(){
 
 // ---------- ana sayfa satırı ve bağlantılar ----------
 function modesHubRow(){ if(!S) return ''; return `<div class="t-modes">${bzHubBtn()}${vrHubBtn()}${wdHubBtn()}</div>`; }
-function modesBind(){ const a=$('#mdBz'); if(a) a.onclick=bzOpen; const b=$('#mdVr'); if(b) b.onclick=vrOpen; const c=$('#mdWd'); if(c) c.onclick=wdOpen; rtMaybeAsk(); rtSchedule(); }
+function modesBind(){ const a=$('#mdBz'); if(a) a.onclick=bzOpen; const b=$('#mdVr'); if(b) b.onclick=vrOpen; const c=$('#mdWd'); if(c) c.onclick=wdOpen; rtPendingUrl(); rtMaybeAsk(); rtSchedule(); }
 Object.assign(PW_HEAD,{
   var:['VAR odası sınırsız','Günde bir vardiya ücretsiz. Premium ile istediğin kadar vardiya.'],
   dolap:['Özel hakem parçaları','Karbon, Zümrüt ve Pembe formalar, altın krampon ve özel düdük tonları Premium’a dahil.']});
@@ -8994,7 +8994,7 @@ function rtSchedule(force){
     N.notify.perm(false).then(async ok=>{ if(!ok) return; await N.notify.cancel(ids);
       const h=clamp(new Date().getHours(),10,21); const st=bzState(); const k=dayKey(); const streak=(st.last===k||st.last===dayShift(k,-1))?st.streak:0;
       const d1=streak>=2?{title:`🔥 ${streak} günlük serin var`,body:'Bugünün 3 pozisyonu hazır. Seriyi bozma!'}:{title:'Bugünün 3 pozisyonu hazır ⚽',body:'3 pozisyon, 3 saniye. Kaç tanesini bilirsin?'};
-      const list=[{id:RT_IDS.d1,...d1,at:rtAt(1,h)},
+      const list=[{id:RT_IDS.d1,...d1,at:rtAt(1,h),url:'refmania://3saniye'},
         {id:RT_IDS.d3,title:'Kurul maç atamanı yaptı',body:'Bu hafta seni bekleyen maçlar var. Düdük sende.',at:rtAt(3,h)},
         {id:RT_IDS.d7,title:'Menajerin mesaj attı',body:'Hocam nerelerdesin? Yeni teklifler ve pozisyonlar seni bekliyor.',at:rtAt(7,h)}];
       N.notify.schedule(list.filter(Boolean)); });
@@ -9034,6 +9034,12 @@ function rtQuickStart(){
       newCareer(o); TAB='merkez'; render(); window.scrollTo(0,0); firstWhistle(); };
   }catch(e){}
 }
+// derin bağlantı: refmania://3saniye → 3 Saniye, refmania://var → VAR odası
+function rtUrl(u){ try{ const m=String(u||'').toLowerCase(); if(!S){ window.__pendingUrl=u; return; }
+  const go=fn=>setTimeout(()=>{ if(FIRST_W||document.querySelector('.tunnel')){ window.__pendingUrl=u; return; } const md=$('#modal'); if(md&&!md.hidden){ md.hidden=true; md.innerHTML=''; } TAB='merkez'; render(); fn(); },400);
+  if(/3saniye|3sn|challenge|meydan/.test(m)) go(bzOpen); else if(/var/.test(m)) go(vrOpen); }catch(e){} }
+window.onRefmaniaUrl=rtUrl;
+function rtPendingUrl(){ const u=window.__pendingUrl; if(u&&S&&!FIRST_W&&!document.querySelector('.tunnel')){ window.__pendingUrl=null; rtUrl(u); } }
 
 // ---------- boot ----------
 document.body.classList.add('sg');

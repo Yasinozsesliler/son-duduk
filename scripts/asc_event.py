@@ -28,8 +28,10 @@ ev=[e for e in evs if e['attributes'].get('referenceName')==REF]
 terr=[t['id'] for t in call('GET','/territories',params={'limit':200}).get('data',[])]
 print('territories',len(terr))
 sched=[{'territories':terr,'publishStart':EV['publishStart'],'eventStart':EV['eventStart'],'eventEnd':EV['eventEnd']}]
-attrs={'referenceName':REF,'badge':EV['badge'],'priority':EV['priority'],'purpose':EV['purpose'],'primaryLocale':EV['primaryLocale'],'territorySchedules':sched}
-if ev: eid=ev[0]['id']; print('exists',eid,ev[0]['attributes'].get('eventState'))
+attrs={'deepLink':'refmania://3saniye','referenceName':REF,'badge':EV['badge'],'priority':EV['priority'],'purpose':EV['purpose'],'primaryLocale':EV['primaryLocale'],'territorySchedules':sched}
+if ev:
+    eid=ev[0]['id']; print('exists',eid,ev[0]['attributes'].get('eventState'))
+    call('PATCH',f'/appEvents/{eid}',{'data':{'type':'appEvents','id':eid,'attributes':{'deepLink':'refmania://3saniye'}}})
 else:
     r=call('POST','/appEvents',{'data':{'type':'appEvents','attributes':attrs,'relationships':{'app':{'data':{'type':'apps','id':aid}}}}})
     if 'data' not in r:

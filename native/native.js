@@ -7,6 +7,7 @@ import { AdMob, AdmobConsentStatus } from "@capacitor-community/admob";
 import { NativePurchases, PURCHASE_TYPE } from "@capgo/native-purchases";
 import { Purchases, PURCHASES_ARE_COMPLETED_BY_TYPE, STOREKIT_VERSION } from "@revenuecat/purchases-capacitor";
 import { LocalNotifications } from "@capacitor/local-notifications";
+import { App } from "@capacitor/app";
 import { ADS } from "./ads.config.js";
 
 const isNative = Capacitor.isNativePlatform();
@@ -189,7 +190,7 @@ N.notify = {
   async schedule(list) {
     if (!isNative || !list.length) return;
     try {
-      await LocalNotifications.schedule({ notifications: list.map((n) => ({ id: n.id, title: n.title, body: n.body, schedule: { at: new Date(n.at) } })) });
+      await LocalNotifications.schedule({ notifications: list.map((n) => ({ id: n.id, title: n.title, body: n.body, schedule: { at: new Date(n.at) }, extra: n.url ? { url: n.url } : undefined })) });
     } catch (e) {}
   },
   async cancel(ids) {
@@ -197,3 +198,11 @@ N.notify = {
     try { await LocalNotifications.cancel({ notifications: ids.map((id) => ({ id })) }); } catch (e) {}
   },
 };
+
+/* ---------- Derin bağlantı: refmania://3saniye (App Store etkinliği, bildirim dokunuşu) ---------- */
+const openUrl = (u) => { try { if (!u) return; if (typeof window.onRefmaniaUrl === "function") window.onRefmaniaUrl(u); else window.__pendingUrl = u; } catch (e) {} };
+if (isNative) {
+  try { App.addListener("appUrlOpen", (e) => openUrl(e && e.url)); } catch (e) {}
+  try { App.getLaunchUrl().then((r) => { if (r && r.url) openUrl(r.url); }).catch(() => {}); } catch (e) {}
+  try { LocalNotifications.addListener("localNotificationActionPerformed", (a) => openUrl(a && a.notification && a.notification.extra && a.notification.extra.url)); } catch (e) {}
+}
