@@ -44,7 +44,11 @@ for l,(n,s,d) in LOC.items():
         r=call('POST','/appEventLocalizations',{'data':{'type':'appEventLocalizations','attributes':dict(a,locale=l),'relationships':{'appEvent':{'data':{'type':'appEvents','id':eid}}}}})
         if 'data' not in r: continue
         lid=r['data']['id']
-    have=[x['attributes'].get('appEventAssetType') for x in call('GET',f'/appEventLocalizations/{lid}/appEventScreenshots').get('data',[])]
+    have=[]
+    for x in call('GET',f'/appEventLocalizations/{lid}/appEventScreenshots').get('data',[]):
+        st=(x['attributes'].get('assetDeliveryState') or {}).get('state')
+        if st in ('COMPLETE','UPLOAD_COMPLETE'): have.append(x['attributes'].get('appEventAssetType'))
+        else: call('DELETE',f"/appEventScreenshots/{x['id']}"); print('removed stale',l,x['attributes'].get('appEventAssetType'),st)
     for kind,path in IMG.items():
         if kind in have: continue
         data=open(path,'rb').read()
@@ -54,7 +58,9 @@ for l,(n,s,d) in LOC.items():
         for op in r['data']['attributes'].get('uploadOperations',[]):
             chunk=data[op['offset']:op['offset']+op['length']]
             requests.request(op['method'],op['url'],headers={h['name']:h['value'] for h in op.get('requestHeaders',[])},data=chunk)
-        call('PATCH',f'/appEventScreenshots/{sid}',{'data':{'type':'appEventScreenshots','id':sid,'attributes':{'uploaded':True,'sourceFileChecksum':hashlib.md5(data).hexdigest()}}})
+        call('PATCH',f'/appEventScreenshots/{sid}',{'data':{'type':'appEventScreenshots','id':sid,'attributes':{'uploaded':True}}})
         print('uploaded',l,kind)
-time.sleep(10)
+time.sleep(25)
+for L in call('GET',f'/appEvents/{eid}/localizations',params={'limit':50}).get('data',[]):
+    for x in call('GET',f"/appEventLocalizations/{L['id']}/appEventScreenshots").get('data',[]): print('asset',L['attributes']['locale'],x['attributes'].get('appEventAssetType'),(x['attributes'].get('assetDeliveryState') or {}).get('state'))
 e=call('GET',f'/appEvents/{eid}')['data']; print('state',e['attributes'].get('eventState'))
