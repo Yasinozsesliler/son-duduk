@@ -2338,6 +2338,11 @@ body.sg .chip{transform:skewX(-8deg);border-radius:0!important}
 .wd-lk{font-size:11px;color:#a3aec4;display:flex;align-items:center;gap:3px;font-weight:700}
 .wd-pr{color:#f6c62b}
 .vr-help{align-self:flex-start;border-color:rgba(34,211,238,.45)!important;color:#22d3ee!important}
+.rt-ask{text-align:center}.rt-bell{display:flex;justify-content:center;margin:4px 0 10px}.rt-ask .row{justify-content:center}
+.v11-dbl .v11-ad{width:100%;min-height:52px;justify-content:center;background:#ffd60a!important;color:#141000!important;font-weight:900;font-size:16px;border:0!important;animation:dblp 2.4s ease-in-out infinite}
+.v11-dbl .v11-ad:disabled{animation:none;opacity:.6}
+@keyframes dblp{0%,100%{box-shadow:0 0 0 0 rgba(255,214,10,.0)}50%{box-shadow:0 0 0 6px rgba(255,214,10,.25)}}
+#wQuick{margin-left:auto;white-space:nowrap}
 /*MODES-END*/
 
 
@@ -2718,6 +2723,7 @@ function bindStart(){
   $('#wNext').onclick=()=>{ if(CR.step<2){ CR.step++; rerenderStart(); window.scrollTo(0,0); return; }
     const name=(CR.name||'').trim()||rndName(CR.country); SLOT=CR.slot; const o={name,age:CR.age,spec:CR.spec,diff:CR.diff,country:CR.country,look:{...CR.look}}; CR=null;
     newCareer(o); TAB='merkez'; render(); window.scrollTo(0,0); firstWhistle(); };
+  rtQuickStart();
 }
 
 const TEAM = {};
@@ -6724,7 +6730,7 @@ function bindMain(){
   { const gt=document.getElementById('bGoTrain'); if(gt) gt.onclick=()=>{ TAB='merkez'; render(); setTimeout(()=>{ const t=document.getElementById('trainSec'); if(t) t.scrollIntoView({behavior:'smooth'}); },60); }; }
   q('[data-up]').forEach(b=>b.onclick=()=>{ const u=UPGRADES.find(x=>x.id===b.dataset.up); if(S.money>=u.cost){ S.money-=u.cost; tx(u.name,-u.cost,'ekip'); S.upgrades[u.id]=true; toast(u.name+' ekibine katıldı'); save(); render(); } });
   q('[data-eng]').forEach(b=>b.onclick=()=>{ const c=[0,60000,90000,140000][S.english+1]; if(S.money>=c){ S.money-=c; tx('İngilizce kursu · '+ENGLISH[S.english+1],-c,'egitim'); S.english++; toast('İngilizce seviyen: '+ENGLISH[S.english]); save(); render(); } });
-  q('[data-set]').forEach(b=>b.onchange=()=>{ S.settings[b.dataset.set]=b.checked; save(); });
+  q('[data-set]').forEach(b=>b.onchange=()=>{ S.settings[b.dataset.set]=b.checked; save(); }); rtSettingsInject();
   { const cr=$('#set_crowd'); if(cr) cr.onchange=()=>{ S.settings.crowd=+cr.value; save(); crowdNoise('islik',.2); }; }
   const ks=$('#set_kstil'); if(ks) ks.onchange=()=>{ S.settings.kstil=ks.value; save(); };
   const ds=$('#set_dstil'); if(ds) ds.onchange=()=>{ S.settings.dstil=ds.value; save(); whistle(); };
@@ -7200,7 +7206,7 @@ function adBtn(id,label,extra){
 function v11AfterReport(){
   MATCH_N++;
   maybeStartWelcome();
-  if(isPremium()||hourActive()||!adsOn()||!S||S.totals.matches<3) return;
+  if(isPremium()||hourActive()||!adsOn()||!S||S.totals.matches<3||rtAdsGrace()) return;
   if(MATCH_N%2!==0 || Date.now()-LAST_INT<150000) return;
   LAST_INT=Date.now();
   setTimeout(async()=>{ let ok=false; try{ ok=await NV().interstitial(); }catch(e){} if(ok) noteInterstitialShown(); },350);
@@ -7324,7 +7330,7 @@ function goodOffer(reason){
 // En az 5 maç, 60 günde bir, yılda en fazla 3 (Apple da yılda 3 ile sınırlar).
 const REVIEW_KEY='refmania_puan';
 let RV=lsJ(REVIEW_KEY,{last:0,n:[]}), PENDING_REVIEW=false;
-function reviewMoment(){ try{ if(!S||S.totals.matches<5) return; const now=Date.now(); if(now-(RV.last||0)<60*DAY1) return; if((RV.n||[]).filter(t=>now-t<365*DAY1).length>=3) return; PENDING_REVIEW=true; }catch(e){} }
+function reviewMoment(){ try{ if(!S||S.totals.matches<3) return; const now=Date.now(); if(now-(RV.last||0)<60*DAY1) return; if((RV.n||[]).filter(t=>now-t<365*DAY1).length>=3) return; PENDING_REVIEW=true; }catch(e){} }
 function flushReview(){
   if(!PENDING_REVIEW||!S||TAB!=='merkez') return;
   PENDING_REVIEW=false; if(PENDING_OFFER) return;
@@ -8763,7 +8769,7 @@ function bzFinish(){
     st.streak=(prevLast===dayShift(D.k,-1))?st.streak+1:(prevLast===D.k?st.streak:1);
     st.last=D.k; st.best=Math.max(st.best,st.streak); st.played++; st.pts+=s; bzSave(st);
     if(S&&s>0){ const pay=s*1200*(1+(S.tier||0)); S.money+=pay; if(typeof tx==='function') tx('3 Saniye',pay,'odul'); S.attrs.kural=clamp(S.attrs.kural+.07*s*(S.growth||1),0,99); save(); gain=`+${moneyShort(pay)} · Kural bilgisi +${(.07*s).toFixed(2)}`; }
-    if(s===3) setTimeout(()=>confettiBurst(70),250);
+    if(s===3){ setTimeout(()=>confettiBurst(70),250); reviewMoment(); }
     if([7,14,30].includes(st.streak)) goodOffer('seri');
   }
   D.gain=gain; bzResultUI();
@@ -8874,7 +8880,7 @@ function vrFinish(){
   const pay=Math.round(score*500*(1+(S.tier||0))); if(pay){ S.money+=pay; if(typeof tx==='function') tx('VAR odası',pay,'odul'); }
   S.attrs.kural=clamp(S.attrs.kural+.04*score*(S.growth||1),0,99);
   if(S.kurul) S.kurul.trust=clamp(S.kurul.trust+(score>=8?1.5:score<=4?-1:0),0,100);
-  save(); if(score>=9) setTimeout(()=>confettiBurst(70),250);
+  save(); if(score>=9) setTimeout(()=>confettiBurst(70),250); if(score>=8) reviewMoment();
   const grade=score>=9?'Elit VAR':score>=7?'Güvenilir VAR':score>=5?'Gelişiyorsun':'Zor vardiya';
   const marks=VRS.res.map(r=>r.pts===2?'🟩':r.pts?'🟨':'🟥').join('');
   openModal(head('VAR odası · Vardiya bitti',grade,`<button class="btn sm" id="vrX">Kapat</button>`)+`<div class="sh-body">
@@ -8962,11 +8968,72 @@ function wdDraw(){
 
 // ---------- ana sayfa satırı ve bağlantılar ----------
 function modesHubRow(){ if(!S) return ''; return `<div class="t-modes">${bzHubBtn()}${vrHubBtn()}${wdHubBtn()}</div>`; }
-function modesBind(){ const a=$('#mdBz'); if(a) a.onclick=bzOpen; const b=$('#mdVr'); if(b) b.onclick=vrOpen; const c=$('#mdWd'); if(c) c.onclick=wdOpen; }
+function modesBind(){ const a=$('#mdBz'); if(a) a.onclick=bzOpen; const b=$('#mdVr'); if(b) b.onclick=vrOpen; const c=$('#mdWd'); if(c) c.onclick=wdOpen; rtMaybeAsk(); rtSchedule(); }
 Object.assign(PW_HEAD,{
   var:['VAR odası sınırsız','Günde bir vardiya ücretsiz. Premium ile istediğin kadar vardiya.'],
   dolap:['Özel hakem parçaları','Karbon, Zümrüt ve Pembe formalar, altın krampon ve özel düdük tonları Premium’a dahil.']});
 PERKS_PREM.splice(1,0,['vr','VAR odası sınırsız','İstediğin kadar VAR vardiyası; ücretsiz oyuncuya günde bir.'],['shirt','Özel hakem dolabı','3 Premium forma, altın krampon ve 2 düdük tonu.']);
+
+// =========================================================
+//   OYUNCUYU TUTMA: günlük hatırlatma, ilk günlerde geçiş reklamı yok, hızlı başla
+// =========================================================
+const RT_IDS={d1:7101,d3:7102,d7:7103};
+const RT_FIRST_KEY='refmania_ilk';
+function rtFirstSeen(){ let v=+localStorage.getItem(RT_FIRST_KEY)||0; if(!v){ v=Date.now(); lsSet(RT_FIRST_KEY,String(v)); } return v; }
+rtFirstSeen();
+// ilk 3 gün ve ilk 8 maç geçiş reklamı yok
+function rtAdsGrace(){ return !S||S.totals.matches<8||Date.now()-rtFirstSeen()<3*DAY1; }
+let RT_LAST=0;
+function rtAt(days,h){ const d=new Date(); d.setDate(d.getDate()+days); d.setHours(h,Math.floor(Math.random()*25)+5,0,0); return d.getTime(); }
+function rtSchedule(force){
+  try{
+    const N=NV(); if(!N||!N.notify||!N.isNative||!S) return;
+    if(!force&&Date.now()-RT_LAST<60000) return; RT_LAST=Date.now();
+    const ids=Object.values(RT_IDS);
+    if(S.settings.rem===false||S.settings.remAsked!=='yes'){ N.notify.cancel(ids); return; }
+    N.notify.perm(false).then(async ok=>{ if(!ok) return; await N.notify.cancel(ids);
+      const h=clamp(new Date().getHours(),10,21); const st=bzState(); const k=dayKey(); const streak=(st.last===k||st.last===dayShift(k,-1))?st.streak:0;
+      const d1=streak>=2?{title:`🔥 ${streak} günlük serin var`,body:'Bugünün 3 pozisyonu hazır. Seriyi bozma!'}:{title:'Bugünün 3 pozisyonu hazır ⚽',body:'3 pozisyon, 3 saniye. Kaç tanesini bilirsin?'};
+      const list=[{id:RT_IDS.d1,...d1,at:rtAt(1,h)},
+        {id:RT_IDS.d3,title:'Kurul maç atamanı yaptı',body:'Bu hafta seni bekleyen maçlar var. Düdük sende.',at:rtAt(3,h)},
+        {id:RT_IDS.d7,title:'Menajerin mesaj attı',body:'Hocam nerelerdesin? Yeni teklifler ve pozisyonlar seni bekliyor.',at:rtAt(7,h)}];
+      N.notify.schedule(list.filter(Boolean)); });
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') rtSchedule(true); });
+// izin: ilk maç bittikten sonra, ana sayfada, başka pencere yokken bir kez sor
+function rtMaybeAsk(){
+  try{
+    const N=NV(); if(!N||!N.notify||!N.isNative||!S) return;
+    if(S.settings.remAsked==='yes'||S.settings.remAsked==='no') return;
+    if(S.totals.matches<1) return;
+    if(S.settings.remAsked==='later'&&Date.now()-(S.settings.remAt||0)<3*DAY1) return;
+    setTimeout(()=>{ const m=$('#modal'); if(!m||!m.hidden||PENDING_OFFER||PENDING_REVIEW||TAB!=='merkez'||!S) return;
+      openModal(head('Hatırlatma','Pozisyonlar hazır olunca haber verelim mi?','')+`<div class="sh-body rt-ask">
+        <div class="rt-bell">${v11g('whistle','#ffd60a',44)}</div>
+        <p>Her gün yeni <b>3 Saniye</b> pozisyonları ve maç atamaları geliyor. Günde en fazla bir kısa hatırlatma gönderelim; serin bozulmasın.</p>
+        <div class="row"><button class="btn primary" id="rtYes">Evet, haber ver</button><button class="btn" id="rtNo">Şimdi değil</button></div>
+        <p class="muted" style="font-size:13px">İstediğin zaman Ayarlar'dan kapatabilirsin.</p></div>`,true);
+      $('#rtYes').onclick=()=>{ S.settings.remAsked='yes'; S.settings.rem=true; save(); modalX(); N.notify.perm(true).then(ok=>{ if(ok){ toast('Tamam, haber vereceğiz'); rtSchedule(true); } }); };
+      $('#rtNo').onclick=()=>{ S.settings.remAsked=S.settings.remAsked==='later'?'no':'later'; S.settings.remAt=Date.now(); save(); modalX(); };
+    },1600);
+  }catch(e){}
+}
+// Ayarlar'a "Günlük hatırlatma" satırı
+function rtSettingsInject(){
+  try{ const N=NV(); if(!N||!N.isNative||!S||$('#set_rem')) return; const ref=$('#set_ntf')||$('#set_feedback'); if(!ref) return; const row=ref.closest('label'); if(!row) return;
+    row.insertAdjacentHTML('afterend',`<label class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0"><span><b>Günlük hatırlatma</b><br><span class="muted" style="font-size:13px">Yeni pozisyonlar ve maç atamaları için günde en fazla bir bildirim.</span></span><input type="checkbox" id="set_rem" ${S.settings.rem!==false&&S.settings.remAsked==='yes'?'checked':''} style="width:22px;height:22px"></label>`);
+    $('#set_rem').onchange=e=>{ const on=e.target.checked; S.settings.rem=on; if(on) S.settings.remAsked='yes'; save(); if(on) N.notify.perm(true).then(()=>rtSchedule(true)); else rtSchedule(true); };
+  }catch(e){}
+}
+// kariyer sihirbazı: ilk adımda "Hızlı başla"
+function rtQuickStart(){
+  try{ if(!CR||CR.step!==0||$('#wQuick')) return; const nx=$('#wNext'); if(!nx) return;
+    nx.insertAdjacentHTML('beforebegin',`<button class="btn lg" id="wQuick">Hızlı başla ⚡</button>`);
+    $('#wQuick').onclick=()=>{ const c=CR; const name=(c.name||'').trim()||rndName(c.country); SLOT=c.slot; const o={name,age:c.age,spec:c.spec,diff:c.diff,country:c.country,look:{...c.look}}; CR=null;
+      newCareer(o); TAB='merkez'; render(); window.scrollTo(0,0); firstWhistle(); };
+  }catch(e){}
+}
 
 // ---------- boot ----------
 document.body.classList.add('sg');
