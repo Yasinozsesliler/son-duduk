@@ -51,5 +51,11 @@ if cmd=='submit':
     if not items:
         r=call('POST','/reviewSubmissionItems',{'data':{'type':'reviewSubmissionItems','relationships':{'reviewSubmission':{'data':{'type':'reviewSubmissions','id':sid}},'appStoreVersion':{'data':{'type':'appStoreVersions','id':vid}}}}})
         print('item',json.dumps(r)[:1500])
+    # hazır uygulama içi etkinlikleri aynı incelemeye ekle
+    have={(i.get('relationships',{}).get('appEvent',{}).get('data') or {}).get('id') for i in call('GET',f'/reviewSubmissions/{sid}/items',params={'include':'appEvent'}).get('data',[])}
+    for e in call('GET',f'/apps/{aid}/appEvents',params={'limit':50}).get('data',[]):
+        if e['attributes'].get('eventState') in ('DRAFT','READY_FOR_REVIEW','REJECTED') and e['id'] not in have:
+            r=call('POST','/reviewSubmissionItems',{'data':{'type':'reviewSubmissionItems','relationships':{'reviewSubmission':{'data':{'type':'reviewSubmissions','id':sid}},'appEvent':{'data':{'type':'appEvents','id':e['id']}}}}})
+            print('event item',e['attributes'].get('referenceName'),json.dumps(r)[:600])
     r=call('PATCH',f'/reviewSubmissions/{sid}',{'data':{'type':'reviewSubmissions','id':sid,'attributes':{'submitted':True}}})
     print('submitted', json.dumps(r.get('data',{}).get('attributes',{})))
