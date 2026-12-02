@@ -1,8 +1,6 @@
-Ein Update nach eurem Feedback
-• Mehr Zeit zum Entscheiden: 30 Sek. auf Normal und 38 Sek. auf Leicht, oder schalte in den Einstellungen „Ohne Zeitlimit entscheiden“ ein.
-• Live-Note: Deine Note bleibt das ganze Spiel über sichtbar und steigt oder fällt mit jeder Entscheidung.
-• Klarere Nachspielzeit: Die verlorene Zeit wird während des Spiels gezählt, die Tafel zeigt die Summe.
-• Klareres Spielfeld: Die TV-Kamera ist näher dran, die Spieler haben Ringe in Teamfarbe.
-• Dein Assistent warnt dich: In Spielen ohne VAR meldet er sich bei einem schweren Fehler über Funk, und du kannst dir die Wiederholung nochmal ansehen.
-• Druck von den Rängen: In hitzigen Momenten und nach Fehlentscheidungen wird gepfiffen. Publikum in den Einstellungen leiser stellen oder ausschalten.
-• Weg nach Europa: Ein Fortschrittsbalken auf dem Startbildschirm zeigt, wie nah du der europäischen Bühne bist und was als Nächstes kommt.
+Neu: Erinnerungen und ein flüssigerer Start
+• Tägliche Erinnerung: eine kurze Mitteilung, wenn deine 3-Sekunden-Szenen und Ansetzungen bereit sind, damit deine Serie hält. In den Einstellungen ein- und ausschaltbar.
+• Werbefreier Start: Neue Schiris sehen in den ersten 3 Tagen und 8 Spielen keine Werbung zwischen den Spielen.
+• Schnellstart: Mit einem Tippen bei der Karriere-Erstellung direkt auf den Platz.
+• Prämie nach dem Spiel: Die Option, dein Honorar zu verdoppeln, ist besser sichtbar.
+• Kleine Korrekturen und Verbesserungen.

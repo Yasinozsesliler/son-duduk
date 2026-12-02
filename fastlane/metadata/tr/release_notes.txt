@@ -1,8 +1,6 @@
-Oyuncu yorumlarıyla gelen güncelleme
-• Karar süresi uzadı: Normal 30 sn, Kolay 38 sn. İstersen Ayarlar'dan "Süresiz karar" seçeneğini aç.
-• Canlı maç puanı: Puanın maç boyunca ekranda; her kararda yükselip düştüğünü anında görürsün.
-• Uzatma artık net: Kaybedilen süre maç boyunca sayılıyor, tabelada toplamı görüyorsun.
-• Daha net saha: Yayın kamerası yakınlaştı, oyuncuların altında takım renginde halkalar var.
-• Yardımcı hakem seni uyarıyor: VAR'ın olmadığı maçlarda kritik bir hatada telsizden "Hocam, emin misin?" diyor, tekrara bir daha bakabiliyorsun.
-• Tribün baskısı: Gergin anlarda ve hatalı kararlarda ıslıklar yükseliyor. Seyirci sesini Ayarlar'dan kısabilir ya da kapatabilirsin.
-• Avrupa yolu: Ana ekranda Avrupa sahnelerine ne kadar yaklaştığını ve sıradaki hedefini gösteren bir ilerleme çubuğu var.
+Yeni: hatırlatmalar ve daha akıcı ilk günler
+• Günlük hatırlatma: 3 Saniye pozisyonları ve maç atamaların hazır olunca kısa bir bildirim gelir; serin bozulmaz. Ayarlar'dan açıp kapatabilirsin.
+• İlk günler reklamsız: Yeni başlayanlar ilk 3 gün ve ilk 8 maçta maç arası reklam görmez.
+• Hızlı başla: Kariyer oluştururken tek dokunuşla sahaya çık.
+• Maç sonu ödülü: Ücretini 2 katına çıkarma seçeneği artık daha görünür.
+• Küçük düzeltmeler ve iyileştirmeler.

@@ -1,8 +1,6 @@
-Una actualización hecha con vuestros comentarios
-• Más tiempo para decidir: 30 s en Normal y 38 s en Fácil, o activa «Decisiones sin tiempo» en Ajustes.
-• Nota en directo: tu nota se ve durante todo el partido y sube o baja con cada decisión.
-• Descuento más claro: el tiempo perdido se cuenta durante el partido y el cartel muestra el total.
-• Campo más claro: la cámara de TV está más cerca y los jugadores llevan aros del color de su equipo.
-• Tu asistente te avisa: en partidos sin VAR, te avisa por radio ante un error grave y puedes volver a ver la repetición.
-• Presión de la grada: los silbidos suben en los momentos tensos y tras un error. Baja o quita el sonido del público en Ajustes.
-• Camino a Europa: una barra de progreso en la pantalla de inicio muestra lo cerca que estás de Europa y tu siguiente objetivo.
+Novedades: recordatorios y unos primeros días más fluidos
+• Recordatorio diario: una notificación breve cuando estén listas tus jugadas de 3 Segundos y tus designaciones, para no perder la racha. Actívalo o desactívalo en Ajustes.
+• Comienzo sin anuncios: los árbitros nuevos no ven anuncios entre partidos durante sus primeros 3 días y 8 partidos.
+• Inicio rápido: salta al campo con un toque al crear tu carrera.
+• Premio tras el partido: la opción de duplicar tus honorarios se ve mejor.
+• Pequeñas correcciones y mejoras.
