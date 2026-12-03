@@ -5358,6 +5358,8 @@ function drawFig(ctx,c,a){
   // ---- volumetric render: lit capsules, elliptic-section torso, sphere head ----
   const LS=[-.48,-.88]; // screen-space key light (floodlights, upper left)
   const skin=a.skin||'#e0b08a', kit=a.kit;
+  const TRIM=kit.trim||(a.num==null?(lum(kit.shirt)<.2?'#5d636d':shadeHex(kit.shirt,.6)):Math.abs(lum(kit.shirt)-lum(kit.shorts||kit.shirt))>.28?kit.shorts:(lum(kit.shirt)>.55?shadeHex(kit.shirt,.42):'#eef1f4'));
+  const DET=sc>15&&fall<.5;
   // contact shadow projected on the turf
   { const r0=.38+fall*.55, cx=a.x+up[0]*.45, cy=a.y+up[1]*.45; ctx.fillStyle='rgba(0,0,0,.3)'; ctx.beginPath(); for(let i=0;i<=16;i++){ const t=i/16*Math.PI*2; const q=P(c,[cx+Math.cos(t)*r0+fx*Math.cos(t)*fall*.4,cy+Math.sin(t)*r0*.85+fy*Math.cos(t)*fall*.4,0]); if(!q) break; i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]); } ctx.fill(); }
   if(a.hl){ ctx.save(); ctx.globalAlpha=.75; groundRing(ctx,c,a.x,a.y,.62,'rgba(255,255,255,.8)',null,false); ctx.restore(); }
@@ -5395,19 +5397,36 @@ function drawFig(ctx,c,a){
   const leg=(s,dim)=>{ const h=S2['h'+s], k=S2['k'+s], f=S2['f'+s];
     cap(h,k,.088,.062,skin,dim);                                   // thigh
     const ks=mixP(k,f,.1); cap(ks,f,.06,.042,kit.socks,dim);          // sock over shin guard, knee left bare
-    cap(ks,mixP(k,f,.17),.061,.058,shadeHex(kit.socks,.86),dim);     // thin sock band
+    cap(mixP(k,f,.1),mixP(k,f,.16),.056,.055,DET&&a.num!=null?TRIM:shadeHex(kit.socks,.86),dim);     // sock top band
+    cap(mixP(k,f,.2),mixP(k,f,.55),.06,.048,kit.socks,dim);   // calf
     boot(s,dim); };
   const arm=(s,dim)=>{ const sh=S2['s'+s], el=S2['e'+s], wr=S2['w'+s], hn=S2['n'+s];
     cap(mixP(sh,el,.4),el,.058,.049,skin,dim);             // bicep below the sleeve
     cap(el,wr,.049,.036,skin,dim);                           // forearm
     cap(wr,hn,.042,.039,shadeHex(skin,.95),dim);            // hand
-    cap(sh,mixP(sh,el,.48),.066,.062,kit.shirt,dim); };      // deltoid + short sleeve, drawn last so it overlaps the arm
+    cap(sh,mixP(sh,el,.48),.066,.062,kit.shirt,dim);       // deltoid + short sleeve, drawn last so it overlaps the arm
+    if(DET) cap(mixP(sh,el,.42),mixP(sh,el,.48),.062,.06,TRIM,dim); };   // sleeve cuff
   const cf=V3.norm([c.f[0],c.f[1],0]); const back=fx*cf[0]+fy*cf[1];
   const farL=S2.sL[2]>S2.sR[2], F=farL?'L':'R', N=farL?'R':'L';
   leg(F,true); leg(N,false); arm(F,true);
   solid([...ring(hipH-.22,.178,.11,lw,10),...ring(hipH+.04,.168,.108,lw,10)],kit.shorts);
   solid([...ring(hipH+.02,.155,.1,lw,12),...ring(hipH+.3,.182,.118,lc,12),...ring(hipH+.43,.19,.108,ls,12),...ring(hipH+.53,.14,.08,ls,10),...ring(hipH+.575,.075,.06,lean*.97,10),...delt('L'),...delt('R')],kit.shirt);
   { const nk=P(c,at(hipH+.555,0,lean*.97+.05)); if(nk&&back<.2){ ctx.fillStyle=shadeHex(kit.shirt,.7); ctx.beginPath(); ctx.ellipse(nk[0],nk[1],.06*sc,.03*sc,0,0,Math.PI*2); ctx.fill(); } } // collar
+  if(DET){ const toC=V3.sub(c.pos,[a.x,a.y,1.2]); ctx.lineCap='round';
+    // V yaka (önden) ya da yaka bandı (arkadan)
+    if(back<.15){ const fz=lean*.97+.07, v1=P(c,at(hipH+.565,.062,fz)), v0=P(c,at(hipH+.49,0,lean*.9+.115)), v2=P(c,at(hipH+.565,-.062,fz));
+      if(v1&&v0&&v2){ ctx.strokeStyle=TRIM; ctx.lineWidth=Math.max(c.dpr,.02*sc); ctx.beginPath(); ctx.moveTo(v1[0],v1[1]); ctx.lineTo(v0[0],v0[1]); ctx.lineTo(v2[0],v2[1]); ctx.stroke(); } }
+    else { const b1=P(c,at(hipH+.56,.06,lean*.97-.04)), b2=P(c,at(hipH+.565,0,lean*.97-.07)), b3=P(c,at(hipH+.56,-.06,lean*.97-.04)); if(b1&&b2&&b3){ ctx.strokeStyle=TRIM; ctx.lineWidth=Math.max(c.dpr,.024*sc); ctx.beginPath(); ctx.moveTo(b1[0],b1[1]); ctx.quadraticCurveTo(b2[0],b2[1],b3[0],b3[1]); ctx.stroke(); } }
+    // yan panel şeridi (kameraya bakan böğürde) ve şort yan şeridi
+    [1,-1].forEach(sg=>{ if((px*sg*toC[0]+py*sg*toC[1])<=0) return; const sd=Math.abs(back)<.75;
+      if(!sd) return; const t1=P(c,at(hipH+.44,.182*sg,ls)), t2=P(c,at(hipH+.06,.158*sg,lw)), s1=P(c,at(hipH+.02,.172*sg,lw)), s2=P(c,at(hipH-.2,.176*sg,lw));
+      ctx.strokeStyle=TRIM; ctx.globalAlpha=.9; ctx.lineWidth=Math.max(c.dpr,.03*sc); if(t1&&t2){ ctx.beginPath(); ctx.moveTo(t1[0],t1[1]); ctx.lineTo(t2[0],t2[1]); ctx.stroke(); }
+      ctx.strokeStyle=lum(kit.shorts)>.55?shadeHex(kit.shorts,.45):'rgba(255,255,255,.85)'; ctx.lineWidth=Math.max(c.dpr,.022*sc); if(s1&&s2){ ctx.beginPath(); ctx.moveTo(s1[0],s1[1]); ctx.lineTo(s2[0],s2[1]); ctx.stroke(); } ctx.globalAlpha=1; });
+    // göğüs arması ve sponsor bandı (önden, yalnız oyuncular)
+    if(a.num!=null&&back<-.25&&sc>22){ const cp=P(c,at(hipH+.43,.078,lean*.6+.128)); if(cp){ const r=Math.max(1.2*c.dpr,.03*sc); ctx.fillStyle=TRIM; ctx.beginPath(); ctx.arc(cp[0],cp[1],r,0,Math.PI*2); ctx.fill(); ctx.fillStyle=shadeHex(kit.shirt,.75); ctx.beginPath(); ctx.arc(cp[0],cp[1],r*.62,0,Math.PI*2); ctx.fill(); }
+      const q1=P(c,at(hipH+.24,.085,lean*.5+.13)), q2=P(c,at(hipH+.24,-.085,lean*.5+.13)), q3=P(c,at(hipH+.2,-.085,lean*.45+.13)), q4=P(c,at(hipH+.2,.085,lean*.45+.13));
+      if(q1&&q2&&q3&&q4){ ctx.fillStyle=lum(kit.shirt)>.55?'rgba(20,26,38,.55)':'rgba(255,255,255,.62)'; ctx.beginPath(); ctx.moveTo(q1[0],q1[1]); ctx.lineTo(q2[0],q2[1]); ctx.lineTo(q3[0],q3[1]); ctx.lineTo(q4[0],q4[1]); ctx.closePath(); ctx.fill(); } }
+    ctx.lineCap='butt'; }
   // shirt number: printed on the fabric, perspective-correct, big on the back / small on the chest
   const vis=clamp((Math.abs(back)-.18)/.4,0,1);
   if(a.num!=null && sc>9 && fall<.45 && vis>0){ const isBack=back>0, hN=isBack?.25:.1, yN=isBack?hipH+.29:hipH+.36;
@@ -5426,7 +5445,12 @@ function drawFig(ctx,c,a){
     const side=Math.abs(back); if(side>.35){ ctx.fillStyle=shadeHex(skin,.88); [-1,1].forEach(sg=>{ ctx.beginPath(); ctx.ellipse(h0[0]+sg*hr*.97,h0[1]+hr*.1,hr*.16,hr*.24,0,0,Math.PI*2); ctx.fill(); }); }
     ctx.fillStyle=hc; ctx.save(); ctx.beginPath(); ctx.arc(h0[0],h0[1]-hr*.02,hr*1.05,0,Math.PI*2); ctx.clip();
     const tb=(back+1)/2, fs=P(c,at(hipH+.75,0,lean*1.12+headF+.2)); let shx=0; if(fs){ const dx=fs[0]-h0[0]; shx=-clamp(dx/hr,-1,1)*hr*.32*(1-Math.abs(back)); }
-    const cy=h0[1]-hr*(1.0-.6*tb); ctx.beginPath(); ctx.ellipse(h0[0]+shx,cy,hr*1.1,hr*(.72+.3*tb),0,0,Math.PI*2); ctx.fill(); ctx.restore();
+    const HS=a.hs!=null?a.hs:(((a.num||0)*7+Math.round((a.sz||1)*997)+(hc.charCodeAt(2)||0))%4);
+    const cy=h0[1]-hr*(1.0-.6*tb); if(HS===1) ctx.globalAlpha=.62; ctx.beginPath(); ctx.ellipse(h0[0]+shx,cy+(HS===1?hr*.08:0),hr*1.1,hr*(.72+.3*tb)*(HS===1?.9:1),0,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
+    ctx.restore();
+    if(HS===2&&sc>20){ ctx.fillStyle=hc; ctx.beginPath(); ctx.ellipse(h0[0]+shx*.6,h0[1]-hr*.92,hr*.62,hr*.3,0,0,Math.PI*2); ctx.fill(); }
+    if(HS===3&&sc>20){ ctx.fillStyle=hc; for(let i=-2;i<=2;i++){ ctx.beginPath(); ctx.arc(h0[0]+shx*.5+i*hr*.36,h0[1]-hr*(.86-Math.abs(i)*.12),hr*.27,0,Math.PI*2); ctx.fill(); } }
+    if(sc>20){ ctx.fillStyle='rgba(255,255,255,.18)'; ctx.beginPath(); ctx.ellipse(h0[0]+LS[0]*hr*.4,h0[1]+LS[1]*hr*.62,hr*.34,hr*.14,-.5,0,Math.PI*2); ctx.fill(); }
     if(back<-.2 && sc>34){ // simple face: eyes and brow shade toward the facing direction
       const e1=P(c,at(hipH+.745,.036,lean*1.12+headF+.105)), e2=P(c,at(hipH+.745,-.036,lean*1.12+headF+.105)), ns=P(c,at(hipH+.715,0,lean*1.12+headF+.12));
       ctx.fillStyle='rgba(20,14,10,.85)'; [e1,e2].forEach(e=>{ if(e){ ctx.beginPath(); ctx.arc(e[0],e[1],Math.max(.8*c.dpr,.011*sc),0,Math.PI*2); ctx.fill(); } });
