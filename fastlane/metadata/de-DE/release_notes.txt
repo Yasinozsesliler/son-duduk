@@ -1,6 +1,8 @@
-Neu: Erinnerungen und ein flüssigerer Start
-• Tägliche Erinnerung: eine kurze Mitteilung, wenn deine 3-Sekunden-Szenen und Ansetzungen bereit sind, damit deine Serie hält. In den Einstellungen ein- und ausschaltbar.
-• Werbefreier Start: Neue Schiris sehen in den ersten 3 Tagen und 8 Spielen keine Werbung zwischen den Spielen.
-• Schnellstart: Mit einem Tippen bei der Karriere-Erstellung direkt auf den Platz.
-• Prämie nach dem Spiel: Die Option, dein Honorar zu verdoppeln, ist besser sichtbar.
-• Kleine Korrekturen und Verbesserungen.
+Neu: ein Spielbildschirm in TV-Qualität
+• Neue Anzeigetafel: Metall-Look in den unteren Ligen, Liga-Banner ganz oben, eine Krone für Finals und ein Globus für Länderspiele.
+• Neuer Entscheidungsbildschirm: Die Wiederholung füllt den Bildschirm, du entscheidest mit großen Buttons.
+• VAR-Überprüfung: Sieh dir die Szene am Monitor am Spielfeldrand an und bestätige oder ändere deine Entscheidung.
+• Filmische Szenen: Nahaufnahmen des Schiris bei Gelb, Rot und Elfmeter. In den Einstellungen abschaltbar.
+• Spannungsanzeige: Verfolge den Protestdruck live.
+• Realistischere Spieler: neue Trikotdetails und Frisuren.
+• Event „3-Sekunden-Challenge“ und Leistungsverbesserungen.

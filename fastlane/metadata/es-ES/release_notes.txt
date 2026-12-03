@@ -1,6 +1,8 @@
-Novedades: recordatorios y unos primeros días más fluidos
-• Recordatorio diario: una notificación breve cuando estén listas tus jugadas de 3 Segundos y tus designaciones, para no perder la racha. Actívalo o desactívalo en Ajustes.
-• Comienzo sin anuncios: los árbitros nuevos no ven anuncios entre partidos durante sus primeros 3 días y 8 partidos.
-• Inicio rápido: salta al campo con un toque al crear tu carrera.
-• Premio tras el partido: la opción de duplicar tus honorarios se ve mejor.
-• Pequeñas correcciones y mejoras.
+Novedades: una pantalla de partido de calidad televisiva
+• Nuevo marcador: estilo metálico en las ligas bajas, banda de liga en la élite, corona en las finales y globo en los partidos internacionales.
+• Nueva pantalla de decisión: la repetición ocupa toda la pantalla y decides con botones grandes.
+• Revisión VAR: mira la jugada en el monitor a pie de campo y confirma o cambia tu decisión.
+• Escenas cinemáticas: primeros planos del árbitro en tarjetas amarillas, rojas y penaltis. Puedes desactivarlas en Ajustes.
+• Indicador de tensión: sigue la presión de las protestas en directo.
+• Jugadores más realistas: nuevos detalles en las camisetas y peinados.
+• Evento Reto 3 Segundos y mejoras de rendimiento.

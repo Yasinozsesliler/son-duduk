@@ -1,6 +1,8 @@
-Yeni: hatırlatmalar ve daha akıcı ilk günler
-• Günlük hatırlatma: 3 Saniye pozisyonları ve maç atamaların hazır olunca kısa bir bildirim gelir; serin bozulmaz. Ayarlar'dan açıp kapatabilirsin.
-• İlk günler reklamsız: Yeni başlayanlar ilk 3 gün ve ilk 8 maçta maç arası reklam görmez.
-• Hızlı başla: Kariyer oluştururken tek dokunuşla sahaya çık.
-• Maç sonu ödülü: Ücretini 2 katına çıkarma seçeneği artık daha görünür.
-• Küçük düzeltmeler ve iyileştirmeler.
+Yeni: yayın kalitesinde maç ekranı
+• Yeni skor tabelası: Alt liglerde metal tabela, üst liglerde lig bantlı tabela, finallerde taçlı tabela, milli maçlarda dünya amblemli tabela.
+• Yeni karar ekranı: Pozisyonun tekrarı tüm ekranı kaplar, kararını büyük butonlarla verirsin.
+• VAR incelemesi: Saha kenarındaki monitörde pozisyonu izle, kararı onayla ya da değiştir.
+• Sinematik sahneler: Sarı kart, kırmızı kart ve penaltı anlarında yakın plan hakem görüntüsü. Ayarlar'dan kapatılabilir.
+• Saha tansiyonu göstergesi: Maçtaki itiraz baskısını anlık takip et.
+• Daha gerçekçi oyuncular: Yeni forma detayları ve saç modelleri.
+• 3 Saniye Meydan Okuması etkinliği ve performans iyileştirmeleri.

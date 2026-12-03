@@ -1,6 +1,8 @@
-New: reminders and smoother first days
-• Daily reminder: a short notification when your 3 Seconds incidents and match assignments are ready, so your streak survives. Turn it on or off in Settings.
-• Ad-free start: new referees see no between-match ads for their first 3 days and 8 matches.
-• Quick start: jump onto the pitch with one tap when creating your career.
-• Post-match reward: the option to double your fee is easier to find.
-• Small fixes and improvements.
+New: a broadcast-quality match screen
+• New scoreboard: steel style in the lower leagues, league banner at the top level, a crowned board for finals and a globe board for international matches.
+• New decision screen: the replay fills the screen and you decide with big buttons.
+• VAR review: watch the incident on the pitchside monitor, then confirm or change your call.
+• Cinematic scenes: close-up referee shots for yellow cards, red cards and penalties. You can turn them off in Settings.
+• Pitch tension gauge: follow the protest pressure live.
+• More realistic players: new kit details and hairstyles.
+• 3 Seconds Challenge event and performance improvements.
