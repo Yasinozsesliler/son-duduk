@@ -5,4 +5,5 @@ Yeni: yayın kalitesinde maç ekranı
 • Sinematik sahneler: Sarı kart, kırmızı kart ve penaltı anlarında yakın plan hakem görüntüsü. Ayarlar'dan kapatılabilir.
 • Saha tansiyonu göstergesi: Maçtaki itiraz baskısını anlık takip et.
 • Daha gerçekçi oyuncular: Yeni forma detayları ve saç modelleri.
+• Premium vitrini ve hakem dolabında formaları satın almadan önce giyip görme.
 • 3 Saniye Meydan Okuması etkinliği ve performans iyileştirmeleri.

@@ -5,4 +5,5 @@ Novedades: una pantalla de partido de calidad televisiva
 • Escenas cinemáticas: primeros planos del árbitro en tarjetas amarillas, rojas y penaltis. Puedes desactivarlas en Ajustes.
 • Indicador de tensión: sigue la presión de las protestas en directo.
 • Jugadores más realistas: nuevos detalles en las camisetas y peinados.
+• Nuevo escaparate Premium, y pruébate las equipaciones de la taquilla antes de comprar.
 • Evento Reto 3 Segundos y mejoras de rendimiento.
