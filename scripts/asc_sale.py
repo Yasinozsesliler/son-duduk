@@ -24,7 +24,8 @@ for pid,(usd,tr) in ITEMS.items():
     def below(lst,target): c=[x for x in lst if float(x['attributes']['customerPrice'])<=target+1e-6]; return max(c,key=lambda x:float(x['attributes']['customerPrice']))
     su=below(pu,float(usd)*(100-PCT)/100); st=below(pt,float(tr)*(100-PCT)/100)
     print(pid,'USA',usd,'->',su['attributes']['customerPrice'],'| TUR',tr,'->',st['attributes']['customerPrice'])
-    inc=[{'type':'inAppPurchasePrices','id':'${p0}','attributes':{'startDate':None,'endDate':None},'relationships':{'inAppPurchasePricePoint':{'data':{'type':'inAppPurchasePricePoints','id':base['id']}}}},
+    inc=[{'type':'inAppPurchasePrices','id':'${p0}','attributes':{'startDate':None,'endDate':START},'relationships':{'inAppPurchasePricePoint':{'data':{'type':'inAppPurchasePricePoints','id':base['id']}}}},
+         {'type':'inAppPurchasePrices','id':'${p3}','attributes':{'startDate':END,'endDate':None},'relationships':{'inAppPurchasePricePoint':{'data':{'type':'inAppPurchasePricePoints','id':base['id']}}}},
          {'type':'inAppPurchasePrices','id':'${p1}','attributes':{'startDate':START,'endDate':END},'relationships':{'inAppPurchasePricePoint':{'data':{'type':'inAppPurchasePricePoints','id':su['id']}}}},
          {'type':'inAppPurchasePrices','id':'${p2}','attributes':{'startDate':START,'endDate':END},'relationships':{'inAppPurchasePricePoint':{'data':{'type':'inAppPurchasePricePoints','id':st['id']}}}}]
     r=call('POST','/v1/inAppPurchasePriceSchedules',{'data':{'type':'inAppPurchasePriceSchedules','relationships':{
