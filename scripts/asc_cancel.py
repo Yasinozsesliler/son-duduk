@@ -14,7 +14,9 @@ for s in call('GET','/reviewSubmissions',params={'filter[app]':aid,'filter[platf
         items=call('GET',f"/reviewSubmissions/{s['id']}/items",params={'limit':20}).get('data',[])
         kinds=[k for i in items for k,v in (i.get('relationships') or {}).items() if (v.get('data') if isinstance(v,dict) else None)]
         print('items',kinds)
-        if not any('appStoreVersion' in k for k in kinds) and items: print('skip (sürüm içermiyor)'); continue
+        only=os.environ.get('CANCEL_ID')
+        if only and s['id']!=only: print('skip (başka gönderim)'); continue
+        if not only and not any('appStoreVersion' in k for k in kinds) and items: print('skip (sürüm içermiyor)'); continue
         r=call('PATCH',f"/reviewSubmissions/{s['id']}",{'data':{'type':'reviewSubmissions','id':s['id'],'attributes':{'canceled':True}}})
         print('canceled',json.dumps(r.get('data',{}).get('attributes',{}))[:300])
 time.sleep(20)
