@@ -103,3 +103,9 @@ Not: Maç sonlarında geçiş reklamı da çıkıyor (her 2 maçta bir, ilk 3 ma
 - **VAR odası:** Sahadaki karar verilmiş geliyor (%55 ihtimalle yanlış, yalnız VAR'ın bakabileceği türlerde). Oyuncu 5 kameradan izler; "Kontrol tamam" ya da "Müdahale et + doğru kararı öner". 5 olay, 35 sn/olay, 10 puan. "Görüntü analizi" olguları açar ama o olayda en fazla 1 puan. Ödül: para, kural bilgisi, kurul güveni. Günde 1 vardiya ücretsiz; fazlası ödüllü reklam ya da Premium (sınırsız).
 - **Hakem dolabı:** 13 forma, 8 krampon, 3 düdük tonu. Açılma yolları: ücretsiz, klasman (3. Lig / 2. Lig / 1. Lig), oyun parası, Premium (Karbon, Zümrüt, Pembe forma, altın krampon, keskin/derin düdük), Tam Paket (Altın, Gece mavisi, Buz forma, gümüş krampon). Forma ve krampon maçta ve tekrarlarda görünür; önizleme oyunun kendi 3D hakem figürüyle. Takım renkleriyle çakışırsa standart forma.
 - Paywall'a "VAR odası sınırsız" ve "Özel hakem dolabı" satırları eklendi. EN/DE/ES çevirileri yapıldı.
+
+## Sonraki güncelleme (hazır, gönderilmedi)
+- Yayın tarzı skor tabelası (arma rozetleri, altın çerçeve, yarı etiketi, dakika:saniye).
+- Saha oyuncuları: V yaka, kol manşeti, yan panel/şort şeridi, göğüs arması, sponsor bandı, çorap bandı, 4 saç modeli; hakemde gri şeritler.
+- Sinematik sahneler: sarı kart (maçta ilk 2), kırmızı kart, penaltı. Görseller `public/scenes/*.jpg` (kullanıcının ürettiği; FIFA arması kaldırılıp özgün yıldızlı arma çizildi). Ayarlar'da kapatılabilir.
+- Derin bağlantı refmania:// (derleme 29'da). App Store etkinliği "3 Saniye Meydan Okuması" taslakta: deepLink eklendi, bir sonraki sürüm gönderiminde asc.py submit onu otomatik ekler.

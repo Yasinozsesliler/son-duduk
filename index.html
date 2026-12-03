@@ -2288,6 +2288,24 @@ body.sg .chip{transform:skewX(-8deg);border-radius:0!important}
 .stage .radio{top:auto;bottom:62px;left:50%;right:auto;transform:translateX(-50%);width:min(92%,620px)}
 @media (max-width:640px){.stage .radio{bottom:50px}}
 /*SB-END*/
+/*CINE-BEGIN*/
+.cine{position:absolute;inset:0;z-index:5;overflow:hidden;background:#000;animation:cineIn .28s ease-out both;cursor:pointer}
+.cine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:cineZoom 2.8s cubic-bezier(.2,.7,.3,1) both}
+.cine-v{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%),linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 62%,rgba(0,0,0,.6))}
+.cine-f{position:absolute;inset:0;background:#fff;animation:cineFlash .45s ease-out both;pointer-events:none}
+.k-sari .cine-f{background:#ffe066}.k-kirmizi .cine-f{background:#ff4d5a}.k-penalti .cine-f{background:#fff}
+.cine.out{animation:cineOut .38s ease-in both}
+.cine-t{position:absolute;left:0;right:0;bottom:9%;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;animation:cineT .45s .15s cubic-bezier(.2,1.5,.4,1) both}
+.cine-t b{font-family:var(--f-display);font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(40px,8vw,96px);line-height:.9;color:#fff;padding:6px 30px 2px;background:linear-gradient(90deg,rgba(13,31,74,0),rgba(13,31,74,.92) 18%,rgba(13,31,74,.92) 82%,rgba(13,31,74,0));border-top:2px solid #f2c94c;border-bottom:2px solid #f2c94c;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.cine-t span{font-weight:700;font-size:clamp(13px,1.8vw,20px);color:#e6edf7;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+@keyframes cineIn{from{opacity:0}to{opacity:1}}
+@keyframes cineOut{to{opacity:0}}
+@keyframes cineZoom{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+@keyframes cineFlash{from{opacity:.55}to{opacity:0}}
+@keyframes cineT{from{opacity:0;transform:scale(1.5)}to{opacity:1;transform:none}}
+.stage .cardfx{z-index:8}
+.stage:has(.cine) .radio{opacity:0;transition:opacity .2s}
+/*CINE-END*/
 /*MODES-BEGIN*/
 .t-modes{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .md-b{position:relative;display:flex;align-items:center;gap:12px;padding:14px 14px;min-height:74px;text-align:left;background:linear-gradient(160deg,#1a2440 0%,#121a2c 60%,#0f1626 100%);border:0;color:#fff;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);box-shadow:inset 4px 0 0 var(--mc,#ffd60a)}
@@ -3408,7 +3426,7 @@ function showCardFx(red,second,label,teamName){
   if(!M||M.auto) return; const el=$('#cardFx'); if(!el) return;
   el.innerHTML=`<div class="cf ${red?'r':'y'}"><div class="cf-cards">${second?'<i class="cf-c y back"></i>':''}<i class="cf-c ${red?'r':'y'}"></i></div><div class="cf-t"><b>${second?'İkinci sarı · Kırmızı':red?'Kırmızı kart':'Sarı kart'}</b><span>${esc(label)}</span><small>${esc(teamName)}</small></div></div>`;
   el.hidden=false; el.style.animation='none'; void el.offsetWidth; el.style.animation='';
-  clearTimeout(showCardFx.t); showCardFx.t=setTimeout(()=>{ el.hidden=true; },2600); haptic(red?'heavy':'medium'); cardFlash(red||second);
+  clearTimeout(showCardFx.t); showCardFx.t=setTimeout(()=>{ el.hidden=true; },2600); haptic(red?'heavy':'medium'); cardFlash(red||second); cineShow(red||second?'kirmizi':'sari');
 }
 
 // =========================================================
@@ -4311,7 +4329,7 @@ function applyFinal(inc,ans){
   if(cd) giveCard(cd.side==='A'?side:oside,cd.p,!!cd.red);
   const decLabel=labelOf(inc,'d',ans.d);
   if(eff==='goalA'){ goal(side, inc.goalScorer, inc.type==='ofsayt_gol'?'Ofsayt itirazına rağmen geçerli':''); }
-  else if(eff==='penA'){ M.penalties++; S.totals.pens++; stopAdd('Penaltı',ri(50,80)); feed(`<b>PENALTI!</b> ${esc(sideTeam(side).name)} lehine penaltı.`,'dec'); if(chance(.28)) M.queue.unshift({kind:'pen',side}); else { if(chance(.77)) goal(side,pickPlayer(M,side,['FWD']),'penaltıdan'); else feed(`Penaltı kaçtı! Kaleci uzandı.`,'sys'); } }
+  else if(eff==='penA'){ M.penalties++; S.totals.pens++; stopAdd('Penaltı',ri(50,80)); feed(`<b>PENALTI!</b> ${esc(sideTeam(side).name)} lehine penaltı.`,'dec'); cineShow('penalti',sideTeam(side).name); if(chance(.28)) M.queue.unshift({kind:'pen',side}); else { if(chance(.77)) goal(side,pickPlayer(M,side,['FWD']),'penaltıdan'); else feed(`Penaltı kaçtı! Kaleci uzandı.`,'sys'); } }
   else if(eff==='retakeA'){ feed('Penaltı tekrarlanacak.','dec'); if(chance(.76)) goal(side,pickPlayer(M,side,['FWD']),'tekrarlanan penaltıdan'); else feed('Tekrarlanan penaltıda kaleci kurtardı!','sys'); }
   else feed(`Karar: ${esc(decLabel)}`,'dec');
 }
@@ -6791,7 +6809,7 @@ function bindMain(){
   { const gt=document.getElementById('bGoTrain'); if(gt) gt.onclick=()=>{ TAB='merkez'; render(); setTimeout(()=>{ const t=document.getElementById('trainSec'); if(t) t.scrollIntoView({behavior:'smooth'}); },60); }; }
   q('[data-up]').forEach(b=>b.onclick=()=>{ const u=UPGRADES.find(x=>x.id===b.dataset.up); if(S.money>=u.cost){ S.money-=u.cost; tx(u.name,-u.cost,'ekip'); S.upgrades[u.id]=true; toast(u.name+' ekibine katıldı'); save(); render(); } });
   q('[data-eng]').forEach(b=>b.onclick=()=>{ const c=[0,60000,90000,140000][S.english+1]; if(S.money>=c){ S.money-=c; tx('İngilizce kursu · '+ENGLISH[S.english+1],-c,'egitim'); S.english++; toast('İngilizce seviyen: '+ENGLISH[S.english]); save(); render(); } });
-  q('[data-set]').forEach(b=>b.onchange=()=>{ S.settings[b.dataset.set]=b.checked; save(); }); rtSettingsInject();
+  q('[data-set]').forEach(b=>b.onchange=()=>{ S.settings[b.dataset.set]=b.checked; save(); }); rtSettingsInject(); cineSettingsInject();
   { const cr=$('#set_crowd'); if(cr) cr.onchange=()=>{ S.settings.crowd=+cr.value; save(); crowdNoise('islik',.2); }; }
   const ks=$('#set_kstil'); if(ks) ks.onchange=()=>{ S.settings.kstil=ks.value; save(); };
   const ds=$('#set_dstil'); if(ds) ds.onchange=()=>{ S.settings.dstil=ds.value; save(); whistle(); };
@@ -9125,6 +9143,29 @@ function sbTick(){ if(!M) return; const now=performance.now();
   sbClock(); if(!SB_RAF) SB_RAF=requestAnimationFrame(sbLoop); }
 let SB_RAF=0;
 function sbLoop(){ SB_RAF=0; if(!$('#clk')||!M) return; sbClock(); SB_RAF=requestAnimationFrame(sbLoop); }
+
+// =========================================================
+//   SİNEMATİK SAHNELER: sarı kart, kırmızı kart, penaltı
+// =========================================================
+const CINE_POS={sari:'60% 28%',kirmizi:'58% 30%',penalti:'42% 30%'};
+function cineShow(kind,label){
+  try{
+    if(!M||M.auto||M.skip||!S||S.settings.cine===false) return;
+    if(kind==='sari'){ M._cineY=(M._cineY||0)+1; if(M._cineY>2) return; }
+    const st=document.querySelector('.stage'); if(!st) return;
+    const old=st.querySelector('.cine'); if(old) old.remove();
+    const big=kind==='penalti'?`<div class="cine-t"><b>Penaltı!</b>${label?`<span>${esc(label)}</span>`:''}</div>`:'';
+    st.insertAdjacentHTML('beforeend',`<div class="cine k-${kind}"><img src="scenes/${kind}.jpg" alt="" style="object-position:${CINE_POS[kind]}"><i class="cine-v"></i><i class="cine-f"></i>${big}</div>`);
+    const el=st.querySelector('.cine'); const end=()=>{ if(el.isConnected){ el.classList.add('out'); setTimeout(()=>el.remove(),380); } };
+    el.onclick=end; el.querySelector('img').onerror=()=>el.remove(); setTimeout(end,kind==='penalti'?2300:2500);
+  }catch(e){}
+}
+function cineSettingsInject(){
+  try{ if(!S||$('#set_cine')) return; const ref=$('#set_rem')||$('#set_ntf')||$('#set_feedback'); if(!ref) return; const row=ref.closest('label'); if(!row) return;
+    row.insertAdjacentHTML('afterend',`<label class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0"><span><b>Sinematik sahneler</b><br><span class="muted" style="font-size:13px">Kart ve penaltı anlarında yakın plan hakem görüntüsü.</span></span><input type="checkbox" id="set_cine" ${S.settings.cine!==false?'checked':''} style="width:22px;height:22px"></label>`);
+    $('#set_cine').onchange=e=>{ S.settings.cine=e.target.checked; save(); };
+  }catch(e){}
+}
 
 // ---------- boot ----------
 document.body.classList.add('sg');
