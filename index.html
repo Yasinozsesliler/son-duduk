@@ -2251,6 +2251,43 @@ body.sg .v11-tabs button.on,body.sg .stepper>.on{background:var(--yellow)!import
 body.sg .stepper>.done{background:#1a2440!important;color:var(--fg)!important}
 body.sg .chip{transform:skewX(-8deg);border-radius:0!important}
 /*SG-END*/
+/*SB-BEGIN*/
+.sb2{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(94%,780px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;z-index:3;font-family:var(--f-display);text-transform:uppercase;pointer-events:none;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))}
+.sb-w{position:relative;height:50px;display:flex;align-items:center;gap:12px;color:#fff;background:linear-gradient(180deg,#24468f 0%,#13306d 42%,#0b1f4d 100%);border-top:1px solid rgba(150,190,255,.55);border-bottom:1px solid rgba(0,0,0,.5);min-width:0}
+.sb-w.l{border-radius:28px 0 0 28px;padding:0 22px 0 4px;margin-right:-14px;clip-path:polygon(0 0,100% 0,calc(100% - 0px) 100%,0 100%)}
+.sb-w.r{border-radius:0 28px 28px 0;padding:0 4px 0 22px;margin-left:-14px;justify-content:flex-end}
+.sb-w::before{content:"";position:absolute;left:12%;right:0;top:-1px;height:2px;background:linear-gradient(90deg,rgba(255,206,92,0),rgba(255,206,92,.9));pointer-events:none}
+.sb-w.r::before{left:0;right:12%;background:linear-gradient(90deg,rgba(255,206,92,.9),rgba(255,206,92,0))}
+.sb-w::after{content:"";position:absolute;left:30%;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,rgba(255,206,92,0),rgba(255,206,92,.75))}
+.sb-w.r::after{left:0;right:30%;background:linear-gradient(90deg,rgba(255,206,92,.75),rgba(255,206,92,0))}
+.sb-w b{min-width:0;font-weight:800;font-size:clamp(14px,1.9vw,24px);letter-spacing:.02em;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.sb-w.l b{flex:1;text-align:center}.sb-w.r b{flex:1;text-align:center}
+.sb-s{display:none}
+.sb-cr{flex:0 0 auto;width:52px;height:52px;border-radius:50%;padding:3px;background:linear-gradient(160deg,#ffffff,#b9c3d6 55%,#ffffff);box-shadow:0 3px 8px rgba(0,0,0,.5),inset 0 0 0 1px rgba(0,0,0,.25)}
+.sb-w.l .sb-cr{margin-left:-2px}.sb-w.r .sb-cr{margin-right:-2px}
+.sb-cr i{display:flex;width:100%;height:100%;border-radius:50%;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:20px;letter-spacing:.02em;color:var(--k);background:radial-gradient(circle at 35% 28%,color-mix(in srgb,var(--c) 55%,#fff) 0,var(--c) 45%,color-mix(in srgb,var(--c) 70%,#000) 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.75),inset 0 0 0 4px color-mix(in srgb,var(--c) 80%,#000)}
+.sb-m{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;margin:0 -2px}
+.sb-tab{position:relative;z-index:1;margin-bottom:-1px;padding:3px 26px 2px;font-weight:700;font-size:clamp(10px,1.35vw,15px);letter-spacing:.12em;color:#e8eefc;background:linear-gradient(180deg,#1c3a7c,#102859);clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);border-top:1px solid rgba(150,190,255,.5)}
+.sb-sc{position:relative;width:clamp(150px,25vw,230px);height:66px;display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,100% 0,87% 100%,13% 100%);background:linear-gradient(180deg,#f7d98b,#c7942f 45%,#f4d27a 70%,#9a6a1d)}
+.sb-sc::before{content:"";position:absolute;inset:2px 2px 2px;clip-path:polygon(0 0,100% 0,87% 100%,13% 100%);background:radial-gradient(ellipse at 50% 0%,#1d3d86 0,#0d1f4a 55%,#081536 100%)}
+.sb-sc b{position:relative;font-family:var(--f-display);font-weight:800;font-size:clamp(34px,5.2vw,58px);line-height:1;color:#fff;letter-spacing:.02em;text-shadow:0 2px 10px rgba(0,0,0,.6);white-space:nowrap}
+.sb-sc::after{content:"";position:absolute;left:18%;right:18%;top:2px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,230,160,.9),transparent)}
+.sb-bt{position:relative;margin-top:-1px;display:flex;flex-direction:column;align-items:center;padding:2px 26px 4px;background:linear-gradient(180deg,#0f2558,#0a1a40);clip-path:polygon(0 0,100% 0,90% 100%,10% 100%);line-height:1.05}
+.sb-bt b{font-family:var(--f-display);font-weight:700;font-size:clamp(14px,2vw,22px);color:#fff;letter-spacing:.03em}
+.sb-bt small{font-weight:800;font-size:clamp(10px,1.3vw,14px);color:#f5c751;letter-spacing:.08em}
+.sb2+.bug-r{top:auto;bottom:12px}
+.score-flash .sb-sc b,.sb2.flash .sb-sc b{animation:flash 1s ease}
+@media (max-width:640px){
+  .sb2{top:6px;width:98%}
+  .sb-w{height:38px;gap:6px}
+  .sb-w.l{padding:0 14px 0 2px;margin-right:-10px}.sb-w.r{padding:0 2px 0 14px;margin-left:-10px}
+  .sb-n{display:none}.sb-s{display:inline}
+  .sb-cr{width:38px;height:38px;padding:2px}.sb-cr i{font-size:14px}
+  .sb-sc{height:48px;width:118px}.sb-tab{padding:2px 14px 1px}.sb-bt{padding:1px 16px 3px}
+}
+.stage .radio{top:auto;bottom:62px;left:50%;right:auto;transform:translateX(-50%);width:min(92%,620px)}
+@media (max-width:640px){.stage .radio{bottom:50px}}
+/*SB-END*/
 /*MODES-BEGIN*/
 .t-modes{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .md-b{position:relative;display:flex;align-items:center;gap:12px;padding:14px 14px;min-height:74px;text-align:left;background:linear-gradient(160deg,#1a2440 0%,#121a2c 60%,#0f1626 100%);border:0;color:#fff;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);box-shadow:inset 4px 0 0 var(--mc,#ffd60a)}
@@ -5840,7 +5877,7 @@ function stakesText(fx){
   if(!parts.length) parts.push('Normal lig maçı');
   return parts;
 }
-function bugHTML(fx){ const kits=SC.kits; return `<div class="bug"><span class="bug-tm"><i style="background:${kits[0].shirt}"></i>${esc(M.H.short)}</span><b class="num" id="sc">0 – 0</b><span class="bug-tm">${esc(M.A.short)}<i style="background:${kits[1].shirt}"></i></span><span class="bug-clk num" id="clk">0'</span></div><div class="bug-r">${esc(fx.compName)}</div>`; }
+function bugHTML(fx){ const kits=SC.kits; return `<div class="sb2" id="sbBoard"><div class="sb-w l">${sbCrest(M.H,kits[0])}<b><span class="sb-n">${esc(sbName(M.H))}</span><span class="sb-s">${esc(M.H.short)}</span></b></div><div class="sb-m"><span class="sb-tab" id="sbPh">${sbPhase()}</span><div class="sb-sc"><b class="num" id="sc">0 - 0</b></div><span class="sb-bt"><b class="num" id="clk">00:00</b><small id="sbHf">${sbHalf()}</small></span></div><div class="sb-w r"><b><span class="sb-n">${esc(sbName(M.A))}</span><span class="sb-s">${esc(M.A.short)}</span></b>${sbCrest(M.A,kits[1])}</div></div><div class="bug-r">${esc(fx.compName)}</div>`; }
 function prematchUI(){
   const fx=M.fx; const ov=$('#overlay'); ov.hidden=false; document.body.style.overflow='hidden';
   SC=newScene(M.H,M.A); SC.mode='stopped';
@@ -5888,7 +5925,7 @@ function matchUI(){
   M.feed.forEach(renderFeedLine); renderSide(); updateBoard(); startRender();
 }
 function renderFeedLine(l){ const f=$('#feed'); if(!f) return; f.insertAdjacentHTML('afterbegin',`<div class="ln ${l.cls}"><span class="m">${l.m}</span><span>${l.text}</span></div>`); }
-function updateBoard(){ if(!M) return; if(M.skip){ const k=$('#skipMin'); if(k) k.textContent=M.minLabel(); } const sc=$('#sc'); if(sc) sc.textContent=M.score[0]+' – '+M.score[1]; const c=$('#clk'); if(c) c.textContent= M.phase==='ht'?'D.A.':M.minLabel(); const t=$('#mTemp'); if(t) t.style.width=M.temp+'%'; const s=$('#mSta'); if(s) s.style.width=M.stamina+'%'; liveHud(); renderSide(); }
+function updateBoard(){ if(!M) return; if(M.skip){ const k=$('#skipMin'); if(k) k.textContent=M.minLabel(); } const sc=$('#sc'); if(sc) sc.textContent=M.score[0]+' - '+M.score[1]; sbTick(); const t=$('#mTemp'); if(t) t.style.width=M.temp+'%'; const s=$('#mSta'); if(s) s.style.width=M.stamina+'%'; liveHud(); renderSide(); }
 function liveHud(){ if(!M||M.auto) return; const v=$('#lRateV'); if(v){ const r=computeRating(true); if(M.lrN!==M.log.length){ if(M.lrPrev!=null&&M.log.length>M.lrN){ const d=Math.round((r-M.lrPrev)*10)/10, e=$('#lRateD'), box=$('#lRate'); if(e&&box&&d!==0){ e.textContent=(d>0?'+':'')+f1(d); box.classList.remove('up','dn'); void box.offsetWidth; box.classList.add(d>0?'up':'dn'); clearTimeout(M.lrT); M.lrT=setTimeout(()=>{ box.classList.remove('up','dn'); e.textContent=''; },3200); } } M.lrN=M.log.length; M.lrPrev=r; } v.textContent=f1(r); v.className='num '+rateCls(r); }
   const lt=$('#lostT'); if(lt){ const h=(M.phase==='h1'||M.phase==='h1add')?1:(M.phase==='h2'||M.phase==='h2add')?2:0; if(!h||(S.diff==='gercekci')){ lt.hidden=true; } else { const sec=M.stop[h].reduce((a,x)=>a+x.sec,0); lt.hidden=sec<1; const tv=$('#lostTV'); if(tv) tv.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'); } } }
 function renderSide(){
@@ -9040,6 +9077,30 @@ function rtUrl(u){ try{ const m=String(u||'').toLowerCase(); if(!S){ window.__pe
   if(/3saniye|3sn|challenge|meydan/.test(m)) go(bzOpen); else if(/var/.test(m)) go(vrOpen); }catch(e){} }
 window.onRefmaniaUrl=rtUrl;
 function rtPendingUrl(){ const u=window.__pendingUrl; if(u&&S&&!FIRST_W&&!document.querySelector('.tunnel')){ window.__pendingUrl=null; rtUrl(u); } }
+
+// =========================================================
+//   SKOR TABELASI (yayın tarzı)
+// =========================================================
+function sbPhase(){ const p=M&&M.phase;
+  return p==='ht'?'Devre arası':(p==='h2'||p==='h2add'||p==='uz2')?'2. yarı':(p==='e1'||p==='e2'||p==='etb')?'Uzatmalar':p==='pens'?'Penaltılar':(p==='ft'||p==='ended')?'Maç sonu':'1. yarı'; }
+function sbHalf(){ const p=M&&M.phase;
+  return (p==='h2'||p==='h2add'||p==='uz2')?'İKY':(p==='e1'||p==='e2'||p==='etb')?'UZ':p==='pens'?'PEN':(p==='ft'||p==='ended')?'MS':'İY'; }
+function sbName(t){ let n=(t.name||t.short||'').replace(/\s+(FK|SK|GK|AŞ|A\.Ş\.|Spor Kulübü|Kulübü|Belediyespor)$/i,'').trim(); if(n.length>12) n=n.split(/\s+/)[0]; return n.length>12?(t.short||n):n; }
+function sbCrest(t,k){ const c=(k&&k.shirt)||'#2a5bd7'; const ink=lum(c)>.6?'#0b111b':'#fff'; const ini=(initials(t.name||'')||t.short||'').replace(/[^0-9A-Za-zÇĞİÖŞÜçğıöşü]/g,'').slice(0,2);
+  return `<span class="sb-cr" style="--c:${c};--k:${ink}"><i>${esc(ini)}</i></span>`; }
+function sbClock(){
+  const c=$('#clk'); if(!c||!M) return; const p=M.phase;
+  if(p==='h1'||p==='h2'||p==='e1'||p==='e2'){
+    const now=performance.now(); const dt=M._sbDt||620; const ss=Math.min(59,Math.floor((now-(M._sbT||now))/dt*60));
+    c.textContent=String(Math.max(0,M.min-1)).padStart(2,'0')+':'+String(ss).padStart(2,'0');
+  } else c.textContent=p==='ht'?'45:00':(p==='ft'||p==='ended')?(M.et?'120:00':'90:00'):M.minLabel();
+}
+function sbTick(){ if(!M) return; const now=performance.now();
+  if(M._sbM!==M.min){ if(M._sbT) M._sbDt=clamp(now-M._sbT,20,4000); M._sbT=now; M._sbM=M.min; }
+  const ph=$('#sbPh'); if(ph) ph.textContent=sbPhase(); const hf=$('#sbHf'); if(hf) hf.textContent=sbHalf();
+  sbClock(); if(!SB_RAF) SB_RAF=requestAnimationFrame(sbLoop); }
+let SB_RAF=0;
+function sbLoop(){ SB_RAF=0; if(!$('#clk')||!M) return; sbClock(); SB_RAF=requestAnimationFrame(sbLoop); }
 
 // ---------- boot ----------
 document.body.classList.add('sg');
