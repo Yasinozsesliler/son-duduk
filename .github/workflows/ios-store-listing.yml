@@ -78,7 +78,7 @@ jobs:
           if [ "${{ inputs.task }}" = "iap" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_iap.py;
           elif [ "${{ inputs.task }}" = "iap_new" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_iap.py yeni com.sonduduk.hakem.zaman;
           elif [ "${{ inputs.task }}" = "cancel_review" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_cancel.py;
-          elif [ "${{ inputs.task }}" = "event" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_event.py;
+          elif [ "${{ inputs.task }}" = "event" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" EVENT_SUBMIT=1 python3 scripts/asc_event.py;
           elif [ "${{ inputs.task }}" = "agerating" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_agerating.py;
           elif [ "${{ inputs.task }}" = "merge" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_merge.py "${{ inputs.version }}" "${{ inputs.build }}";
           elif [ "${{ inputs.task }}" = "iap_submit" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_iap.py submit "${{ inputs.version }}" "${{ inputs.build }}"; else

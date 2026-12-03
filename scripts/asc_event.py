@@ -28,10 +28,10 @@ ev=[e for e in evs if e['attributes'].get('referenceName')==REF]
 terr=[t['id'] for t in call('GET','/territories',params={'limit':200}).get('data',[])]
 print('territories',len(terr))
 sched=[{'territories':terr,'publishStart':EV['publishStart'],'eventStart':EV['eventStart'],'eventEnd':EV['eventEnd']}]
-attrs={'deepLink':'refmania://3saniye','referenceName':REF,'badge':EV['badge'],'priority':EV['priority'],'purpose':EV['purpose'],'primaryLocale':EV['primaryLocale'],'territorySchedules':sched}
+attrs={'purchaseRequirement':'NO_COST_ASSOCIATED','deepLink':'refmania://3saniye','referenceName':REF,'badge':EV['badge'],'priority':EV['priority'],'purpose':EV['purpose'],'primaryLocale':EV['primaryLocale'],'territorySchedules':sched}
 if ev:
     eid=ev[0]['id']; print('exists',eid,ev[0]['attributes'].get('eventState'))
-    call('PATCH',f'/appEvents/{eid}',{'data':{'type':'appEvents','id':eid,'attributes':{'deepLink':'refmania://3saniye'}}})
+    call('PATCH',f'/appEvents/{eid}',{'data':{'type':'appEvents','id':eid,'attributes':{'deepLink':'refmania://3saniye','purchaseRequirement':'NO_COST_ASSOCIATED'}}})
 else:
     r=call('POST','/appEvents',{'data':{'type':'appEvents','attributes':attrs,'relationships':{'app':{'data':{'type':'apps','id':aid}}}}})
     if 'data' not in r:
@@ -66,3 +66,16 @@ time.sleep(25)
 for L in call('GET',f'/appEvents/{eid}/localizations',params={'limit':50}).get('data',[]):
     for x in call('GET',f"/appEventLocalizations/{L['id']}/appEventScreenshots").get('data',[]): print('asset',L['attributes']['locale'],x['attributes'].get('appEventAssetType'),(x['attributes'].get('assetDeliveryState') or {}).get('state'))
 e=call('GET',f'/appEvents/{eid}')['data']; print('state',e['attributes'].get('eventState'))
+
+# etkinliği tek başına incelemeye gönder (sürüm incelemesi sürerken de denenir)
+if os.environ.get('EVENT_SUBMIT')=='1':
+    subs=call('GET','/reviewSubmissions',params={'filter[app]':aid,'filter[platform]':'IOS','limit':20}).get('data',[])
+    for x in subs: print('submission',x['id'],x['attributes'].get('state'))
+    open_=[x for x in subs if x['attributes'].get('state')=='READY_FOR_REVIEW']
+    sid=open_[0]['id'] if open_ else call('POST','/reviewSubmissions',{'data':{'type':'reviewSubmissions','attributes':{'platform':'IOS'},'relationships':{'app':{'data':{'type':'apps','id':aid}}}}}).get('data',{}).get('id')
+    print('sid',sid)
+    if sid:
+        r=call('POST','/reviewSubmissionItems',{'data':{'type':'reviewSubmissionItems','relationships':{'reviewSubmission':{'data':{'type':'reviewSubmissions','id':sid}},'appEvent':{'data':{'type':'appEvents','id':eid}}}}})
+        print('item',json.dumps(r)[:600])
+        r=call('PATCH',f'/reviewSubmissions/{sid}',{'data':{'type':'reviewSubmissions','id':sid,'attributes':{'submitted':True}}})
+        print('submitted',json.dumps(r.get('data',{}).get('attributes',{}))[:300])
