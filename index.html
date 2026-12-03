@@ -2252,7 +2252,8 @@ body.sg .stepper>.done{background:#1a2440!important;color:var(--fg)!important}
 body.sg .chip{transform:skewX(-8deg);border-radius:0!important}
 /*SG-END*/
 /*SB-BEGIN*/
-.sb2{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(94%,780px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;z-index:3;font-family:var(--f-display);text-transform:uppercase;pointer-events:none;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))}
+.sb2{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(94%,780px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;z-index:3;font-family:var(--f-display);text-transform:uppercase;pointer-events:none;contain:layout style;transform:translateX(-50%) translateZ(0)}
+.sb-w,.sb-tab,.sb-bt{box-shadow:0 6px 14px rgba(0,0,0,.45)}
 .sb-w{position:relative;height:50px;display:flex;align-items:center;gap:12px;color:#fff;background:linear-gradient(180deg,#24468f 0%,#13306d 42%,#0b1f4d 100%);border-top:1px solid rgba(150,190,255,.55);border-bottom:1px solid rgba(0,0,0,.5);min-width:0}
 .sb-w.l{border-radius:28px 0 0 28px;padding:0 22px 0 4px;margin-right:-14px;clip-path:polygon(0 0,100% 0,calc(100% - 0px) 100%,0 100%)}
 .sb-w.r{border-radius:0 28px 28px 0;padding:0 4px 0 22px;margin-left:-14px;justify-content:flex-end}
@@ -4968,7 +4969,7 @@ function drawWorld(ctx,c,o){
   if(o.flash) drawFlash(ctx,c,o.flash);
   const v=ctx.createRadialGradient(W/2,H*.45,H*.25,W/2,H*.5,W*.75); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,.3)'); ctx.fillStyle=v; ctx.fillRect(0,0,W,H);
 }
-function fitCanvas(cv){ const r=cv.getBoundingClientRect(); const dpr=Math.min(2,window.devicePixelRatio||1); const w=Math.max(10,Math.round(r.width*dpr)), h=Math.max(10,Math.round(r.height*dpr)); if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;} return [w,h,dpr]; }
+function fitCanvas(cv){ const r=cv.getBoundingClientRect(); let dpr=Math.min(2,window.devicePixelRatio||1); const area=r.width*r.height*dpr*dpr; if(area>1.6e6) dpr=Math.max(1,dpr*Math.sqrt(1.6e6/area)); const w=Math.max(10,Math.round(r.width*dpr)), h=Math.max(10,Math.round(r.height*dpr)); if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;} return [w,h,dpr]; }
 
 // ---------- kits ----------
 const SKINS=['#f1c7a3','#e3b089','#c98e66','#9a6644','#6e4329'];
@@ -9295,7 +9296,7 @@ function sbClock(){
   const c=$('#clk'); if(!c||!M) return; const p=M.phase;
   if(p==='h1'||p==='h2'||p==='e1'||p==='e2'){
     const now=performance.now(); const dt=M._sbDt||620; const ss=Math.min(59,Math.floor((now-(M._sbT||now))/dt*60));
-    c.textContent=String(Math.max(0,M.min-1)).padStart(2,'0')+':'+String(ss).padStart(2,'0');
+    const v=String(Math.max(0,M.min-1)).padStart(2,'0')+':'+String(ss).padStart(2,'0'); if(c.textContent!==v) c.textContent=v;
   } else c.textContent=p==='ht'?'45:00':(p==='ft'||p==='ended')?(M.et?'120:00':'90:00'):M.minLabel();
 }
 function sbTick(){ if(!M) return; const now=performance.now();
