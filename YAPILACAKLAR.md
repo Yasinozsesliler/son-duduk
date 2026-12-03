@@ -109,3 +109,5 @@ Not: Maç sonlarında geçiş reklamı da çıkıyor (her 2 maçta bir, ilk 3 ma
 - Saha oyuncuları: V yaka, kol manşeti, yan panel/şort şeridi, göğüs arması, sponsor bandı, çorap bandı, 4 saç modeli; hakemde gri şeritler.
 - Sinematik sahneler: sarı kart (maçta ilk 2), kırmızı kart, penaltı. Görseller `public/scenes/*.jpg` (kullanıcının ürettiği; FIFA arması kaldırılıp özgün yıldızlı arma çizildi). Ayarlar'da kapatılabilir.
 - Derin bağlantı refmania:// (derleme 29'da). App Store etkinliği "3 Saniye Meydan Okuması" taslakta: deepLink eklendi, bir sonraki sürüm gönderiminde asc.py submit onu otomatik ekler.
+- Karar ekranları yeniden tasarlandı (tekrar tam ekran, solda büyük butonlar; VAR'da monitör kasası ve "Kararı onayla / değiştir"). Saha tansiyonu göstergesi maç ısısının yerinde.
+- Skor tabelası temaları: Bölgesel/3. Lig metal (mavi-kırmızı), üst ligler lacivert-altın + lig bandı, finaller taçlı (altın-gümüş, defne), milli/uluslararası maçlar dünya amblemli gümüş.
