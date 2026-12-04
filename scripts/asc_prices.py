@@ -18,3 +18,4 @@ for i in get(f'/v1/apps/{aid}/inAppPurchasesV2',{'limit':50}).get('data',[]):
                 pp=(d.get('relationships',{}).get('inAppPurchasePricePoint',{}).get('data') or {}).get('id')
                 if pp in pts: out.append(f"{terr}:{pts[pp].get('customerPrice')}({kind[:4]})")
     print('IAP',a.get('productId'),a.get('state'),'|',' '.join(out))
+for e in get(f'/v1/apps/{aid}/appEvents',{'limit':20}).get('data',[]): print('EVENT',e['attributes'].get('referenceName'),e['attributes'].get('eventState'))
