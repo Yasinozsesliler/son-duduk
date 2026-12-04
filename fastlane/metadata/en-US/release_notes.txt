@@ -1,9 +1,1 @@
-New: a broadcast-quality match screen
-• New scoreboard: steel style in the lower leagues, league banner at the top level, a crowned board for finals and a globe board for international matches.
-• New decision screen: the replay fills the screen and you decide with big buttons.
-• VAR review: watch the incident on the pitchside monitor, then confirm or change your call.
-• Cinematic scenes: close-up referee shots for yellow cards, red cards and penalties. You can turn them off in Settings.
-• Pitch tension gauge: follow the protest pressure live.
-• More realistic players: new kit details and hairstyles.
-• New Premium showcase, and try on locker kits before you buy.
-• 3 Seconds Challenge event and performance improvements.
+Smaller scoreboard: it now covers much less of the pitch, so you can follow the play comfortably. On phones it sits in the stands area.

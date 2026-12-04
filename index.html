@@ -2499,6 +2499,15 @@ body.sg #modal.incfx #bConfirm:disabled{background:linear-gradient(180deg,#5a647
 .t-prem,.pw-card{position:relative}
 .pw-perks{align-content:start}
 /*SELL-END*/
+/*SB-COMPACT*/
+.sb2{transform-origin:50% 0;transform:translateX(-50%) scale(.68) translateZ(0)}
+.sb2.sb-t-amt{top:20px}.sb2.sb-t-pro{top:30px}
+.sb2.sb-t-crown,.sb2.sb-t-intl{top:52px}
+@media (max-width:640px){
+  .sb2{transform:translateX(-50%) scale(.54) translateZ(0);width:108%}
+  .sb2.sb-t-amt{top:12px}.sb2.sb-t-pro{top:24px}
+  .sb2.sb-t-crown,.sb2.sb-t-intl{top:40px}
+}
 /*MODES-BEGIN*/
 .t-modes{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .md-b{position:relative;display:flex;align-items:center;gap:12px;padding:14px 14px;min-height:74px;text-align:left;background:linear-gradient(160deg,#1a2440 0%,#121a2c 60%,#0f1626 100%);border:0;color:#fff;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);box-shadow:inset 4px 0 0 var(--mc,#ffd60a)}

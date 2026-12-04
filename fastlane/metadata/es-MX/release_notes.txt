@@ -1,9 +1,1 @@
-Novedades: una pantalla de partido de calidad televisiva
-• Nuevo marcador: estilo metálico en las ligas bajas, banda de liga en la élite, corona en las finales y globo en los partidos internacionales.
-• Nueva pantalla de decisión: la repetición ocupa toda la pantalla y decides con botones grandes.
-• Revisión VAR: mira la jugada en el monitor a pie de campo y confirma o cambia tu decisión.
-• Escenas cinemáticas: primeros planos del árbitro en tarjetas amarillas, rojas y penaltis. Puedes desactivarlas en Ajustes.
-• Indicador de tensión: sigue la presión de las protestas en directo.
-• Jugadores más realistas: nuevos detalles en las camisetas y peinados.
-• Nuevo escaparate Premium, y pruébate las equipaciones de la taquilla antes de comprar.
-• Evento Reto 3 Segundos y mejoras de rendimiento.
+Marcador más pequeño: ahora tapa mucho menos la cancha para que sigas el juego con comodidad. En celulares se ubica en la zona de la tribuna.

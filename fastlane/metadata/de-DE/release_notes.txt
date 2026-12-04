@@ -1,9 +1,1 @@
-Neu: ein Spielbildschirm in TV-Qualität
-• Neue Anzeigetafel: Metall-Look in den unteren Ligen, Liga-Banner ganz oben, eine Krone für Finals und ein Globus für Länderspiele.
-• Neuer Entscheidungsbildschirm: Die Wiederholung füllt den Bildschirm, du entscheidest mit großen Buttons.
-• VAR-Überprüfung: Sieh dir die Szene am Monitor am Spielfeldrand an und bestätige oder ändere deine Entscheidung.
-• Filmische Szenen: Nahaufnahmen des Schiris bei Gelb, Rot und Elfmeter. In den Einstellungen abschaltbar.
-• Spannungsanzeige: Verfolge den Protestdruck live.
-• Realistischere Spieler: neue Trikotdetails und Frisuren.
-• Neue Premium-Übersicht, und Trikots im Spind vor dem Kauf anprobieren.
-• Event „3-Sekunden-Challenge“ und Leistungsverbesserungen.
+Kleinere Anzeigetafel: Sie verdeckt jetzt viel weniger vom Spielfeld, damit du das Spiel bequem verfolgen kannst. Auf Handys sitzt sie im Tribünenbereich.
