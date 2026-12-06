@@ -10,4 +10,10 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(ClipSharePlugin.class);
         super.onCreate(savedInstanceState);
     }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        DailyWidget.refresh(this);
+    }
 }

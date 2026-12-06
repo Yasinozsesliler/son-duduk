@@ -1,1 +1,1 @@
-ofsayt,kırmızı,sarı,kart,düdük,maç,lig,spor,kariyer,derbi,taraftar,simülasyon,menajer,kural,karar
+oyunu,ofsayt,kırmızı,sarı,kart,düdük,maç,lig,derbi,kariyer,kural,karar,3d,spor,taraftar,düello,saha

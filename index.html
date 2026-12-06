@@ -2601,6 +2601,180 @@ body.sg #modal.incfx #bConfirm:disabled{background:linear-gradient(180deg,#5a647
 @keyframes dblp{0%,100%{box-shadow:0 0 0 0 rgba(255,214,10,.0)}50%{box-shadow:0 0 0 6px rgba(255,214,10,.25)}}
 #wQuick{margin-left:auto;white-space:nowrap}
 /*MODES-END*/
+/*V12-BEGIN*/
+/* ---------- V12 ---------- */
+/* ofsayt çizgisi */
+.ln-ov{position:fixed;inset:0;z-index:120;background:rgba(4,8,14,.86);display:flex;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(4px)}
+.ln-in{width:min(460px,100%);max-height:100%;overflow:auto;background:#0f1626;border:1px solid #24304a;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ln-in h3{font-size:17px;line-height:1.25;margin:0}
+.ln-in p{margin:0;font-size:13px}
+.ln-ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ln-res{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;background:#16213a;border-left:4px solid var(--c,#f2c230)}
+.ln-res.g{--c:#3ddc84}.ln-res.a{--c:#f2c230}.ln-res.r{--c:#ff5b4a}
+.ln-res b{font-size:18px;font-weight:900;text-transform:uppercase;font-style:italic}
+.ln-res span{font-size:13px;color:#b9c3d6}.ln-res em{font-size:12.5px;color:#ffb3a8;font-style:normal}
+/* gözlemci dosyası */
+.dos{margin-top:12px;gap:10px}
+.dos-h{display:flex;align-items:center;justify-content:space-between}
+.dos-h h3{margin:0}
+.dos-r{display:flex;gap:12px;align-items:flex-start}
+.dos-r b{display:block;font-size:14px}
+.dos-r small{display:block;color:#a3aec4;font-size:13px;line-height:1.35;margin-top:2px}
+.dos-n{flex:0 0 34px;height:34px;border-radius:8px;background:#1c2742;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#f2c230}
+.dos-n.t{background:transparent}
+.dos-f{font-size:12.5px;margin:0}
+.dos-hit{margin:6px 0 0;padding:7px 10px;border-radius:8px;background:rgba(242,194,48,.12);border-left:3px solid #f2c230;font-size:13px}
+.dos-hit b{color:#f2c230;text-transform:uppercase;font-size:11px;letter-spacing:.06em;margin-right:6px}
+/* büyük maç */
+.big-ban{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 18px 7px;background:linear-gradient(90deg,#b3121f,#e5483f);color:#fff;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);animation:bigIn .6s cubic-bezier(.2,1.4,.4,1) both;z-index:3;white-space:nowrap}
+.big-ban span{font-weight:900;font-style:italic;font-stretch:70%;font-size:20px;letter-spacing:.04em}
+.big-ban small{font-size:11.5px;font-weight:700;opacity:.92}
+@keyframes bigIn{from{opacity:0;transform:translateX(-50%) scale(1.4)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+.calm-b{border-color:#f2c230!important;color:#f2c230!important}
+/* yetenek ağacı */
+.tree .yt-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.yt-sb{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.yt-sb i{height:6px;border-radius:3px;background:#1c2742;overflow:hidden;display:block}
+.yt-sb u{display:block;height:100%;background:var(--c)}
+.yt-sb b{color:var(--c);font-size:12px}
+.yt-how{font-size:12.5px;margin:4px 0}
+.yt-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.yt-b{display:flex;flex-direction:column;align-items:stretch;background:#121a2c;border-radius:12px;padding:10px;border-top:3px solid var(--c)}
+.yt-hd{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.yt-hd b{display:block;font-weight:900;font-style:italic;text-transform:uppercase;font-stretch:70%;font-size:18px;color:var(--c)}
+.yt-hd small{display:block;color:#a3aec4;font-size:11.5px}
+.yt-l{display:block;width:2px;height:10px;margin:0 auto;background:#2a3757}
+.yt-n{white-space:normal;width:100%;display:flex;gap:9px;align-items:flex-start;text-align:left;padding:9px;border-radius:9px;background:#18223a;border:1px solid #24304a;color:#e8edf6;position:relative}
+.yt-n .yt-i{flex:0 0 24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;background:#24304a;color:#a3aec4}
+.yt-n .yt-tx{padding-right:26px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.yt-n b{font-size:13px;line-height:1.2}
+.yt-n small{font-size:11.5px;color:#a3aec4;line-height:1.3}
+.yt-n .yt-c{position:absolute;top:6px;right:7px;font-size:10px;font-weight:900;color:#6f7d99}
+.yt-n.on{background:color-mix(in srgb,var(--c) 18%,#18223a);border-color:var(--c)}
+.yt-n.on .yt-i{background:var(--c);color:#07101c}
+.yt-n.can{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 18px -4px var(--c);animation:trPulse 1.6s ease-in-out infinite}
+.yt-n.can .yt-c{color:var(--c)}
+.yt-n.lock{opacity:.5}
+@keyframes trPulse{50%{box-shadow:0 0 0 1px var(--c),0 0 26px -2px var(--c)}}
+.yt-ft{justify-content:space-between;margin-top:6px;font-size:12.5px}
+@media (max-width:760px){.yt-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tree .yt-sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.yt-g{grid-template-columns:minmax(0,1fr)}}
+/* basın toplantısı */
+.press .pr-room{position:relative;padding:18px 16px 16px;border-radius:14px;background:radial-gradient(120% 90% at 50% 0%,#24345a,#101828 70%);overflow:hidden}
+.pr-mics{position:absolute;right:12px;top:8px;font-size:22px;opacity:.5;letter-spacing:-6px}
+.pr-q small{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#f2c230;margin-bottom:6px}
+.pr-q p{margin:0;font-size:17px;line-height:1.4;font-weight:700}
+.pr-opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.pr-o{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:12px;border-radius:10px;background:#16213a;border:1px solid #24304a;color:#e8edf6;font-size:14.5px;line-height:1.35}
+.pr-o:active{transform:scale(.98)}
+.pr-tone{flex:0 0 auto;font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;padding:3px 7px;border-radius:5px;margin-top:2px}
+.pr-tone.seffaf{background:#163d2a;color:#5be39a}.pr-tone.savun{background:#3a3214;color:#f2c230}.pr-tone.sert{background:#45161a;color:#ff7a6e}
+.pr-react{padding:14px;border-radius:10px;font-weight:800;text-align:center;animation:bigIn2 .35s ease both}
+.pr-react.seffaf{background:#163d2a;color:#7ff0b2}.pr-react.savun{background:#3a3214;color:#ffe07a}.pr-react.sert{background:#45161a;color:#ff9d93}
+@keyframes bigIn2{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.pr-note{font-size:12.5px;margin-top:10px}
+.pr-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.pr-sum div{background:#16213a;border-radius:10px;padding:10px}
+.pr-sum small{display:block;font-size:11px;color:#a3aec4;text-transform:uppercase;font-weight:800;letter-spacing:.04em}
+.pr-sum b{font-size:24px}.pr-sum .hi{color:#5be39a}.pr-sum .lo{color:#ff7a6e}
+.pr-list{margin:12px 0;padding-left:18px;display:flex;flex-direction:column;gap:10px}
+.pr-list small{display:block;color:#a3aec4;font-size:12px}
+.pr-list b{display:block;font-size:14px;margin:2px 0}
+.pr-list em{font-size:12.5px;color:#f2c230;font-style:normal}
+/* başarımlar */
+.ach-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ach-c{display:flex;flex-direction:column;gap:3px;padding:10px;border-radius:10px;background:#16213a;border:1px solid #24304a}
+.ach-c.t3{border-color:#f2c230;background:linear-gradient(160deg,#2c2610,#16213a)}
+.ach-m{display:flex;gap:4px;margin-bottom:3px}
+.ach-m i{width:14px;height:14px;border-radius:50%;background:#24304a;display:block}
+.ach-m i.on{background:var(--c);box-shadow:0 0 8px var(--c)}
+.ach-c b{font-size:13.5px}
+.ach-c small{font-size:11.5px;color:#a3aec4;line-height:1.3;min-height:30px}
+.ach-p{height:5px;border-radius:3px;background:#24304a;overflow:hidden}
+.ach-p u{display:block;height:100%;background:#f2c230}
+.ach-c span{font-size:11px;color:#a3aec4}
+@media (max-width:760px){.ach-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+/* sezon kartı */
+.ps-bar{position:relative;height:26px;border-radius:13px;background:#1c2742;overflow:hidden}
+.ps-bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ff7a59,#f2c230)}
+.ps-bar span{position:relative;display:block;text-align:center;line-height:26px;font-size:12.5px;font-weight:900}
+.ps-how{font-size:12.5px;margin:6px 0}
+.ps-h{display:grid;grid-template-columns:44px 1fr 1fr;gap:6px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#a3aec4;padding:0 2px}
+.ps-l{display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow:auto;padding:2px}
+.ps-row{display:grid;grid-template-columns:44px 1fr 1fr;gap:6px;align-items:stretch}
+.ps-lv{display:flex;align-items:center;justify-content:center;border-radius:8px;background:#16213a;font-weight:900;color:#6f7d99}
+.ps-row.on .ps-lv{background:#f2c230;color:#0b0e14}
+.ps-r{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;background:#16213a;border:1px solid #24304a;color:#e8edf6;text-align:left;font-size:13px;min-height:44px}
+.ps-r b{flex:1;font-weight:800}
+.ps-r small{font-size:11px;font-weight:900;text-transform:uppercase;color:#a3aec4}
+.ps-r.can{border-color:#3ddc84;background:#13301f}.ps-r.can small{color:#5be39a}
+.ps-r.got{opacity:.55}
+.ps-r.lk{opacity:.7}
+.ps-r.k-kit,.ps-r.k-boot{border-color:#c58af0}
+.ps-sw{width:18px;height:18px;border-radius:4px;flex:0 0 18px;border:1px solid rgba(255,255,255,.3)}
+.wd-ps{color:#ff9d7a!important}
+/* tören */
+.cer{position:fixed;inset:0;z-index:130;background:#05070d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow:hidden}
+.cer-spot{position:absolute;inset:-20%;background:radial-gradient(38% 30% at 50% 38%,rgba(255,225,140,.26),transparent 70%),conic-gradient(from 200deg at 50% -10%,transparent 0 40deg,rgba(255,230,160,.08) 48deg,transparent 56deg 304deg,rgba(255,230,160,.08) 312deg,transparent 320deg);animation:cerSw 6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes cerSw{to{transform:rotate(3deg) scale(1.04)}}
+.cer-in{position:relative;width:min(560px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;animation:cerIn .7s cubic-bezier(.2,.9,.3,1) both}
+@keyframes cerIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.cer-k{font-size:12px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#f2c230}
+.cer-t{font-size:46px;font-weight:900;font-style:italic;font-stretch:65%;text-transform:uppercase;margin:0;line-height:.95}
+.cer-m{font-size:30px;font-weight:900;font-stretch:70%;margin:0;line-height:1.05}
+.cer-s{color:#c9d1e0;font-size:15.5px;line-height:1.5;margin:0}
+.cer-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+.cer-n div{background:rgba(255,255,255,.05);border-radius:12px;padding:14px 6px}
+.cer-n b{display:block;font-size:40px;font-weight:900;color:#f2c230}
+.cer-n small{font-size:12px;color:#a3aec4;text-transform:uppercase;font-weight:800}
+.cer-env{position:relative;width:100%;padding:26px 18px 22px;border-radius:16px;background:linear-gradient(160deg,#2a2412,#111522);border:1px solid #6b5a22;animation:cerEnv .9s cubic-bezier(.2,1.3,.4,1) both}
+.cer-env.silver{background:linear-gradient(160deg,#252a33,#111522);border-color:#6d7787}
+.cer-env.bronze{background:linear-gradient(160deg,#2b1d12,#111522);border-color:#7a5232}
+@keyframes cerEnv{from{opacity:0;transform:rotateX(70deg) scale(.8)}to{opacity:1;transform:none}}
+.cer-env small{font-size:12px;color:#a3aec4;letter-spacing:.1em;text-transform:uppercase}
+.cer-env h3{font-size:34px;font-weight:900;font-style:italic;font-stretch:65%;text-transform:uppercase;margin:6px 0;color:#f2c230}
+.cer-env.silver h3{color:#dfe6ef}.cer-env.bronze h3{color:#e3a26a}
+.cer-env p{margin:0;color:#c9d1e0}
+.cer-tr{position:absolute;top:-18px;right:16px;font-size:34px;animation:cerTr 1.4s ease-in-out infinite alternate}
+@keyframes cerTr{to{transform:translateY(-4px) rotate(6deg)}}
+.cer-l{font-size:18px;font-weight:800;margin:0}.cer-l.up{color:#5be39a}.cer-l.down{color:#ff7a6e}.cer-l.warn{color:#f2c230}
+.cer-sp{margin-top:6px;padding:8px 14px;border-radius:20px;background:#13301f;color:#5be39a;font-weight:900}
+.cer-ft{position:relative;margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.cer-pg{display:flex;gap:6px}.cer-pg i{width:22px;height:4px;border-radius:2px;background:#24304a;display:block}.cer-pg i.on{background:#f2c230}
+/* merkez satırı */
+.v12row{grid-template-columns:repeat(4,minmax(0,1fr))}
+.md-tr{--mc:#4fb0ff}.md-ac{--mc:#f2c230}.md-ps{--mc:#ff7a59}.md-du{--mc:#3ddc84}
+.md-media{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;padding:10px 14px;background:linear-gradient(90deg,rgba(229,72,63,.22),rgba(229,72,63,.05));border-left:4px solid #e5483f}
+.md-media span{font-weight:900;font-size:14px;text-transform:uppercase;font-style:italic}
+.md-media small{color:#d3b6b3;font-size:12.5px}
+@media (max-width:760px){.v12row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.v12row .md-b{min-height:58px;padding:9px 10px;gap:8px}.v12row .md-t b{font-size:14.5px}.v12row .md-t small{font-size:11.5px}.v12row .md-ic{transform:scale(.85)}}
+/* düello */
+.du-hero{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:12px;background:linear-gradient(160deg,#13301f,#121a2c)}
+.du-hero span{font-size:34px}.du-hero p{margin:0;font-size:14.5px;line-height:1.45}
+.du-in{display:flex;gap:8px}
+.du-in input{flex:1;min-width:0;background:#0b111e;border:1px solid #2a3757;border-radius:10px;color:#fff;font-size:22px;font-weight:900;letter-spacing:.3em;text-align:center;text-transform:uppercase;padding:10px}
+.du-h{display:flex;flex-direction:column;gap:6px}
+.du-hr{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;background:#16213a;font-size:13px}
+.du-hr span{flex:1;color:#c9d1e0}.du-hr em{font-style:normal;font-weight:900;font-size:11.5px;text-transform:uppercase;color:#a3aec4}
+.du-hr.w em{color:#5be39a}.du-hr.l em{color:#ff7a6e}
+.du-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;padding:16px 8px;border-radius:14px;background:#121a2c}
+.du-vs small{display:block;font-size:12px;color:#a3aec4;font-weight:800}
+.du-vs b{display:block;font-size:34px;font-weight:900}
+.du-vs em{font-style:normal;font-size:12px;color:#a3aec4}
+.du-vs>span{font-weight:900;font-style:italic;font-stretch:70%;font-size:22px;color:#f2c230}
+.du-vs.w>span{color:#5be39a}.du-vs.l>span{color:#ff7a6e}
+.du-code{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:10px;background:#16213a}
+.du-code small{color:#a3aec4;font-size:12px;text-transform:uppercase;font-weight:800}
+.du-code b{font-size:24px;letter-spacing:.25em;color:#3ddc84}
+.v12row .md-new{top:5px;right:12px;font-size:9.5px;padding:1px 5px}
+.v12row .md-t{padding-right:4px}
+@media (max-width:760px){.v12row .md-new{right:8px;top:3px}.v12row .md-b{padding-top:14px}}
+.ps-r,.pr-o,.ach-c{white-space:normal}
+.press .pr-room,.press .pr-q p{color:#fff}
+.pr-sum b{color:#fff}
+.pr-o,.ps-r,.ach-c,.yt-n,.du-hr,.du-vs,.du-code,.du-hero{color:#e8edf6}
+.v12row .md-new{top:auto;bottom:6px;right:10px}
+/*V12-END*/
 
 
 /* telefon: gezinme çubuğu, son uygulamalar, hızlı dokunuş */
@@ -4900,7 +5074,7 @@ function headlines(r,errs){
   const src=()=>pick(['Spor Gazetesi','Fanatik Tribün','Saha Kenarı','90 Dakika','Gece Bülteni']);
   if(errs.length){ const e=errs[0];
     const t={penalti_temas:`${H}–${A} maçında penaltı tartışması`,elle_oynama:`"Elle oynama" kararı gündem oldu`,ofsayt_gol:`Ofsayt pozisyonu maçın önüne geçti`,orta_saha_faul:`Sert müdahaleye kart çıkmadı mı?`,dogso:`Son adam pozisyonunda kırmızı tartışması`,dirsek:`Dirsek pozisyonu gözden kaçtı`,top_disinda:`Top dışındaki olay sonrası tepki`,kaleci_engelleme:`Kaleciye faul var mıydı?`,gol_oncesi_faul:`Golden önce faul tartışması`,hucum_elle_gol:`Golde elle oynama şüphesi`,gol_cizgisi:`Top çizgiyi geçti mi?`,geri_pas:`Geri pas kararı yanlış uygulandı`,penalti_atisi:`Penaltı vuruşunda kural hatası`}[e.type]||`${sur} kararlarıyla eleştirildi`;
-    out.push({s:src(),t}); if(e.v==='israr') out.push({s:src(),t:`${sur} monitöre gitti ama kararını değiştirmedi`});
+    out.push({s:src(),t:t||`${H}–${A}: "${e.title}" kararı tartışılıyor`}); if(e.v==='israr') out.push({s:src(),t:`${sur} monitöre gitti ama kararını değiştirmedi`});
     out.push({s:src(),t:r<7.6?`Eski hakemler yorumladı: "${sur} kötü bir gün geçirdi"`:`Yorumcular ikiye bölündü: "${sur} genel olarak maçı tuttu"`});
   } else if(r>=8.8){ out.push({s:src(),t:`${sur}: Sahadaki en iyi isim`},{s:src(),t:`${H}–${A}: Tartışmasız bir hakem performansı`}); }
   else { out.push({s:src(),t:`${H} – ${A}: ${M.score[0]}-${M.score[1]}, hakem kararları gündemde değil`},{s:src(),t:`${sur} maçı sakin yönetti`}); }
@@ -9493,6 +9667,717 @@ Object.assign(PW_HEAD,{kacirdin:['Kaçırdıklarını geri al','Reklamsız oyun,
 function wdTryHTML(){ const P=WD_PREV; const list=P.tab==='kit'?REF_KITS:WD_BOOTS; const it=list.find(x=>x.id===P.id); if(!it) return '';
   return `<div class="wd-try">${v11g('crown','#f6c62b',22)}<p class="wd-tt">Önizleme: <b>${esc(it.name)}</b> · ${P.how==='tam'?'Tam Paket':'Premium'} ile kalıcı olarak senin</p><button class="btn sm primary" id="wdTryBuy">Kalıcı yap</button><button class="btn sm" id="wdTryX">Çıkar</button></div>`; }
 
+//   V12-BEGIN
+// =========================================================
+//   V12: yeni pozisyon tipleri · ofsayt çizgisi
+// =========================================================
+Object.assign(TYPE_TITLES,{avantaj:'Avantaj kararı',kaleci_8sn:'Kaleci topu bırakmıyor',top_disari:'Top oyun dışında mıydı?',kol_acisi:'Kol açısı tartışması'});
+Object.assign(LAWS,{
+ avantaj:'Kural 5: Hakem, faule uğrayan takım avantajdan yararlanacaksa oyunu sürdürebilir. Beklenen avantaj birkaç saniye içinde gerçekleşmezse hakem asıl ihlali cezalandırır. Avantaj uygulansa bile hak edilen kart, top oyun dışına çıktığında gösterilir.',
+ kaleci_8sn:'Kural 12: Kaleci topu elleriyle kontrol ettiği andan itibaren 8 saniyeden fazla tutarsa rakip takıma köşe vuruşu verilir. Hakem son 5 saniyeyi el işaretiyle sayar. Kaleci topu yere bırakıp ayakla oynarsa süre sıfırlanır.',
+ top_disari:'Kural 9: Top, yerde ya da havada kale çizgisini veya taç çizgisini tamamen geçtiğinde oyun dışıdır. Topun bir kısmı çizginin üzerindeyse oyun devam eder. Havadayken çizgiyi tamamen geçip falso ile geri dönen top da oyun dışıdır.',
+ kol_acisi:'Kural 12: Elle oynama, kol vücudu doğal olmayan şekilde büyüttüğünde ihlaldir. Kolun açısı tek başına belirleyici değildir; oyuncunun o andaki vücut hareketiyle açıklanabilen kol pozisyonu ihlal sayılmaz. Omuz hizasının üstündeki kol genellikle risktir.'
+});
+Object.assign(VICTIM,{avantaj:'A'});
+if(typeof ACAD_TOPICS!=='undefined'){ ACAD_TOPICS.push(['avantaj','Avantaj'],['kaleci_8sn','Kaleci 8 saniye'],['top_disari','Top oyun dışı'],['kol_acisi','Kol açısı']); }
+
+GEN.avantaj=function(c){
+  const base=GEN.orta_saha_faul(c); const inc=incidentBase('avantaj',c); const {ap}=c;
+  const off=base.cards.sari.p; const vic=ap;
+  const v=wpick([['olmadi',38],['oldu',34],['gec',18],['sert',10]]);
+  const sev = v==='sert'?'asiri':chance(.45)?'pervasiz':'dikkatsiz';
+  const tm=pickPlayer(c.M,c.ai,['MID','FWD'],[vic.no]);
+  const after={olmadi:`Avantaj işareti verdin. Top ${esc(pl(tm))}'ya geçti ama 2 saniye sonra rakip topu kaptı.`,oldu:`Avantaj işareti verdin. ${esc(pl(tm))} boş alanda ilerledi ve ceza sahasına girip şut çekti; kaleci kornere çeldi.`,gec:`Avantaj işareti verdin. ${esc(c.A.name)} pas yaparak rakip yarı alana yerleşti; 9 saniye sonra uzun bir pas rakibe gitti.`,sert:`Avantaj işareti verdin. Top ${esc(pl(tm))}'da kaldı, ama ${esc(vic.name.split(' ')[0])} yerde kalktı ve tedavi gerekiyor.`}[v];
+  inc.story=`<b>${esc(pl(off))}</b> orta sahada <b>${esc(pl(vic))}</b>'ya arkadan girdi. ${after} ${esc(c.A.name)} oyuncuları sana dönüp "Geri gel hocam!" diyor.`;
+  const sevT={dikkatsiz:'Dikkatsiz: ayağa geç kalarak',pervasiz:'Pervasız: hızlı ve kontrolsüz, arkadan',asiri:'Aşırı güç: krampon açık, bilek üstü'}[sev];
+  inc.facts=[
+    F('Faulün şiddeti',sevT,true,sev==='dikkatsiz'?'Pervasız olabilir':'Dikkatsiz gibi'),
+    F('Avantajın sonucu',{olmadi:'Gerçekleşmedi: 2 saniyede top kaybı',oldu:'Gerçekleşti: atak şutla sonuçlandı',gec:'Gerçekleşti: takım 9 saniye topa sahip oldu',sert:'Top hücumda kaldı ama ciddi faul hareketi var'}[v],true,v==='olmadi'?'Bir süre top kontrolü vardı':'Top hemen kaybedildi gibi'),
+    F('Geçen süre',{olmadi:'~2 saniye',oldu:'~6 saniye',gec:'~9 saniye',sert:'~3 saniye'}[v],false),
+    F('Faulün yeri','Orta saha, rakip yarı alana 15 m',false)];
+  inc.steps=[{id:'d',q:'Karar',opts:[{id:'geri_don',label:'Geri dön: ilk faulü ver'},{id:'avantaj',label:'Avantaj geçerli, oyun devam'},{id:'faul_yok',label:'Faul yoktu, devam'}]},{id:'c',q:'Disiplin',opts:cardOpts({sari:tag('D',off),kirmizi:tag('D',off)})}];
+  inc.cards={sari:{side:'D',p:off},kirmizi:{side:'D',p:off,red:true}}; inc.onD={geri_don:'fkA'}; inc.reviewable=false; inc.redReview=true;
+  const card=sev==='asiri'?'kirmizi':sev==='pervasiz'?'sari':'yok';
+  if(v==='olmadi'){ inc.correct={d:'geri_don',c:card}; inc.explain='Beklenen avantaj birkaç saniye içinde gerçekleşmedi: hakem geri dönüp ilk faulü cezalandırmalı.'+(card==='sari'?' Pervasız müdahale: sarı kart.':' Dikkatsiz faul, kart gerekmez.'); }
+  else if(v==='oldu'){ inc.correct={d:'avantaj',c:card}; inc.accept=card==='sari'?[]:[{d:'avantaj',c:'sari'}]; inc.explain='Avantaj gerçekleşti: atak şutla sonuçlandı. Geri dönülmez.'+(card==='sari'?' Pervasız müdahalenin sarısı top oyun dışına çıkınca gösterilir.':''); }
+  else if(v==='gec'){ inc.correct={d:'avantaj',c:card}; inc.partial=[{d:'geri_don',c:card}]; inc.explain='Takım 9 saniye topa sahip oldu: avantaj gerçekleşmiş sayılır. Sonradan top kaybı için geri dönülmez.'+(card==='sari'?' Kart, top oyun dışına çıkınca gösterilir.':''); }
+  else { inc.correct={d:'geri_don',c:'kirmizi'}; inc.partial=[{d:'avantaj',c:'kirmizi'}]; inc.explain='Ciddi faul hareketinde (aşırı güç) bariz bir gol fırsatı yoksa avantaj uygulanmaz; oyunu durdur, kırmızı kart göster ve oyuncunun tedavisini sağla.'; }
+  inc.pos='orta_saha'; inc.dia=base.dia; inc.sx={...base.sx,clean:false,ballPlayed:false};
+  inc.dia.arrows=[{f:[34,28],t:[34,21.8],k:'run'},{f:[34.5,20.5],t:[41.5,13.8],k:'pass'}];
+  return inc;
+};
+
+GEN.kaleci_8sn=function(c){
+  const inc=incidentBase('kaleci_8sn',c); const {gk,ap}=c; // ap: baskı yapan hücumcu
+  const v=wpick([['uzun',36],['kisa',28],['birakti',18],['sakat',18]]);
+  const lead=c.M.score[c.di]>c.M.score[c.ai];
+  inc.story=`Köşe vuruşu sonrası kaleci <b>${esc(pl(gk))}</b> topu göğsüne aldı. ${lead?esc(c.D.name)+' önde ve kaleci acele etmiyor. ':''}<b>${esc(pl(ap))}</b> sana dönüp parmaklarıyla saymaya başladı: "Süre! Süre!"`;
+  const tx={uzun:'~10 saniye: son 5 saniyeyi elinle saydın, kaleci yine de bırakmadı',kisa:'~6 saniye; top elinden çıktı',birakti:'Elinde 5 saniye tuttu, yere bıraktı, ayağıyla oynadı ve tekrar eline aldı',sakat:'Topu tutarken hücumcuyla çarpıştı, yerde tedavi bekliyor'}[v];
+  inc.facts=[F('Topu elinde tutma süresi',tx,true,v==='kisa'?'8 saniyeyi geçmiş olabilir':'Süre dolmamış gibi'),
+    F('Skor durumu',lead?esc(c.D.short)+' önde, kaleci zaman geçiriyor':'Berabere',false),
+    F('Kalecinin durumu',v==='sakat'?'Yerde, ağrı içinde':'Ayakta, rahat',v==='sakat')];
+  inc.steps=[{id:'d',q:'Karar',opts:[{id:'devam',label:'İhlal yok, devam'},{id:'korner',label:'8 saniye: rakibe köşe vuruşu'},{id:'endirekt',label:'Endirekt serbest vuruş'}]},{id:'c',q:'Disiplin',opts:cardOpts({sari:tag('D',gk)})}];
+  inc.cards={sari:{side:'D',p:gk}}; inc.reviewable=false; inc.factual=true;
+  if(v==='uzun'){ inc.correct={d:'korner',c:'yok'}; inc.accept=[{d:'korner',c:'sari'}]; inc.explain='Kaleci topu 8 saniyeden fazla elinde tuttu. Kurala göre ceza endirekt serbest vuruş değil, rakip takıma köşe vuruşudur.'; }
+  else if(v==='birakti'){ inc.correct={d:'devam',c:'yok'}; inc.explain='Kaleci topu yere bırakıp ayağıyla oynadığında elle kontrol sona erer; tekrar eline alması geri pas olmadıkça serbesttir ve süre yeniden başlar.'; }
+  else if(v==='sakat'){ inc.correct={d:'devam',c:'yok'}; inc.explain='Kaleci sakatlık nedeniyle yerdeyken süre işlemez; hakem oyunu tedavi için durdurur. İhlal yok.'; }
+  else { inc.correct={d:'devam',c:'yok'}; inc.explain='Top 8 saniye dolmadan bırakıldı. Hücumcuların baskısı kararı değiştirmez.'; }
+  inc.pos='korner';
+  inc.dia={mode:'box',pl:[{x:34,y:3.2,s:'G',n:gk.no,hl:1},{x:36.5,y:5,s:'A',n:ap.no,hl:1},{x:30,y:7,s:'D',n:ri(2,6)},{x:40,y:9,s:'D',n:ri(13,18)},{x:28,y:11,s:'A',n:ri(7,11)}],arrows:[{f:[67.5,.6],t:[34,3],k:'pass'}],ball:[34,3.4],mark:[34,3.2]};
+  inc.sx={v};
+  return inc;
+};
+
+GEN.top_disari=function(c){
+  const inc=incidentBase('top_disari',c); const {ap,gk}=c; const cr=pickPlayer(c.M,c.ai,['MID','FWD'],[ap.no]);
+  const v=wpick([['tam',38],['cizgide',36],['havada',26]]); const arSee=chance(.6);
+  inc.story=`<b>${esc(pl(cr))}</b> çizgiye inip son anda topu ortaladı, <b>${esc(pl(ap))}</b> kafayla ağlara gönderdi! ${esc(c.D.name)} oyuncuları "Top dışarı çıkmıştı!" diye yardımcı hakeme koşuyor.`;
+  const tx={tam:'Orta anında topun tamamı kale çizgisini ~3 cm geçmişti',cizgide:'Orta anında topun bir kısmı hâlâ çizginin üzerindeydi',havada:'Top havada falso ile çizginin tamamen dışına çıktı, sonra sahaya geri döndü'}[v];
+  const out=v!=='cizgide';
+  inc.facts=[F('Orta anında top',tx,true,out?'Çizginin üzerinde gibi':'Tamamen dışarıda gibi'),
+    F('Yardımcı hakem',arSee?(out?'Bayrakla top dışarı işareti verdi':'Oyun devam işareti verdi'):(out?'Ceza sahası hizasında, açısı kapalıydı; işaret vermedi':'Top dışarı işareti verdi'),false),
+    F('Golü atan','Ofsayt yok, temiz kafa vuruşu',false)];
+  inc.steps=[{id:'d',q:'Karar',opts:[{id:'gol_gecerli',label:'Gol geçerli'},{id:'gol_iptal',label:'Gol iptal: top oyun dışıydı'}]}];
+  inc.onD={gol_gecerli:'goalA'}; inc.factual=true; inc.reviewable=true;
+  inc.correct={d:out?'gol_iptal':'gol_gecerli'};
+  inc.explain=v==='tam'?'Topun tamamı kale çizgisini geçtiği anda oyun dışıdır: gol iptal, kale vuruşu.':v==='havada'?'Havadayken çizgiyi tamamen geçen top, falso ile geri dönse bile oyun dışıdır: gol iptal, kale vuruşu.':'Topun bir kısmı çizginin üzerindeyse top oyundadır: gol geçerli.';
+  inc.pos='kanat_atak';
+  inc.dia={mode:'box',pl:[{x:58,y:.6,s:'A',n:cr.no,hl:1},{x:35,y:6,s:'A',n:ap.no,hl:1},{x:34,y:1.4,s:'G',n:gk.no},{x:37,y:5,s:'D',n:ri(2,6)},{x:55,y:2.5,s:'D',n:ri(13,18)},{x:68.6,y:9,s:'AR',n:0}],arrows:[{f:[52,8],t:[58,.8],k:'run'},{f:[58.2,.2],t:[35,6],k:'pass'},{f:[35,6],t:[33,.3],k:'shot'}],ball:[58.2,v==='cizgide'?.05:-.2],mark:[58.2,0]};
+  inc.sx={v};
+  return inc;
+};
+
+GEN.kol_acisi=function(c){
+  const inc=GEN.elle_oynama(c); inc.type='kol_acisi'; inc.title=TYPE_TITLES.kol_acisi; inc.law=LAWS.kol_acisi;
+  const {ap,dp}=c;
+  const v=wpick([['a20',16],['a45',18],['a80',22],['a80sic',16],['a130',14],['destek',14]]);
+  const arm={a20:'bitisik',a45:'dogal',a80:'siluet',a80sic:'siluet',a130:'omuz',destek:'destek'}[v];
+  inc.sx={arm,deliberate:false,deflect:false};
+  const ang={a20:'~20°: kol gövdeye bitişik',a45:'~45°: koşu hareketiyle uyumlu',a80:'~80°: kol yana açık, vücudun kapladığı alan büyüyor',a80sic:'~80°: kol yana açık',a130:'~130°: kol omuz hizasının üstünde',destek:'~60°: kayarken yere destek veren kol'}[v];
+  const mov={a20:'Ayakta, şutu bloke etmeye çalışıyor',a45:'Koşu sırasında, ritmine uygun',a80:'Ayakta duruyor, belirgin bir hareket yok',a80sic:'Kafa topu için sıçrarken denge kolu',a130:'Ayakta, kollarını kaldırıp blok yapıyor',destek:'Kayarak müdahale, kol vücut ile zemin arasında'}[v];
+  inc.story=`<b>${esc(pl(ap))}</b>'nın ceza sahasına yaptığı orta <b>${esc(pl(dp))}</b>'ın koluna çarptı! ${esc(c.A.name)} oyuncuları kollarını açıp sana gösteriyor: "Bu açı penaltı!"`;
+  inc.facts=[F('Kol açısı (gövdeye göre)',ang,true,v==='a20'||v==='a45'?'Kol açık olabilir':'Vücuda yakın gibi'),
+    F('Vücut hareketi',mov,v==='a80sic'||v==='destek'||v==='a80',v==='a80sic'?'Duruyor gibi':'Sıçrıyor olabilir'),
+    F('Mesafe','Orta 8 m mesafeden geldi',false),
+    F('Kola doğru hareket','Hayır, kol topa doğru gitmedi',false)];
+  inc.accept=[]; inc.partial=[]; inc.borderline=false;
+  const off = v==='a80'||v==='a130';
+  if(off){ inc.correct={d:'penalti',c:'yok'}; inc.explain=v==='a130'?'Kol omuz hizasının üstünde ve vücut hareketiyle açıklanamıyor: elle oynama, penaltı.':'Kol yana açık ve oyuncu sıçrama ya da düşme gibi bir hareket yapmıyor: vücut doğal olmayan şekilde büyütüldü, penaltı.'; }
+  else if(v==='a80sic'){ inc.correct={d:'devam',c:'yok'}; inc.accept=[{d:'penalti',c:'yok'}]; inc.borderline=true; inc.explain='Açı geniş ama sıçrama sırasında denge için açılan kol vücut hareketiyle açıklanabilir. Devam en güçlü yorum; penaltı da savunulabilir.'; }
+  else { inc.correct={d:'devam',c:'yok'}; inc.explain=v==='destek'?'Kayarken yere destek veren kol ihlal değildir.':'Kol vücuda yakın ve hareketine uygun; açı tek başına ihlal yaratmaz.'; }
+  return inc;
+};
+
+// animasyon: yeni tipleri mevcut sahnelere bağla
+(function(){ const _a=animSpec; const B={avantaj:'orta_saha_faul',kol_acisi:'elle_oynama'};
+  animSpec=function(inc){
+    if(B[inc.type]) return _a({...inc,type:B[inc.type]});
+    if(inc.type==='kaleci_8sn') return {gk:'catch',contact:false};
+    if(inc.type==='top_disari') return {gk:'dive',gkT:.86,contact:false,headerA:true};
+    return _a(inc);
+  };
+})();
+
+// maç programına serpiştir
+const V12_TYPES={none:['avantaj','kaleci_8sn','top_disari','kol_acisi'],var:['top_disari','kol_acisi'],ar:['top_disari']};
+(function(){ const _b=buildMatch;
+  buildMatch=function(fx){ const m=_b(fx); try{
+    const pool=V12_TYPES[fx.role||'none']||[]; let n=0;
+    m.schedule.forEach(e=>{ if(e.kind==='inc'&&pool.length&&n<2&&chance(fx.role?.18:.24)){ e.type=pick(pool); n++; } });
+  }catch(e){} return m; };
+})();
+
+// ---------- ofsayt çizgisi mini oyunu ----------
+function lnSetup(inc){
+  const pk=inc.sx&&inc.sx.posKey; if(!pk) return null;
+  const diff={on30:-.30,on100:-1.0,ayni:0,geri:.5}[pk];
+  const r=seeded(hash(inc.title+inc.minute+'ln'));
+  const dFoot=.12+r()*.18;            // savunmacının kaleye en yakın vücut parçası (ayak/diz), gövdeden önde
+  const aPart=.08+r()*.2;             // hücumcunun en önde olan geçerli parçası (diz/omuz)
+  const L=0;                          // savunmacı gövde merkezi
+  const dLine=L-dFoot;
+  const aLine=dLine+diff;             // hücumcunun geçerli en ön noktası
+  const aBody=aLine+aPart;            // hücumcu gövde merkezi
+  const armTip=aLine-(.2+r()*.25);    // kol: ofsayta dahil değil (tuzak)
+  return {dLine,aLine,aBody,armTip,L,dFoot,aPart,diff,pk};
+}
+function lnOpen(inc,onDone){
+  const g=lnSetup(inc); if(!g) return;
+  const W=340,H=380,PXM=95, y0=H*.52; // y0: savunmacı gövdesi; yukarı = kaleye doğru
+  const Y=m=>y0+m*PXM; // m negatif → yukarı
+  const xD=W*.33, xA=W*.66;
+  const body=(x,cy,col,num,foot,arm,flip)=>`<g>
+    <ellipse cx="${x}" cy="${Y(cy)}" rx="30" ry="15" fill="${col}" stroke="#0b0e14" stroke-width="2"/>
+    <circle cx="${x}" cy="${Y(cy)}" r="10" fill="#e9c39b" stroke="#0b0e14" stroke-width="1.5"/>
+    <text x="${x}" y="${Y(cy)+30}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${num}</text>
+    ${foot!=null?`<path d="M${x+(flip?-12:12)} ${Y(cy)} L${x+(flip?-16:16)} ${Y(foot)}" stroke="${col}" stroke-width="11" stroke-linecap="round"/><ellipse cx="${x+(flip?-16:16)}" cy="${Y(foot)+3}" rx="6" ry="4" fill="#111"/>`:''}
+    ${arm!=null?`<path d="M${x+(flip?28:-28)} ${Y(cy)} L${x+(flip?36:-36)} ${Y(arm)}" stroke="${col}" stroke-width="7" stroke-linecap="round"/><circle cx="${x+(flip?36:-36)}" cy="${Y(arm)}" r="5" fill="#e9c39b"/>`:''}
+  </g>`;
+  const pitch=`<rect width="${W}" height="${H}" fill="#2f7d3a"/>${[0,1,2,3,4,5,6].map(i=>`<rect y="${i*60-10}" width="${W}" height="30" fill="#2a7334"/>`).join('')}<text x="${W/2}" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="rgba(255,255,255,.7)" letter-spacing="2">▲ KALE YÖNÜ</text>`;
+  const svg=`<svg viewBox="0 0 ${W} ${H}" id="lnSvg" style="width:100%;max-width:420px;touch-action:none;border-radius:12px;display:block;margin:0 auto">${pitch}
+    ${body(xD,0,'#3a6fd8',inc.dia.pl[1]?inc.dia.pl[1].n:4,g.dLine,null,false)}
+    ${body(xA,g.aBody,'#d84a3a',(inc.dia.pl.find(p=>p.hl)||{n:9}).n,g.aLine,g.armTip,true)}
+    <g id="lnD"><rect x="0" y="-14" width="${W}" height="28" fill="transparent"/><line x1="0" x2="${W}" y1="0" y2="0" stroke="#4fb0ff" stroke-width="2.5"/><rect x="6" y="-11" width="70" height="20" rx="4" fill="#4fb0ff"/><text x="41" y="4" text-anchor="middle" font-size="11" font-weight="900" fill="#08121d">SAVUNMA</text></g>
+    <g id="lnA" style="display:none"><rect x="0" y="-14" width="${W}" height="28" fill="transparent"/><line x1="0" x2="${W}" y1="0" y2="0" stroke="#ff5b4a" stroke-width="2.5"/><rect x="${W-76}" y="-11" width="70" height="20" rx="4" fill="#ff5b4a"/><text x="${W-41}" y="4" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">HÜCUM</text></g>
+  </svg>`;
+  const box=document.createElement('div'); box.className='ln-ov'; box.innerHTML=`<div class="ln-in"><div class="eyebrow">VAR · Ofsayt çizgisi</div><h3 id="lnQ">1/2 · Mavi çizgiyi savunmacının kaleye en yakın noktasına çek</h3>
+    <p class="muted" id="lnT">Gövde, ayak ve dizler sayılır. Kollar sayılmaz.</p>${svg}
+    <div class="ln-ctl"><button class="btn sm" id="lnUp">▲ 1 cm</button><button class="btn sm" id="lnDn">▼ 1 cm</button><button class="btn primary sm" id="lnOk">Çizgiyi sabitle</button></div><div id="lnR"></div></div>`;
+  document.body.appendChild(box);
+  // süreyi dondur
+  let freeze=null; if(typeof TIMER!=='undefined'&&TIMER){ const el=Date.now()-TIMER_T0; freeze=setInterval(()=>{ TIMER_T0=Date.now()-el; },50); }
+  const svgEl=box.querySelector('#lnSvg'); let step=0; const pos=[Y(.9),Y(-1.4)]; const lines=[box.querySelector('#lnD'),box.querySelector('#lnA')];
+  const draw=()=>lines.forEach((l,i)=>l.setAttribute('transform',`translate(0 ${pos[i]})`)); draw();
+  const toSvg=e=>{ const r=svgEl.getBoundingClientRect(); return (e.clientY-r.top)/r.height*H; };
+  let drag=false; svgEl.addEventListener('pointerdown',e=>{ drag=true; svgEl.setPointerCapture(e.pointerId); pos[step]=clamp(toSvg(e),20,H-10); draw(); });
+  svgEl.addEventListener('pointermove',e=>{ if(!drag) return; pos[step]=clamp(toSvg(e),20,H-10); draw(); });
+  svgEl.addEventListener('pointerup',()=>{ drag=false; });
+  box.querySelector('#lnUp').onclick=()=>{ pos[step]-=PXM/100; draw(); }; box.querySelector('#lnDn').onclick=()=>{ pos[step]+=PXM/100; draw(); };
+  box.querySelector('#lnOk').onclick=()=>{
+    if(step===0){ step=1; lines[1].style.display=''; box.querySelector('#lnQ').textContent='2/2 · Kırmızı çizgiyi hücumcunun kaleye en yakın geçerli noktasına çek'; box.querySelector('#lnT').textContent='Dikkat: kol ve el ofsayta dahil değil.'; haptic('light'); return; }
+    const m=p=>(p-y0)/PXM; const uD=m(pos[0]), uA=m(pos[1]);
+    const errD=Math.abs(uD-g.dLine), errA=Math.abs(uA-g.aLine);
+    const userDiff=uA-uD; const cm=Math.round(Math.abs(userDiff)*100);
+    const verdict = userDiff < -.05 ? 'Ofsayt pozisyonu' : 'Ofsayt pozisyonu değil';
+    const acc=Math.max(0,100-Math.round((errD+errA)*100*2.2));
+    const armTrap = Math.abs(uA-g.armTip)<.06;
+    inc.lnDone={acc,verdict,cm,ok:(userDiff<-.05)===(g.diff<0)};
+    // kullanıcının ölçümü olgu olarak eklenir (yanlış ölçüm yanlış bilgi verir)
+    inc.facts=inc.facts.filter(f=>f.label!=='Çizgi ölçümün'); inc.facts.unshift(F('Çizgi ölçümün',`${verdict} · fark ${cm} cm (${userDiff<0?'hücumcu önde':'hücumcu geride/aynı'})`,false));
+    S.v12=S.v12||{}; S.v12.lnBest=Math.max(S.v12.lnBest||0,acc); S.v12.lnN=(S.v12.lnN||0)+1; if(acc>=90) v12Ach('cetvel');
+    box.querySelector('#lnR').innerHTML=`<div class="ln-res ${acc>=80?'g':acc>=50?'a':'r'}"><b>${esc(verdict)}</b><span>Ölçtüğün fark: ${cm} cm · Çizim isabeti %${acc}</span>${armTrap?'<em>Kırmızı çizgiyi kola çektin: kol ofsayta dahil değil.</em>':''}</div><button class="btn primary" id="lnClose">Karar ekranına dön</button>`;
+    box.querySelector('.ln-ctl').remove();
+    box.querySelector('#lnClose').onclick=()=>{ if(freeze) clearInterval(freeze); box.remove(); const f=$('#facts'); if(f) f.innerHTML=factsHTML(inc); onDone&&onDone(); };
+  };
+}
+// karar ekranına "Çizgi çek" düğmesi (VAR'lı maçlar ve VAR odası)
+(function(){ const _im=incidentMain;
+  incidentMain=function(inc){ _im(inc); try{
+    if(inc.type==='ofsayt_gol'&&M&&M.fx&&M.fx.vr&&inc.sx&&inc.sx.posKey){ const t=document.querySelector('#modal .tools'); if(t){ t.insertAdjacentHTML('beforeend','<button class="btn sm" id="bLine">VAR çizgisi çek</button>'); $('#bLine').onclick=()=>{ $('#bLine').disabled=true; lnOpen(inc); }; } }
+  }catch(e){} };
+})();
+// ofsayt üreticisine konum anahtarını kaydet (metne değil çizime bakarak; çeviriden etkilenmez)
+(function(){ const _o=GEN.ofsayt_gol; GEN.ofsayt_gol=function(c){ const inc=_o(c); try{ if(inc.sx.who==='scorer'&&inc.dia&&inc.dia.mark){ const d=Math.round((inc.dia.mark[1]-inc.dia.off)*10)/10; inc.sx.posKey={'-0.4':'on30','-1.1':'on100','0':'ayni','0.6':'geri'}[String(d)]; } }catch(e){} return inc; }; })();
+
+// =========================================================
+//   V12: maç öncesi gözlemci dosyası · derbi haftası
+// =========================================================
+function v12S(){ if(!S) return {}; if(!S.v12) S.v12={}; const v=S.v12; v.c=v.c||{}; v.ach=v.ach||{}; v.sp=v.sp||0; v.tree=v.tree||{}; v.media=v.media||0; v.sd=v.sd||[]; return v; }
+function v12Cnt(k,n){ const v=v12S(); v.c[k]=(v.c[k]||0)+(n==null?1:n); return v.c[k]; }
+
+const DOS_TAGS={
+  dalis:{t:'Simülasyona meyilli',d:n=>`${n} son 5 maçta 2 kez simülasyondan sarı gördü. Ceza sahasında düşüşlerine dikkat.`,side:'A'},
+  sert:{t:'Sert müdahaleci',d:n=>`${n} sezonun en çok faul yapan oyuncularından. Orta sahada geç ve sert girer.`,side:'D'},
+  kol:{t:'Blokta kol açıyor',d:n=>`${n} şut bloklarken kollarını yana açma eğiliminde. Elle oynama pozisyonlarında gözün onda olsun.`,side:'D'},
+  itiraz:{t:'İtirazcı kaptan',d:n=>`${n} her kararda hakemin üzerine gidiyor. Erken sınır çizmezsen maçın ısısı yükselir.`,side:'X'},
+  sarili:{t:'Ceza sınırında',d:n=>`${n} bir sarı kart daha görürse gelecek maç cezalı. Tribün ve kulübe her kartını izleyecek.`,side:'X'}
+};
+const DOS_TEAM={
+  uzun:{t:'Uzun top oynuyor',d:t=>`${t} savunma arkasına sık uzun top atıyor: ofsayt çizgisinde yoğun bir maç olabilir.`},
+  duran:{t:'Duran top tehlikesi',d:t=>`${t} gollerinin yarısını duran toptan buluyor. Kornerlerde tutma ve itmelere dikkat.`},
+  zaman:{t:'Önde olunca oyunu yavaşlatıyor',d:t=>`${t} önde olduğunda kaleci ve oyuncular zaman geçiriyor. 8 saniye kuralını aklında tut.`}
+};
+function dosBuild(){
+  if(!M||M.fx.role||M.fx.kind==='acad') return null;
+  const r=seeded(hash(M.fx.home+'|'+M.fx.away+'|'+S.season+'|'+S.week));
+  const pk=a=>a[Math.floor(r()*a.length)];
+  const sq=s=>squad(s?M.A:M.H).pl.filter(p=>p.pos!=='GK');
+  const out={pl:[],team:[]}; const keys=Object.keys(DOS_TAGS); const used=new Set();
+  const nPl=2+(M.fx.imp>=3?1:0);
+  for(let i=0;i<nPl;i++){ let k; let g=0; do{ k=pk(keys); }while(used.has(k)&&g++<20); used.add(k);
+    const side=r()<.5?0:1; const tg=DOS_TAGS[k]; const pos=tg.side==='A'?['FWD','MID']:tg.side==='D'?['DEF','MID']:null;
+    const cand=sq(side).filter(p=>!pos||pos.includes(p.pos)); const p=pk(cand.length?cand:sq(side));
+    out.pl.push({k,side,no:p.no,name:p.name}); }
+  const tk=pk(Object.keys(DOS_TEAM)); out.team.push({k:tk,side:r()<.5?0:1});
+  return out;
+}
+function dosTag(side,no,k){ return !!(M&&M.dos&&M.dos.pl.some(x=>x.side===side&&x.no===no&&(!k||x.k===k))); }
+function dosHTML(d){ if(!d) return '';
+  const tn=s=>esc((s?M.A:M.H).short||(s?M.A:M.H).name);
+  return `<div class="panel stack dos"><div class="dos-h"><h3>Gözlemci dosyası</h3><span class="chip">${'Gizli not'}</span></div>
+    ${d.pl.map(x=>`<div class="dos-r"><span class="dos-n">${x.no}</span><div><b>${esc(DOS_TAGS[x.k].t)} · ${tn(x.side)}</b><small>${esc(DOS_TAGS[x.k].d(x.name))}</small></div></div>`).join('')}
+    ${d.team.map(x=>`<div class="dos-r"><span class="dos-n t">${crest(x.side?M.A:M.H,26)}</span><div><b>${esc(DOS_TEAM[x.k].t)}</b><small>${esc(DOS_TEAM[x.k].d((x.side?M.A:M.H).name))}</small></div></div>`).join('')}
+    <p class="muted dos-f">${'"Takım analizi" hazırlığını seçersen bu oyuncular pozisyona karıştığında karar ekranında hatırlatma görürsün.'}</p></div>`;
+}
+
+// büyük maç (derbi haftası)
+function bigCheck(fx){ if(!fx||fx.role||fx.kind!=='dom') return false; return !!fx.derby || ((S.week||1)%4===0 && fx.imp>=2); }
+
+(function(){ const _p=prematchUI;
+  prematchUI=function(){ _p(); try{
+    M.dos=dosBuild(); M.big=bigCheck(M.fx);
+    const g=document.querySelector('#overlay .grid2'); if(g&&M.dos) g.insertAdjacentHTML('afterend',dosHTML(M.dos));
+    if(M.big){ const st=document.querySelector('#overlay .stage'); if(st) st.insertAdjacentHTML('beforeend',`<div class="big-ban"><span>${M.fx.derby?'DERBİ HAFTASI':'BÜYÜK MAÇ ATAMASI'}</span><small>${'Ödül ×1,5 · Hata payı az · Tribün ateşli'}</small></div>`);
+      const p=document.querySelector('#overlay .panel .row:last-of-type'); const ch=document.querySelector('#overlay .panel .row .chip'); if(ch) ch.insertAdjacentHTML('beforebegin','<span class="chip r">Büyük maç</span>'); }
+    if(M.dos){ const t=M.dos.team[0]; if(t&&t.k==='uzun'){ const e=M.schedule.find(e=>e.kind==='inc'&&e.type!=='ofsayt_gol'); if(e){ e.type='ofsayt_gol'; e.side=t.side; } }
+      if(t&&t.k==='duran'){ const e=M.schedule.find(e=>e.kind==='inc'&&!['korner_cekme','ofsayt_gol'].includes(e.type)); if(e){ e.type='korner_cekme'; e.side=t.side; } }
+      if(t&&t.k==='zaman'){ const e=M.schedule.filter(e=>e.kind==='inc'&&e.min>60).find(e=>!['ofsayt_gol','penalti_temas'].includes(e.type)); if(e){ e.type='kaleci_8sn'; e.side=1-t.side; } }
+      M.dos.pl.forEach(x=>{ if(x.k==='dalis'){ const e=M.schedule.find(e=>e.kind==='inc'&&e.type==='orta_saha_faul'); if(e){ e.type='penalti_temas'; e.side=x.side; } else { const e2=M.schedule.find(e=>e.kind==='inc'&&e.type==='penalti_temas'); if(e2) e2.side=x.side; } }
+        if(x.k==='kol'){ const e=M.schedule.find(e=>e.kind==='inc'&&(e.type==='elle_oynama'||e.type==='kol_acisi')); if(e) e.side=1-x.side; } });
+    }
+  }catch(e){ console.warn(e); } };
+})();
+
+(function(){ const _k=kickOff;
+  kickOff=function(prep){ try{ if(M){ M.prep=prep; v12Tree.apply(M);
+      if(M.big){ M.temp=clamp(M.temp+12,0,100); M.dtMod=(M.dtMod||0)-2; }
+      if(M.dos&&M.dos.pl.some(x=>x.k==='itiraz')) M.temp=clamp(M.temp+5,0,100);
+      const md=v12S().media||0; if(md>=60){ M.temp=clamp(M.temp+Math.round((md-50)/8),0,100); M.dtMod=(M.dtMod||0)-1; }
+    } }catch(e){ console.warn(e); } _k(prep);
+    try{ if(M&&M.big){ setTimeout(()=>{ if(M&&!M.done&&!M.auto) matchBanner&&matchBanner('big',M.fx.derby?'DERBİ':'BÜYÜK MAÇ','Ödül ×1,5'); },1400); } }catch(e){} };
+})();
+
+// dosyadaki oyuncuları pozisyonlara sok ve davranışlarını yansıt
+(function(){ const _c=ctxFor;
+  ctxFor=function(Mx,ai){ const c=_c(Mx,ai); try{ if(Mx&&Mx===M&&M.dos){ const di=1-ai;
+      for(const x of M.dos.pl){ const t=team(x.side?M.fx.away:M.fx.home); const p=squad(t).pl.find(p=>p.no===x.no); if(!p||M.sentOff[x.side].includes(p.no)) continue;
+        if(x.side===ai&&x.k==='dalis'&&chance(.55)&&p.no!==c.dp.no) c.ap=p;
+        if(x.side===di&&['sert','kol','sarili'].includes(x.k)&&chance(.5)&&p.no!==c.ap.no) c.dp=p; } } }catch(e){} return c; };
+  const reroll=(name,test,n)=>{ const g=GEN[name]; GEN[name]=function(c){ let inc=g(c); try{ if(M&&M.dos&&test.who(c)&&chance(test.p)){ let k=0; while(!test.ok(inc)&&k++<n) inc=g(c); } }catch(e){} return inc; }; };
+  reroll('penalti_temas',{who:c=>dosTag(c.ai,c.ap.no,'dalis'),p:.6,ok:i=>i.sx&&i.sx.kind==='dalis'},8);
+  reroll('orta_saha_faul',{who:c=>dosTag(c.di,c.dp.no,'sert'),p:.65,ok:i=>i.sx&&i.sx.force!=='kontrollu'},8);
+  reroll('elle_oynama',{who:c=>dosTag(c.di,c.dp.no,'kol'),p:.6,ok:i=>i.sx&&['siluet','omuz'].includes(i.sx.arm)},8);
+})();
+// karar ekranında hatırlatma (yalnızca "Takım analizi" hazırlığıyla)
+(function(){ const _im=incidentMain;
+  incidentMain=function(inc){ _im(inc); try{
+    if(M&&M.dos&&M.prep==='analiz'){ const hits=M.dos.pl.filter(x=>(x.side===inc.ai&&inc.goalScorer&&inc.goalScorer.no===x.no)||(inc.cards&&Object.values(inc.cards).some(cd=>cd&&cd.p&&cd.p.no===x.no&&((cd.side==='D'?inc.di:inc.ai)===x.side))));
+      if(hits.length){ const st=document.querySelector('#modal .story'); if(st) st.insertAdjacentHTML('afterend',hits.map(x=>`<div class="dos-hit"><b>Dosya</b> ${x.no} numara: ${esc(DOS_TAGS[x.k].t.toLowerCase())}</div>`).join('')); v12Cnt('dosHit'); } }
+  }catch(e){} };
+})();
+(function(){ const _sm=startMatch; startMatch=function(id,auto){ if(auto){ const fx=fxById(id); window.__v12auto=fx; } try{ return _sm(id,auto); } finally{ window.__v12auto=null; } };
+  const _b=buildMatch; buildMatch=function(fx){ const m=_b(fx); try{ if(window.__v12auto&&window.__v12auto===fx){ m.big=bigCheck(fx); v12Tree.apply(m); } }catch(e){} return m; }; })();
+
+// =========================================================
+//   V12: hakem yetenek ağacı
+// =========================================================
+const TREE=[
+ {id:'goz',name:'Göz',ic:'eye',col:'#4fb0ff',sub:'Görüş ve pozisyon okuma',n:[
+   {id:'goz1',t:'Keskin bakış',d:'Bütün pozisyonlarda görüş +%4.',c:1},
+   {id:'goz2',t:'Yavaş çekim hafızası',d:'Her pozisyonda net göremediğin bir olgu kendiliğinden netleşir.',c:1},
+   {id:'goz3',t:'Çizgi gözü',d:'Ofsayt ve top oyun dışı pozisyonlarında belirleyici olgu her zaman net görünür.',c:2},
+   {id:'goz4',t:'Simülasyon radarı',d:'Ceza sahası temaslarında "Temas" olgusu her zaman net görünür.',c:2},
+   {id:'goz5',t:'Kartal gözü',d:'Görüş ek +%6 ve hiçbir pozisyonda %55\'in altına düşmez.',c:3}]},
+ {id:'kon',name:'Kondisyon',ic:'heart',col:'#3ddc84',sub:'Enerji, tempo ve son dakikalar',n:[
+   {id:'kon1',t:'Dayanıklılık',d:'Maç başına enerji kaybı 3 puan az.',c:1},
+   {id:'kon2',t:'Patlayıcı start',d:'Maça +8 kondisyonla başlarsın.',c:1},
+   {id:'kon3',t:'Son düdüğe kadar',d:'75. dakikadan sonra görüş +%4.',c:2},
+   {id:'kon4',t:'Hızlı toparlanma',d:'Her maç sonrası ek +5 enerji yenilenir.',c:2},
+   {id:'kon5',t:'Maraton',d:'Kondisyonun maç boyunca 70\'in altına düşmez, uzatmalarda görüş kaybı yok.',c:3}]},
+ {id:'oto',name:'Otorite',ic:'whistle',col:'#f2c230',sub:'Maç ısısı ve oyuncu kontrolü',n:[
+   {id:'oto1',t:'Sakin başlangıç',d:'Maç ısısı 4 puan düşük başlar.',c:1},
+   {id:'oto2',t:'Doğru kart, sakin saha',d:'Doğru verdiğin her kart maçın ısısını ek 3 puan düşürür.',c:1},
+   {id:'oto3',t:'Tavan',d:'Maç ısısı 92\'nin üstüne çıkamaz.',c:2},
+   {id:'oto4',t:'Saygı',d:'Hatalı kararların maç ısısını %30 daha az yükseltir.',c:2},
+   {id:'oto5',t:'Sahanın patronu',d:'Maçta bir kez "Sakinleştir": kaptanları toplayıp ısıyı 15 puan düşür.',c:3}]},
+ {id:'ile',name:'İletişim',ic:'headset',col:'#c58af0',sub:'Kural, ekip, kurul ve medya',n:[
+   {id:'ile1',t:'Cep kural kitabı',d:'Her maçta +1 kural kitabı hakkı.',c:1},
+   {id:'ile2',t:'Soğuk kafa',d:'Karar süresi +2 saniye.',c:1},
+   {id:'ile3',t:'Medya dili',d:'Basın toplantısında itibar kazancın %50 fazla, kaybın %50 az.',c:2},
+   {id:'ile4',t:'Kural ustası',d:'Ek +1 kural kitabı hakkı ve karar süresi ek +2 saniye.',c:2},
+   {id:'ile5',t:'Kurulun gözdesi',d:'Gözlemci notun +0.1, medya baskısı yarı hızla birikir.',c:3}]}
+];
+const TREE_ALL=TREE.flatMap(b=>b.n.map((n,i)=>({...n,b:b.id,i})));
+function treeHas(id){ return !!(S&&S.v12&&S.v12.tree&&S.v12.tree[id]); }
+function treeSpent(){ return TREE_ALL.filter(n=>treeHas(n.id)).reduce((a,n)=>a+n.c,0); }
+function treeCan(n){ const v=v12S(); if(treeHas(n.id)) return false; const br=TREE.find(b=>b.id===n.b); if(n.i>0&&!treeHas(br.n[n.i-1].id)) return false; return v.sp>=n.c; }
+function spGive(n,why){ if(!S||!n) return; const v=v12S(); v.sp+=n; v.spTot=(v.spTot||0)+n; toast(`Yetenek puanı +${n}${why?' · '+why:''}`); }
+
+const v12Tree={
+  apply(m){ if(!m) return;
+    if(treeHas('goz1')) m.visMod+=.04; if(treeHas('goz5')) m.visMod+=.06;
+    if(treeHas('kon2')) m.stamina=clamp(m.stamina+8,0,100);
+    if(treeHas('oto1')) m.temp=clamp(m.temp-4,0,100);
+    if(treeHas('ile1')) m.lawUses+=1; if(treeHas('ile4')){ m.lawUses+=1; m.dtMod=(m.dtMod||0)+2; } if(treeHas('ile2')) m.dtMod=(m.dtMod||0)+2;
+  }
+};
+// görüş tabanı ve son dakikalar
+(function(){ const _v=computeVis; computeVis=function(q){ let v=_v(q); try{ if(M){ if(treeHas('kon3')&&M.min>=75) v+=.04; if(treeHas('kon5')&&M.et) v+=.03; if(treeHas('goz5')) v=Math.max(v,.55); } }catch(e){} return clamp(v,.15,.97); }; })();
+// olguları netleştir
+(function(){ const _o=obscureFacts; obscureFacts=function(inc,vis){ _o(inc,vis); try{
+  if(treeHas('goz3')&&['ofsayt_gol','top_disari','gol_cizgisi'].includes(inc.type)) inc.facts.forEach(f=>{ if(f.key) f.obs=false; });
+  if(treeHas('goz4')&&['penalti_temas','kaleci_engelleme'].includes(inc.type)&&inc.facts[0]) inc.facts[0].obs=false;
+  if(treeHas('goz2')){ const o=inc.facts.filter(f=>f.obs); if(o.length){ o[0].obs=false; } }
+}catch(e){} }; })();
+// ısı: kart / hata / tavan
+(function(){ const _f=finalizeIncident; finalizeIncident=function(inc,ans,opt){ const t0=M?M.temp:0; const r=_f(inc,ans,opt); try{ if(M){
+    const last=M.log[M.log.length-1]; const v=last&&last.v;
+    if(treeHas('oto4')&&(v==='hata'||v==='israr')&&M.temp>t0) M.temp=t0+(M.temp-t0)*.7;
+    if(treeHas('oto2')&&(v==='dogru'||v==='kabul')&&ans&&ans.c&&ans.c!=='yok') M.temp=clamp(M.temp-3,0,100);
+    try{ if(!M.auto&&inc.type==='penalti_temas'&&inc.sx&&inc.sx.kind==='dalis'&&ans&&ans.d==='simulasyon') v12Cnt('dive'); }catch(e){}
+    if(treeHas('oto3')) M.temp=Math.min(M.temp,92);
+  } }catch(e){} return r; }; })();
+// kondisyon tabanı (maç döngüsü)
+setInterval(()=>{ try{ if(M&&!M.done&&treeHas('kon5')&&M.stamina<70) M.stamina=70; if(M&&!M.done&&treeHas('oto3')&&M.temp>92) M.temp=92; }catch(e){} },500);
+// gözlemci notu
+(function(){ const _r=computeRating; computeRating=function(live){ let r=_r(live); try{ if(treeHas('ile5')) r=Math.min(10,r+.1); }catch(e){} return r; }; })();
+// sakinleştir düğmesi
+(function(){ const _mu=matchUI; matchUI=function(){ _mu(); try{ if(treeHas('oto5')&&M&&!M.auto){ const b=document.querySelector('#bPause'); if(b) b.insertAdjacentHTML('beforebegin','<button class="btn sm calm-b" id="bCalm">Sakinleştir</button>'); const c=$('#bCalm'); if(c){ if(M.calmUsed) c.disabled=true; c.onclick=()=>{ if(M.calmUsed) return; M.calmUsed=true; c.disabled=true; M.temp=clamp(M.temp-15,0,100); feed('Kaptanları topladın ve sınırları net çizdin. Maç sakinleşti.','dec'); updateBoard(); haptic('medium'); }; } } }catch(e){} }; })();
+
+function treeOpen(){
+  const v=v12S();
+  const node=(b,n,i)=>{ const has=treeHas(n.id), can=treeCan(n), locked=!has&&i>0&&!treeHas(b.n[i-1].id);
+    return `<button class="yt-n ${has?'on':can?'can':locked?'lock':''}" data-tn="${n.id}" style="--c:${b.col}"><span class="yt-i">${has?'✓':locked?'🔒':n.c}</span><span class="yt-tx"><b>${esc(n.t)}</b><small>${esc(n.d)}</small></span>${!has?`<span class="yt-c">${n.c} YP</span>`:''}</button>`; };
+  const pts=TREE.map(b=>b.n.filter(n=>treeHas(n.id)).length);
+  openModal(head('Kariyer','Yetenek ağacı',`<span class="chip g">${v.sp} YP</span><button class="btn sm" id="trX">Kapat</button>`)+`<div class="sh-body tree">
+    <div class="yt-sum">${TREE.map((b,i)=>`<div class="yt-sb" style="--c:${b.col}"><span>${esc(b.name)}</span><i><u style="width:${pts[i]*20}%"></u></i><b>${pts[i]}/5</b></div>`).join('')}</div>
+    <p class="muted yt-how">${'Yetenek puanı (YP): 8.0 ve üstü maç notu +1, 9.0 ve üstü +1 daha, her başarım ve sezon sonu töreni ek puan verir.'}</p>
+    <div class="yt-g">${TREE.map(b=>`<div class="yt-b" style="--c:${b.col}"><div class="yt-hd"><span class="yt-bi">${typeof v11g==='function'?v11g(b.ic,b.col,22):''}</span><div><b>${esc(b.name)}</b><small>${esc(b.sub)}</small></div></div>${b.n.map((n,i)=>node(b,n,i)).join('<i class="yt-l"></i>')}</div>`).join('')}</div>
+    <div class="row yt-ft"><span class="muted">Harcanan ${treeSpent()} YP · Toplam kazanılan ${v.spTot||0} YP</span>${treeSpent()?`<button class="btn sm" id="trReset">Sıfırla (${moneyShort(treeResetCost())})</button>`:''}</div></div>`,true);
+  $('#trX').onclick=()=>{ modalX(); render(); };
+  document.querySelectorAll('[data-tn]').forEach(b=>b.onclick=()=>{ const n=TREE_ALL.find(x=>x.id===b.dataset.tn); if(!n||treeHas(n.id)) return;
+    if(!treeCan(n)){ toast(v.sp<n.c?`Bu yetenek için ${n.c} YP gerekiyor`:'Önce bu daldaki önceki yeteneği aç'); haptic('error'); return; }
+    v.sp-=n.c; v.tree[n.id]=1; haptic('success'); save(); toast('Yeni yetenek: '+n.t); if(n.i===4) v12Ach('dal'); v12AchCheck(); treeOpen(); });
+  const rs=$('#trReset'); if(rs) rs.onclick=()=>{ const c=treeResetCost(); if(S.money<c){ toast('Yeterli paran yok'); return; } if(!confirm('Bütün yetenekler sıfırlanacak ve puanların geri verilecek. Emin misin?')) return; S.money-=c; tx('Yetenek ağacı sıfırlama',-c,'gider'); v.sp+=treeSpent(); v.tree={}; save(); treeOpen(); };
+}
+function treeResetCost(){ return 25000*(1+(S.tier||0)); }
+
+// =========================================================
+//   V12: maç sonu (sayaçlar, büyük maç ödülü, YP) · basın toplantısı · medya baskısı
+// =========================================================
+(function(){ const _f=finishMatch;
+  finishMatch=function(){ const m=M; const fx=m&&m.fx; const rep0=S.rep, en0=S.energy; _f(); try{ const rp=S.lastReport; if(!rp||!m) return; const v=v12S();
+    const log=m.log.filter(d=>d.cat==='major'); const errs=log.filter(d=>d.v==='hata'||d.v==='israr'); const ok=log.filter(d=>d.v==='dogru'||d.v==='kabul');
+    const reds=m.cardsLog.filter(c=>c.red).length;
+    if(!v.cs0||v.cs0.s!==S.season) v.cs0={s:S.season,dec:v.c.dec||0,ok:v.c.ok||0,big:v.c.big||0,clean:v.c.clean||0};
+    // büyük maç ödülü
+    if(m.big){ const extra=Math.round(fx.fee*.5); S.money+=extra; tx((fx.derby?'Derbi':'Büyük maç')+' primi',extra,'odul'); const d=S.rep-rep0; S.rep=clamp(S.rep+d*.5,0,100); rp.big=true; rp.bigExtra=extra; v12Cnt('big'); if(fx.derby) v12Cnt('derbi'); if(!errs.length) v12Cnt('bigClean'); }
+    // kondisyon yetenekleri
+    if(treeHas('kon1')) S.energy=clamp(S.energy+3,0,100); if(treeHas('kon4')) S.energy=clamp(S.energy+5,0,100);
+    // sayaçlar
+    if(!m.auto){ v12Cnt('m'); v12Cnt('dec',log.length); v12Cnt('ok',ok.length); v12Cnt('reds',reds); v12Cnt('var',m.varCount||0);
+      log.forEach(d=>{ if(d.v!=='dogru') return; if(d.type==='avantaj') v12Cnt('adv'); if(['kaleci_8sn','top_disari','kol_acisi','avantaj'].includes(d.type)) v12Cnt('newT'); if(d.type==='ofsayt_gol') v12Cnt('ofs'); if(d.type==='penalti_temas') v12Cnt('pen'); });
+      if(!errs.length&&log.length>=3) v12Cnt('clean'); if(rp.rating>=9) v12Cnt('r9'); if(rp.rating>=9.5) v12Cnt('r95');
+      if(reds===0&&log.length) v12Cnt('noRedM');
+      v.c.streakOk=errs.length?0:(v.c.streakOk||0)+1; v.c.bestStreak=Math.max(v.c.bestStreak||0,v.c.streakOk);
+    }
+    // sezonun kararları
+    const best=ok.map(d=>({d,sc:(fx.imp||1)+(['penalti_temas','elle_oynama','kol_acisi','ofsayt_gol','top_disari','hucum_elle_gol','dogso','gol_cizgisi'].includes(d.type)?2:0)+(m.big?2:0)})).sort((a,b)=>b.sc-a.sc)[0];
+    if(best){ v.sd.push({s:S.season,w:S.week,t:best.d.title,min:best.d.min,f:best.d.final,h:fx.home,a:fx.away,r:rp.rating,sc:best.sc}); if(v.sd.length>80) v.sd.splice(0,v.sd.length-80); }
+    // yetenek puanı
+    let sp=0; if(rp.rating>=8) sp++; if(rp.rating>=9) sp++; if(m.big&&rp.rating>=8.5) sp++; if(sp&&!m.auto) spGive(sp,'maç notu '+f1(rp.rating));
+    rp.sp=sp;
+    // medya baskısı
+    const k=treeHas('ile5')?.5:1; let md=v.media*.82 + k*(errs.length*12+(errs.length&&m.big?8:0)+(rp.clubComplaint?10:0)+(reds>=2?4:0)) - (rp.rating>=8.8?6:0);
+    v.media=Math.round(clamp(md,0,100));
+    rp.press = !m.auto && !fx.role && fx.kind!=='acad' && (errs.length>0 || m.big || reds>=2 || rp.tempMax>=85 || rp.rating>=9.2);
+    rp.pressCtx={errs:errs.map(e=>({t:e.title,min:e.min,harmed:e.harmed})),reds,big:!!m.big,derby:!!fx.derby,club:rp.clubComplaint||null,rating:rp.rating,var:m.varCount||0,H:m.H.name,A:m.A.name,hs:m.H.short,as:m.A.short};
+    passXP(Math.round((20+Math.max(0,rp.rating-6)*14+(m.big?20:0))*(m.auto?.3:1)),'Maç');
+    v12AchCheck(); save();
+  }catch(e){ console.warn('v12 finish',e); } };
+})();
+
+const PRESS_Q={
+ hata:c=>({q:`${c.errs[0].min} dakikadaki "${c.errs[0].t.toLowerCase()}" kararınız gündemin ilk sırasında. Tekrarları izlediniz mi?`,a:[
+   ['seffaf','İzledim. Hatalıydım; kurulla birlikte değerlendirip ders çıkaracağım.',{rep:2,kur:2,md:-8},'Dürüstlüğün takdir topladı.'],
+   ['savun','Sahada gördüğüm buydu. Kararımın arkasındayım.',{rep:-1,kur:0,md:4},'Tribünler bu cevaba tepkili.'],
+   ['sert','Kulüplerin baskısıyla hakem yönetilmez. Başka sorunuz?',{rep:-3,kur:-3,md:10,risk:1},'Kurul bu üsluptan rahatsız.']]}),
+ club:c=>({q:`${c.club} yönetimi kararlarınızı Tahkim'e taşıyacağını açıkladı. Bir yanıtınız var mı?`,a:[
+   ['seffaf','Her kulübün itiraz hakkı var. Süreç neyse ona saygı duyarım.',{rep:2,kur:2,md:-6},'Sakin yanıtın ortamı yumuşattı.'],
+   ['savun','Raporumu kurula verdim, gerisi onların takdiri.',{rep:0,kur:1,md:0},'Nötr bir cevap; konu kapanmadı.'],
+   ['sert','Kendi oyuncularının hatalarına baksınlar.',{rep:-4,kur:-4,md:14,risk:1,pres:1},'Kulüp başkanı sert bir açıklama yaptı.']]}),
+ big:c=>({q:`${c.H} – ${c.A} maçında tribünler çok ateşliydi. Böyle bir maçı nasıl yönettiniz?`,a:[
+   ['seffaf','Ekibimle iletişimi sıkı tuttuk. Futbolcular da bize yardımcı oldu.',{rep:2,kur:1,md:-4},'Ekip vurgun beğenildi.'],
+   ['savun','Hazırlığımızı yaptık; böyle maçlar için buradayız.',{rep:1,kur:1,md:0},'Kendinden emin bir cevap.'],
+   ['sert','Bence tansiyonu medya yükseltiyor, saha değil.',{rep:-2,kur:-1,md:8},'Gazeteciler bu sözü manşete taşıdı.']]}),
+ red:c=>({q:`Bu maçta ${c.reds} kırmızı kart çıktı. Çok mu sertti, yoksa kontrol mü kaybedildi?`,a:[
+   ['seffaf','Kartların hepsi kural kitabındaki karşılığıydı; tekrarlar ortada.',{rep:1,kur:2,md:-3},'Kurul kartlarını destekledi.'],
+   ['savun','Oyuncuları korumak benim işim. Gerekirse yine gösteririm.',{rep:1,kur:1,md:2},'Kararlı tavrın konuşuldu.'],
+   ['sert','Kart görmek istemeyen düzgün oynasın.',{rep:-2,kur:-2,md:7},'Sözlerin tepki çekti.']]}),
+ var:c=>({q:`Bugün VAR ${c.var} kez devreye girdi. Monitöre gitmek size baskı yaratıyor mu?`,a:[
+   ['seffaf','VAR bir yardım aracı. Doğru karar için gerekirse yine giderim.',{rep:2,kur:2,md:-3},'Sistemi sahiplenmen olumlu karşılandı.'],
+   ['savun','İlk kararlarıma güveniyorum; VAR sadece teyit ediyor.',{rep:0,kur:0,md:1},'Bazı yorumcular bunu fazla özgüvenli buldu.'],
+   ['sert','VAR olmasa da aynı kararları verirdim.',{rep:-2,kur:-2,md:6},'Kurul bu çıkışı not etti.']]}),
+ good:c=>({q:`Gözlemci notunuz ${f1(c.rating)}. Bu performansın sırrı ne?`,a:[
+   ['seffaf','Ekibimin ve iki takımın da sahada saygılı olmasının payı büyük.',{rep:2,kur:1,md:-5},'Alçakgönüllülüğün beğenildi.'],
+   ['savun','Haftalardır video analize çalışıyorum; karşılığını aldım.',{rep:2,kur:2,md:-2},'Çalışkanlığın öne çıktı.'],
+   ['sert','Hakem iyi olunca kimse konuşmuyor, hata yapınca herkes konuşuyor.',{rep:0,kur:-1,md:4},'Doğru ama zamanlaması tartışıldı.']]}),
+ gen:c=>({q:`Kariyerinizde bir üst lige çıkmak için hazır hissediyor musunuz?`,a:[
+   ['seffaf','Her maçta öğreniyorum. Zamanı gelince kurul karar verecek.',{rep:1,kur:2,md:-2},'Olgun bir cevap.'],
+   ['savun','Evet, hazırım. Notlarım ortada.',{rep:1,kur:0,md:1},'Hırsın dikkat çekti.'],
+   ['sert','Bazı isimler torpille yükseliyor, ben hak ederek yükseleceğim.',{rep:-3,kur:-4,md:10,risk:1},'Bu söz kurulu kızdırdı.']]})
+};
+let PR=null;
+function pressOpen(rp){
+  const c=rp.pressCtx; if(!c) return;
+  const keys=[]; if(c.errs.length) keys.push('hata'); if(c.club) keys.push('club'); if(c.big) keys.push('big'); if(c.reds>=2) keys.push('red'); if(c.var>=1) keys.push('var'); if(c.rating>=8.8&&!c.errs.length) keys.push('good'); keys.push('gen','big');
+  const qs=[...new Set(keys)].slice(0,3).map(k=>PRESS_Q[k](c));
+  PR={rp,qs,i:0,ans:[],eff:{rep:0,kur:0,md:0,risk:0,pres:0}};
+  pressQ();
+}
+function pressQ(){
+  const P=PR, q=P.qs[P.i]; const md=v12S().media||0;
+  openModal(head(`Basın toplantısı · Soru ${P.i+1}/${P.qs.length}`,`${esc(P.rp.pressCtx.H)} – ${esc(P.rp.pressCtx.A)} sonrası`,`<span class="chip ${md>=60?'r':md>=30?'a':'g'}">Medya baskısı %${md}</span>`)+`<div class="sh-body press">
+    <div class="pr-room"><div class="pr-mics">${'🎙️🎙️🎙️'}</div><div class="pr-q"><small>${esc(pick(['Spor Gazetesi','Fanatik Tribün','Saha Kenarı','90 Dakika','Gece Bülteni']))}</small><p>${esc(q.q)}</p></div></div>
+    <div class="pr-opts">${q.a.map((a,i)=>`<button class="pr-o" data-pa="${i}"><span class="pr-tone ${a[0]}">${{seffaf:'Şeffaf',savun:'Kararlı',sert:'Sert'}[a[0]]}</span><span>${esc(a[1])}</span></button>`).join('')}</div>
+    <p class="muted pr-note">${'Cevapların itibarını, Hakem Kurulu\'nun sana güvenini ve medya baskısını etkiler. Yüksek medya baskısı sonraki maçlarda tansiyonu artırır.'}</p></div>`,true);
+  document.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>{ const a=q.a[+b.dataset.pa]; const e=a[2]; for(const k in e) P.eff[k]=(P.eff[k]||0)+e[k]; P.ans.push({q:q.q,a:a[1],tone:a[0],r:a[3]}); haptic('light');
+    const box=document.querySelector('.pr-opts'); if(box) box.innerHTML=`<div class="pr-react ${a[0]}">${esc(a[3])}</div>`;
+    setTimeout(()=>{ P.i++; if(P.i<P.qs.length) pressQ(); else pressEnd(); },1100); });
+}
+function pressEnd(){
+  const P=PR, e=P.eff, v=v12S(), c=P.rp.pressCtx;
+  let rep=e.rep; if(treeHas('ile3')) rep=rep>0?rep*1.5:rep*.5; rep=Math.round(rep*10)/10;
+  S.rep=clamp(S.rep+rep,0,100); if(S.kurul) S.kurul.trust=clamp((S.kurul.trust||50)+e.kur,0,100);
+  v.media=Math.round(clamp((v.media||0)+e.md*(treeHas('ile5')?.5:1),0,100));
+  const out=[]; const tones=P.ans.map(a=>a.tone);
+  if(tones.filter(t=>t==='sert').length>=2||(e.risk>=2)){ S.suspended=1; mail('Hakem Kurulu','Disiplin kuruluna sevk','Basın toplantısındaki açıklamaların hakem etik kurallarına aykırı bulundu. Gelecek hafta görev verilmeyecek.','fed'); out.push(['r','Disiplin kuruluna sevk edildin: gelecek hafta görev yok.']); v12Cnt('sevk'); }
+  if(e.pres||(c.club&&tones.includes('sert'))){ mail((c.club||c.H)+' Kulübü','Başkandan sert açıklama','"Hakemin basın toplantısındaki sözleri kabul edilemez. Kulübümüz bu hakemin maçlarımıza atanmamasını talep ediyor."','club'); out.push(['a','Kulüp başkanı sert bir açıklama yaptı.']); }
+  if(tones.every(t=>t==='seffaf')){ out.push(['g','Medyada "şeffaf hakem" yorumları öne çıktı.']); v12Cnt('seffaf3'); }
+  v12Cnt('press'); passXP(15,'Basın toplantısı'); v12AchCheck(); save();
+  openModal(head('Basın toplantısı','Toplantı bitti',`<button class="btn sm" id="prX">Kapat</button>`)+`<div class="sh-body press">
+    <div class="pr-sum"><div><small>İtibar</small><b class="num ${rep>=0?'hi':'lo'}">${rep>=0?'+':''}${f1(rep)}</b></div><div><small>Kurul güveni</small><b class="num ${e.kur>=0?'hi':'lo'}">${e.kur>=0?'+':''}${e.kur}</b></div><div><small>Medya baskısı</small><b class="num">%${v.media}</b></div></div>
+    <ol class="pr-list">${P.ans.map(a=>`<li><small>${esc(a.q)}</small><b>${esc(a.a)}</b><em>${esc(a.r)}</em></li>`).join('')}</ol>
+    ${out.map(([k,t])=>`<div class="row"><span class="chip ${k}">${k==='r'?'Yaptırım':k==='a'?'Tepki':'Olumlu'}</span><span>${esc(t)}</span></div>`).join('')}
+    <button class="btn primary" id="prOk">Tamam</button></div>`,true);
+  const cl=()=>{ modalX(); PR=null; render(); }; $('#prX').onclick=cl; $('#prOk').onclick=cl;
+}
+(function(){ const _a=afterReport;
+  afterReport=function(choice){ const rp=S&&S.lastReport; const go=rp&&rp.press&&!rp.pressDone; if(go) rp.pressDone=true; _a(choice); if(go) setTimeout(()=>{ try{ pressOpen(rp); }catch(e){ console.warn(e); } },350); };
+})();
+
+// =========================================================
+//   V12: başarımlar · sezon kartı · sezon sonu töreni · merkez satırı
+// =========================================================
+const ACH=[
+ {id:'mac',n:'Düdük sesi',d:'Maç yönet',k:'m',g:[10,50,150]},
+ {id:'dogru',n:'Kural adamı',d:'Doğru büyük karar ver',k:'ok',g:[25,150,500]},
+ {id:'temiz',n:'Tartışmasız',d:'Hatasız maç çıkar (en az 3 karar)',k:'clean',g:[3,15,40]},
+ {id:'seri',n:'Sağlam seri',d:'Üst üste hatasız maç',k:'bestStreak',g:[3,7,15]},
+ {id:'r9',n:'Gözlemcinin gözdesi',d:'9.0 ve üstü maç notu al',k:'r9',g:[1,10,30]},
+ {id:'big',n:'Büyük sahne',d:'Derbi ya da büyük maç yönet',k:'big',g:[1,5,15]},
+ {id:'bigClean',n:'Derbi soğukkanlısı',d:'Büyük maçı hatasız bitir',k:'bigClean',g:[1,3,10]},
+ {id:'adv',n:'Avantaj ustası',d:'Avantaj pozisyonunda doğru karar',k:'adv',g:[3,15,40]},
+ {id:'ofs',n:'Çizgi bekçisi',d:'Ofsayt pozisyonunda doğru karar',k:'ofs',g:[5,30,80]},
+ {id:'dive',n:'Tiyatroya geçit yok',d:'Simülasyonu yakala',k:'dive',g:[1,5,15]},
+ {id:'newT',n:'Yeni kurallar',d:'Yeni pozisyon tiplerinde doğru karar',k:'newT',g:[3,15,40]},
+ {id:'reds',n:'Kırmızı kalem',d:'Kırmızı kart göster',k:'reds',g:[3,15,40]},
+ {id:'var',n:'Monitörün dostu',d:'VAR incelemesi',k:'var',g:[5,25,60]},
+ {id:'cetvel',n:'Milimetrik',d:'Ofsayt çizgisini %90+ isabetle çek',k:'cetvel',g:[1,5,20]},
+ {id:'press',n:'Mikrofon',d:'Basın toplantısına çık',k:'press',g:[1,10,25]},
+ {id:'seffaf',n:'Şeffaf hakem',d:'Basın toplantısında 3 soruyu da şeffaf cevapla',k:'seffaf3',g:[1,3,8]},
+ {id:'dos',n:'Ödevini yapan',d:'Dosyadaki oyuncuyu pozisyonda yakala',k:'dosHit',g:[1,10,30]},
+ {id:'tree',n:'Gelişim',d:'Yetenek aç',k:'_tree',g:[3,10,20]},
+ {id:'dal',n:'Uzman',d:'Bir yetenek dalını tamamla',k:'_dal',g:[1,2,4]},
+ {id:'duel',n:'Düellocu',d:'Düello oyna',k:'duel',g:[1,10,30]},
+ {id:'duelWin',n:'Meydan okuyan',d:'Düello kazan',k:'duelWin',g:[1,5,20]},
+ {id:'pass',n:'Sezon kartı',d:'Sezon kartında seviye atla',k:'_pass',g:[5,15,30]},
+ {id:'cer',n:'Gala gecesi',d:'Sezon sonu törenine katıl',k:'cer',g:[1,3,10]}
+];
+const ACH_T=['Bronz','Gümüş','Altın'], ACH_SP=[1,1,2], ACH_COL=['#c88a4d','#c9d1d9','#f2c230'];
+function achVal(a){ const v=v12S();
+  if(a.k==='_tree') return TREE_ALL.filter(n=>treeHas(n.id)).length;
+  if(a.k==='_dal') return TREE.filter(b=>b.n.every(n=>treeHas(n.id))).length;
+  if(a.k==='_pass') return passState().lv;
+  return v.c[a.k]||0; }
+function v12Ach(k){ if(k==='dal'){ v12AchCheck(); return; } v12Cnt(k); v12AchCheck(); }
+function v12AchCheck(){ if(!S) return; const v=v12S(); let any=false;
+  for(const a of ACH){ const val=achVal(a); let t=0; a.g.forEach((g,i)=>{ if(val>=g) t=i+1; }); const had=v.ach[a.id]||0;
+    if(t>had){ v.ach[a.id]=t; let xp=0; for(let i=had;i<t;i++){ v.sp+=ACH_SP[i]; v.spTot=(v.spTot||0)+ACH_SP[i]; xp+=[30,50,80][i]; } any=true; setTimeout(()=>passXP(xp,null,true),0); toast(`Başarım: ${a.n} · ${ACH_T[t-1]} (+${ACH_SP[t-1]} YP)`); setTimeout(()=>confettiBurst&&confettiBurst(t===3?80:40),200); haptic&&haptic('success'); } }
+  if(any) save(); }
+function achCount(){ const v=v12S(); return [ACH.reduce((s,a)=>s+(v.ach[a.id]||0),0),ACH.length*3]; }
+function achOpen(){
+  const v=v12S(); const [a,b]=achCount();
+  openModal(head('Kariyer','Başarımlar',`<span class="chip g">${a}/${b}</span><button class="btn sm" id="acX">Kapat</button>`)+`<div class="sh-body ach">
+    <div class="ach-g">${ACH.map(x=>{ const t=v.ach[x.id]||0, val=achVal(x); const nx=x.g[Math.min(t,2)]; const p=t>=3?100:Math.min(100,Math.round(val/nx*100));
+      return `<div class="ach-c t${t}"><div class="ach-m">${[0,1,2].map(i=>`<i style="--c:${ACH_COL[i]}" class="${t>i?'on':''}"></i>`).join('')}</div><b>${esc(x.n)}</b><small>${esc(x.d)}</small><div class="ach-p"><u style="width:${p}%"></u></div><span class="num">${t>=3?'Tamamlandı':`${Math.min(val,nx)}/${nx} · ${ACH_T[t]}`}</span></div>`; }).join('')}</div>
+    <p class="muted" style="font-size:13px">Her başarım seviyesi yetenek puanı (YP) ve sezon kartı puanı kazandırır.</p></div>`,true);
+  $('#acX').onclick=()=>{ modalX(); render(); };
+}
+
+// ---------- sezon kartı (30 günlük) ----------
+const PASS_EPOCH=Date.parse('2026-12-06T00:00:00+03:00'), PASS_LEN=30*864e5, PASS_LV=30, PASS_XP=100;
+function passNo(){ return Math.max(1,Math.floor((Date.now()-PASS_EPOCH)/PASS_LEN)+1); }
+function passEnd(){ return PASS_EPOCH+passNo()*PASS_LEN; }
+function passState(){ if(!S) return {lv:0,xp:0}; const v=v12S(); const no=passNo(); if(!v.pass||v.pass.no!==no) v.pass={no,xp:0,f:[],p:[]}; const P=v.pass; P.lv=Math.min(PASS_LV,Math.floor(P.xp/PASS_XP)); return P; }
+function passPrem(){ return isPremium()||hasAll(); }
+function passXP(n,why,quiet){ if(!S||!n) return; const P=passState(); const lv0=P.lv; P.xp+=n; passState(); if(P.lv>lv0&&!quiet) toast(`Sezon kartı seviye ${P.lv}!`); if(P.lv>lv0) v12AchCheck(); }
+const PASS_KIT={id:'sezon1',name:'Sezon kartı · Bordo',shirt:'#7a1f3d',shorts:'#1a0f16',socks:'#7a1f3d',how:'pass'};
+const PASS_KIT2={id:'sezon2',name:'Sezon kartı · Zümrüt gece',shirt:'#0f5c4a',shorts:'#0a1a16',socks:'#0f5c4a',how:'pass'};
+const PASS_BOOT={id:'sezonb',name:'Sezon kartı · Lav',c:'#ff4d2e',how:'pass'};
+function passReward(lv,prem){ const base=4000*(1+(S.tier||0));
+  if(!prem){ if(lv===10) return {k:'kit',it:PASS_KIT,t:'Bordo forma'}; if(lv===30) return {k:'boot',it:PASS_BOOT,t:'Lav krampon'}; if(lv%5===0) return {k:'sp',n:1,t:'+1 YP'}; return {k:'money',n:base,t:moneyShort(base)}; }
+  if(lv===20) return {k:'kit',it:PASS_KIT2,t:'Zümrüt gece forma'}; if(lv%10===0) return {k:'sp',n:2,t:'+2 YP'}; if(lv%3===0) return {k:'energy',n:15,t:'+15 enerji'}; return {k:'money',n:base*2,t:moneyShort(base*2)}; }
+function passClaim(lv,prem){ const P=passState(); const L=prem?P.p:P.f; if(L.includes(lv)||P.lv<lv||(prem&&!passPrem())) return; const r=passReward(lv,prem); L.push(lv);
+  if(r.k==='money'){ S.money+=r.n; tx('Sezon kartı ödülü',r.n,'odul'); }
+  if(r.k==='sp') spGive(r.n,'Sezon kartı'); if(r.k==='energy') S.energy=clamp(S.energy+r.n,0,100);
+  if(r.k==='kit'||r.k==='boot'){ const w=wdEnsure(); if(!w.own.includes(r.it.id)) w.own.push(r.it.id); toast('Dolaba eklendi: '+r.t); }
+  haptic('success'); save(); }
+function passOpen(){
+  const P=passState(); const prem=passPrem(); const left=Math.max(0,Math.ceil((passEnd()-Date.now())/864e5)); const inLv=P.lv>=PASS_LV?PASS_XP:P.xp%PASS_XP;
+  const cell=(lv,pr)=>{ const r=passReward(lv,pr); const got=(pr?P.p:P.f).includes(lv); const can=P.lv>=lv&&!got&&(!pr||prem);
+    return `<button class="ps-r ${got?'got':can?'can':''} ${pr&&!prem?'lk':''} k-${r.k}" data-pl="${lv}" data-pp="${pr?1:0}">${r.k==='kit'||r.k==='boot'?`<span class="ps-sw" style="background:${r.it.shirt||r.it.c}"></span>`:''}<b>${esc(r.t)}</b>${got?'<small>Alındı</small>':can?'<small>Al</small>':pr&&!prem?'<small>👑</small>':''}</button>`; };
+  openModal(head(`Sezon kartı #${P.no}`,`Seviye ${P.lv}/${PASS_LV}`,`<span class="chip">${left} gün kaldı</span><button class="btn sm" id="psX">Kapat</button>`)+`<div class="sh-body pass">
+    <div class="ps-bar"><i style="width:${inLv}%"></i><span class="num">${P.lv>=PASS_LV?'Tamamlandı':inLv+'/'+PASS_XP+' puan'}</span></div>
+    <p class="muted ps-how">Puan: maç yönet (not ne kadar yüksekse o kadar), 3 Saniye ve VAR odası oyna, basın toplantısına çık, başarım aç.</p>
+    <div class="ps-h"><span>Seviye</span><span>Ücretsiz</span><span>👑 Premium</span></div>
+    <div class="ps-l">${Array.from({length:PASS_LV},(_,i)=>i+1).map(lv=>`<div class="ps-row ${P.lv>=lv?'on':''}"><span class="ps-lv num">${lv}</span>${cell(lv,false)}${cell(lv,true)}</div>`).join('')}</div>
+    ${prem?'':'<button class="btn primary" id="psPrem">Premium kolu aç</button>'}</div>`,true);
+  $('#psX').onclick=()=>{ modalX(); render(); };
+  document.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{ const lv=+b.dataset.pl, pr=b.dataset.pp==='1'; if(pr&&!prem){ modalX(); openPaywall('pass'); return; } passClaim(lv,pr); const sc=document.querySelector('.ps-l').scrollTop; passOpen(); const l=document.querySelector('.ps-l'); if(l) l.scrollTop=sc; });
+  const pb=$('#psPrem'); if(pb) pb.onclick=()=>{ modalX(); openPaywall('pass'); };
+  const cur=document.querySelectorAll('.ps-row.on'); const l=document.querySelector('.ps-l'); if(cur.length&&l){ const e=cur[cur.length-1]; l.scrollTop=Math.max(0,e.offsetTop-l.offsetTop-120); }
+}
+try{ if(typeof PW_HEAD!=='undefined') PW_HEAD.pass=['Sezon kartı Premium kolu','Her 30 günde yenilenen ödül yolunda çift para, ekstra yetenek puanı, enerji ve özel forma. Premium ve Tam Paket sahiplerine dahil.']; }catch(e){}
+// dolap: sezon kartı parçaları
+try{ REF_KITS.push(PASS_KIT,PASS_KIT2); WD_BOOTS.push(PASS_BOOT); }catch(e){}
+(function(){ const _h=wdHas; wdHas=function(it){ if((it.how||'')==='pass') return !!S&&!!S.wd&&S.wd.own.includes(it.id); return _h(it); };
+  const _l=wdLock; wdLock=function(it){ if((it.how||'')==='pass'&&!wdHas(it)) return `<small class="wd-lk wd-ps">Sezon kartı</small>`; return _l(it); }; })();
+// diğer modlardan puan
+(function(){ const _b=bzFinish; bzFinish=function(){ const pr=BZ&&BZ.practice; const s=BZ?BZ.res.filter(r=>r.ok).length:0; _b(); try{ if(!pr) passXP(10+s*10,'3 Saniye'); }catch(e){} }; })();
+(function(){ const _v=vrFinish; vrFinish=function(){ _v(); try{ passXP(30,'VAR odası'); }catch(e){} }; })();
+
+// ---------- sezon sonu töreni ----------
+(function(){ const _s=seasonEnd;
+  seasonEnd=function(){ const v=v12S(); const season=S.season; const dom=(S.stats.dom||[]).slice(), intl=(S.stats.intl||[]).slice(); const c0=v.cs0&&v.cs0.s===season?v.cs0:null; let yil0=false; try{ yil0=dom.length>=10&&avg(dom)>=8.6&&(S.tier===4||abroad()); }catch(e){}
+    const r=_s.apply(this,arguments);
+    try{ const all=dom.concat(intl); const hist=(S.history||[]).filter(h=>h.season===season); const best=hist.reduce((a,b)=>!a||b.rating>a.rating?b:a,null);
+      const dec=(v.sd||[]).filter(x=>x.s===season).sort((a,b)=>b.sc-a.sc||b.r-a.r)[0]||null;
+      const lines=(S.summary&&S.summary.lines)||[]; const yilin=yil0;
+      const decN=c0?(v.c.dec||0)-c0.dec:0, okN=c0?(v.c.ok||0)-c0.ok:0, bigN=c0?(v.c.big||0)-(c0.big||0):0, cleanN=c0?(v.c.clean||0)-(c0.clean||0):0;
+      const aw=[]; const a=avg(all)||0;
+      if(yilin) aw.push(['Yılın Hakemi','Sezonun en yüksek ortalaması ve kurulun oy birliği.','gold']);
+      if(cleanN>=6) aw.push(['Tartışmasız Hakem',`${cleanN} maçı tek bir hatalı karar olmadan bitirdin.`,'silver']);
+      if(bigN>=2&&a>=8.2) aw.push(['Büyük Maç Hakemi',`${bigN} büyük maçta sahanın kontrolü sendeydi.`,'silver']);
+      if((v.media||0)<20&&all.length>=8) aw.push(['Medyanın Sevdiği Hakem','Sezon boyunca adın tartışmalarla değil, kararlarınla anıldı.','bronze']);
+      if(!aw.length&&all.length>=5) aw.push(['Gelişim Ödülü','Kurul, sezon içindeki ilerlemeni takdirle karşıladı.','bronze']);
+      v.cer={season,label:seasonLabel(season),n:all.length,avg:a,acc:decN?Math.round(okN/decN*100):null,best,dec,aw,lines:lines.slice(0,3),sp:2+aw.length,shown:false};
+      v.sp+=v.cer.sp; v.spTot=(v.spTot||0)+v.cer.sp; v12Cnt('cer'); passXP(60,null,true); v.cs0=null; v12AchCheck(); save();
+    }catch(e){ console.warn('v12 cer',e); }
+    return r; };
+})();
+(function(){ const _h=seasonEndHTML;
+  seasonEndHTML=function(){ let h=_h(); try{ const v=v12S(); if(v.cer&&v.cer.season===S.summary.rec.season){ h=h.replace('<div><button class="btn primary" id="bSeason">',`<div class="row"><button class="btn" id="bCer">Töreni izle</button></div><div><button class="btn primary" id="bSeason">`);
+      setTimeout(()=>{ const b=$('#bCer'); if(b) b.onclick=()=>cerOpen(); if(!v.cer.shown){ v.cer.shown=true; save(); cerOpen(); } },500); } }catch(e){} return h; };
+})();
+function cerOpen(){
+  const C=v12S().cer; if(!C) return; const tn=id=>TEAM[id]?TEAM[id].name:'';
+  const steps=[
+    `<div class="cer-k">Hakem Ödülleri Gecesi</div><h2 class="cer-t">${esc(C.label)}</h2><p class="cer-s">Salon dolu. Kurul üyeleri, kulüp başkanları ve meslektaşların burada. Işıklar sana dönüyor.</p>`,
+    `<div class="cer-k">Sezonun rakamları</div><div class="cer-n"><div><b class="num">${C.n}</b><small>Maç</small></div><div><b class="num">${C.avg?f1(C.avg):'—'}</b><small>Ortalama not</small></div><div><b class="num">${C.acc!=null?'%'+C.acc:'—'}</b><small>Doğru karar</small></div></div>`,
+    C.best?`<div class="cer-k">Sezonun maçı</div><h3 class="cer-m">${esc(tn(C.best.home))} – ${esc(tn(C.best.away))}</h3><p class="cer-s">${esc(C.best.comp||'')} · Skor ${C.best.score.join('-')} · Gözlemci notu <b class="num">${f1(C.best.rating)}</b></p>`:null,
+    C.dec?`<div class="cer-k">Sezonun kararı</div><h3 class="cer-m">${esc(C.dec.t)}</h3><p class="cer-s">${esc(C.dec.min)} · ${esc(tn(C.dec.h))} – ${esc(tn(C.dec.a))}<br>Kararın: <b>${esc(C.dec.f||'')}</b></p>`:null,
+    ...C.aw.map(a=>`<div class="cer-k">Ödül</div><div class="cer-env ${a[2]}"><small>Ve ödül gidiyor…</small><h3>${esc(a[0])}</h3><p>${esc(a[1])}</p><span class="cer-tr">🏆</span></div>`),
+    `<div class="cer-k">Gelecek sezon</div>${C.lines.map(l=>`<p class="cer-l ${l[0]}">${esc(l[1])}</p>`).join('')}<div class="cer-sp">+${C.sp} yetenek puanı kazandın</div>`
+  ].filter(Boolean);
+  let i=0; const ov=document.createElement('div'); ov.className='cer'; document.body.appendChild(ov);
+  const draw=()=>{ ov.innerHTML=`<div class="cer-spot"></div><div class="cer-in" key="${i}">${steps[i]}</div><div class="cer-ft"><span class="cer-pg">${steps.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</span><button class="btn primary" id="cerN">${i<steps.length-1?'Devam':'Yeni sezona hazırım'}</button></div>`;
+    if(/cer-env/.test(steps[i])){ setTimeout(()=>confettiBurst&&confettiBurst(60),500); haptic&&haptic('success'); }
+    $('#cerN').onclick=()=>{ i++; if(i<steps.length) draw(); else ov.remove(); }; };
+  draw();
+}
+
+// ---------- merkez satırı ----------
+function v12HubRow(){ if(!S) return ''; const v=v12S(); const [a,b]=achCount(); const P=passState();
+  return `<div class="t-modes v12row">
+    <button class="md-b md-tr" id="mdTr"><span class="md-ic">${v11g('star','#4fb0ff',24)}</span><span class="md-t"><b>Yetenek ağacı</b><small>${v.sp?`${v.sp} puan harcanmayı bekliyor`:`${TREE_ALL.filter(n=>treeHas(n.id)).length}/20 yetenek`}</small></span></button>
+    <button class="md-b md-ac" id="mdAc"><span class="md-ic">${v11g('trophy','#f2c230',24)}</span><span class="md-t"><b>Başarımlar</b><small>${a}/${b} seviye</small></span></button>
+    <button class="md-b md-ps" id="mdPs"><span class="md-ic">${v11g('cal','#ff7a59',24)}</span><span class="md-t"><b>Sezon kartı</b><small>Seviye ${P.lv}/${PASS_LV}</small></span>${!v.passSeen?'<span class="md-new">Yeni</span>':''}</button>
+    <button class="md-b md-du" id="mdDu"><span class="md-ic">${v11g('whistle','#3ddc84',24)}</span><span class="md-t"><b>Düello</b><small>Arkadaşına meydan oku</small></span>${!v.duSeen?'<span class="md-new">Yeni</span>':''}</button>
+  </div>${(v.media||0)>=40?`<div class="md-media"><span>Medya baskısı %${v.media}</span><small>Gelecek maçta tansiyon yüksek başlar. İyi bir maç baskıyı düşürür.</small></div>`:''}`; }
+(function(){ const _r=modesHubRow; modesHubRow=function(){ return _r()+v12HubRow(); };
+  const _b=modesBind; modesBind=function(){ _b(); try{ const v=S&&v12S(); const t=$('#mdTr'); if(t) t.onclick=treeOpen; const a=$('#mdAc'); if(a) a.onclick=achOpen; const p=$('#mdPs'); if(p) p.onclick=()=>{ v.passSeen=1; save(); passOpen(); }; const d=$('#mdDu'); if(d) d.onclick=()=>{ v.duSeen=1; save(); duOpen(); }; }catch(e){} };
+})();
+
+// =========================================================
+//   V12: arkadaşına meydan oku (düello)
+// =========================================================
+const DU_N=5, DU_SEC=4, DU_AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const DU_TYPES=['penalti_temas','elle_oynama','ofsayt_gol','dirsek','yuksek_ayak','orta_saha_faul','dogso','top_disinda','gol_oncesi_faul','kaleci_engelleme','hucum_elle_gol','avantaj','kaleci_8sn','top_disari','kol_acisi'];
+let DU=null;
+function duCode(){ let s=''; for(let i=0;i<5;i++) s+=DU_AB[Math.floor(Math.random()*DU_AB.length)]; return s; }
+function duState(){ const v=v12S(); v.du=v.du||{hist:[]}; return v.du; }
+function duMake(code){
+  const base=hash('refmania-duel-'+code); const r=seeded(base);
+  const types=DU_TYPES.filter(t=>GEN[t]); const ts=[]; let g=0; while(ts.length<DU_N&&g++<99){ const t=types[Math.floor(r()*types.length)]; if(!ts.includes(t)) ts.push(t); }
+  return ts.map((t,i)=>{ const c=caseMake((base+i*7919)>>>0,t,'Düello',false); const inc=c.inc, C=inc.correct; const opts=inc.steps[0].opts;
+    const bad=o=>o.id===C.d||inc.accept.some(a=>a.d===o.id)||inc.partial.some(a=>a.d===o.id);
+    let wr=opts.filter(o=>!bad(o)); if(!wr.length) wr=opts.filter(o=>o.id!==C.d);
+    const w=wr[Math.floor(r()*wr.length)]; const ok=opts.find(o=>o.id===C.d)||{id:C.d,label:labelOf(inc,'d',C.d)};
+    c.two=r()<.5?[ok,w]:[w,ok]; return c; });
+}
+function duOpen(prefill){
+  const st=duState(); const last=st.hist.slice(-4).reverse();
+  openModal(head('Düello','Arkadaşına meydan oku',`<button class="btn sm" id="duX">Kapat</button>`)+`<div class="sh-body du">
+    <div class="du-hero"><span>⚔️</span><p>Aynı <b>5 pozisyon</b>, pozisyon başına <b>${DU_SEC} saniye</b>. Önce sen oyna, sonra kodu arkadaşına gönder. O da aynı pozisyonları oynasın, kim daha iyi hakem görelim.</p></div>
+    <button class="btn primary" id="duNew">Yeni düello başlat</button>
+    <div class="du-in"><input id="duCode" maxlength="5" placeholder="KOD" value="${esc(prefill||'')}" autocapitalize="characters" autocomplete="off"><button class="btn" id="duJoin">Koda katıl</button></div>
+    ${last.length?`<div class="eyebrow">Son düellolar</div><div class="du-h">${last.map(h=>`<div class="du-hr ${h.res||''}"><b class="num">${esc(h.k)}</b><span>Sen ${h.s}/${DU_N}${h.o!=null?` · ${esc(h.on||'Rakip')} ${h.o}/${DU_N}`:''}</span><em>${h.res==='w'?'Kazandın':h.res==='l'?'Kaybettin':h.res==='d'?'Berabere':'Bekliyor'}</em></div>`).join('')}</div>`:''}</div>`,true);
+  $('#duX').onclick=modalX;
+  $('#duNew').onclick=()=>duStart(duCode(),null);
+  $('#duJoin').onclick=()=>{ const k=($('#duCode').value||'').toUpperCase().replace(/[^A-Z0-9]/g,''); if(k.length!==5){ toast('Kod 5 karakter olmalı'); return; } duStart(k,null); };
+}
+function duStart(code,opp){ DU={code,opp,cases:duMake(code),i:0,res:[]}; duCase(); }
+function duStop(){ if(!DU) return; clearInterval(DU.w); clearInterval(DU.tm); clearTimeout(DU.nx); }
+function duCase(){
+  const c=DU.cases[DU.i], inc=c.inc; DU.picked=false;
+  const pips=DU.cases.map((_,i)=>{ const r=DU.res[i]; return `<i class="${r?(r.ok?'g':'r'):i===DU.i?'cur':''}"></i>`; }).join('');
+  openModal(head(`Düello ${esc(DU.code)} · ${DU.i+1}/${DU_N}`,esc(inc.title),`<span class="bz-pips">${pips}</span><button class="btn sm" id="duX">Kapat</button>`)+`<div class="sh-body bz">
+    <div class="replay bz-rp"><canvas id="rcv" aria-label="Pozisyon"></canvas><div class="bz-cd" id="bzCd" hidden><b id="bzN">${DU_SEC}</b></div><div class="bz-fb" id="bzFb" hidden></div></div>
+    <div class="bz-bar" id="bzBar"><i></i></div>
+    <div class="bz-q">${esc(inc.steps[0].q)}</div>
+    <div class="bz-opts">${c.two.map(o=>`<button class="bz-o" data-o="${o.id}" disabled>${esc(o.label)}</button>`).join('')}</div></div>`);
+  $('#duX').onclick=()=>{ duStop(); DU=null; modalX(); };
+  const keep=M; M=c.ctxM; replayStart($('#rcv'),inc,['ofsayt_gol','hucum_elle_gol','gol_oncesi_faul','kaleci_engelleme','penalti_atisi','top_disari'].includes(inc.type)?'tv':'yakin'); M=keep;
+  DU.w=setInterval(()=>{ if(!RP){ clearInterval(DU.w); return; } if(RP.froze||RP.t>=CT-.004){ clearInterval(DU.w); RP.playing=false; RP.t=CT; RP.hold=0; duAsk(); } },30);
+}
+function duAsk(){
+  whistle(); haptic('medium');
+  document.querySelectorAll('.bz-o').forEach(b=>{ b.disabled=false; b.onclick=()=>duPick(b.dataset.o); });
+  const cd=$('#bzCd'); if(cd) cd.hidden=false; DU.t0=Date.now(); let lastN=DU_SEC+1;
+  DU.tm=setInterval(()=>{ const left=DU_SEC*1000-(Date.now()-DU.t0); const p=clamp(left/(DU_SEC*1000),0,1);
+    const bi=document.querySelector('#bzBar i'); if(bi) bi.style.width=(p*100)+'%';
+    const n=Math.max(0,Math.ceil(left/1000)); if(n!==lastN){ lastN=n; const e=$('#bzN'); if(e){ e.textContent=n; e.parentNode.classList.remove('tick'); void e.parentNode.offsetWidth; e.parentNode.classList.add('tick'); e.parentNode.classList.toggle('low',n<=1); } }
+    if(left<=0) duPick(null); },40);
+}
+function duPick(id){
+  if(!DU||DU.picked) return; if(!document.querySelector('.bz')){ duStop(); DU=null; return; } DU.picked=true; clearInterval(DU.tm);
+  const c=DU.cases[DU.i], inc=c.inc; const ok=id!=null&&okDec(inc,id); const secs=Math.min(DU_SEC,(Date.now()-DU.t0)/1000);
+  DU.res.push({ok,id,late:id==null,secs:id==null?DU_SEC:secs}); haptic(ok?'success':'error');
+  document.querySelectorAll('.bz-o').forEach(b=>{ b.disabled=true; const good=okDec(inc,b.dataset.o); b.classList.add(good?'ok':b.dataset.o===id?'no':'off'); });
+  const cd=$('#bzCd'); if(cd) cd.hidden=true;
+  const fb=$('#bzFb'); if(fb){ fb.hidden=false; fb.className='bz-fb '+(ok?'ok':'no'); fb.innerHTML=`<b>${ok?'Doğru!':id==null?'Süre doldu':'Yanlış!'}</b>${ok?`<small>${fmtSec(secs)} sn</small>`:''}`; }
+  if(RP){ RP.playing=true; RP.slow=true; }
+  const go=()=>{ if(!DU) return; clearTimeout(DU.nx); if(!document.querySelector('.bz')){ duStop(); DU=null; return; } replayStop(); DU.i++; if(DU.i<DU.cases.length) duCase(); else duFinish(); };
+  DU.nx=setTimeout(go,1700);
+  const sh=document.querySelector('.bz'); if(sh) sh.insertAdjacentHTML('beforeend',`<button class="btn sm bz-next" id="bzNext">${DU.i<DU_N-1?'Sonraki ›':'Sonuç ›'}</button>`);
+  const nb=$('#bzNext'); if(nb) nb.onclick=go;
+}
+function duFinish(){
+  const D=DU, st=duState(); const s=D.res.filter(r=>r.ok).length; const t=+D.res.reduce((a,r)=>a+r.secs,0).toFixed(1);
+  let res=null; if(D.opp){ res = s>D.opp.s?'w':s<D.opp.s?'l':(t<D.opp.t?'w':t>D.opp.t?'l':'d'); }
+  st.hist.push({k:D.code,s,t,o:D.opp?D.opp.s:null,on:D.opp?D.opp.n:null,res}); if(st.hist.length>30) st.hist.shift();
+  v12Cnt('duel'); if(res==='w') v12Cnt('duelWin'); passXP(15+s*5,'Düello'); v12AchCheck(); save();
+  const marks=bzMarks(D.res);
+  const vs=D.opp?`<div class="du-vs ${res}"><div><small>Sen</small><b class="num">${s}/${DU_N}</b><em>${fmtSec(t)} sn</em></div><span>${res==='w'?'KAZANDIN':res==='l'?'KAYBETTİN':'BERABERE'}</span><div><small>${esc(D.opp.n||'Rakip')}</small><b class="num">${D.opp.s}/${DU_N}</b><em>${fmtSec(D.opp.t)} sn</em></div></div>`:'';
+  openModal(head(`Düello ${esc(D.code)}`,D.opp?(res==='w'?'Düelloyu kazandın!':res==='l'?'Bu sefer o kazandı':'Berabere'):'Skorun hazır',`<button class="btn sm" id="duX">Kapat</button>`)+`<div class="sh-body">
+    ${vs||`<div class="bz-score"><b class="num">${s}<span>/${DU_N}</span></b><span class="bz-marks">${marks}</span><small>Toplam ${fmtSec(t)} sn</small></div>`}
+    <div class="bz-list">${D.cases.map((c,i)=>{ const r=D.res[i], inc=c.inc; return `<details class="bz-row ${r.ok?'ok':'no'}"><summary><span>${r.ok?'🟩':r.late?'⬛':'🟥'}</span><b>${esc(inc.title)}</b><small>${r.ok?esc(labelOf(inc,'d',r.id)):'Doğrusu: '+esc(labelOf(inc,'d',inc.correct.d))}</small></summary><p>${esc(inc.explain)}</p></details>`; }).join('')}</div>
+    <div class="du-code"><small>Düello kodu</small><b class="num">${esc(D.code)}</b></div>
+    <button class="btn primary" id="duShare">${D.opp?'Rövanş iste':'Arkadaşına gönder'}</button></div>`,true);
+  if(res==='w') setTimeout(()=>confettiBurst(70),250);
+  $('#duX').onclick=()=>{ duStop(); DU=null; modalX(); render(); };
+  $('#duShare').onclick=()=>duShare(D.opp?duCode():D.code,s,t,marks,!!D.opp);
+}
+function duShare(code,s,t,marks,rematch){
+  const nm=(S&&S.name?S.name.split(' ')[0]:'Hakem');
+  const link=`refmania://duello?k=${code}&s=${rematch?'':s}&t=${rematch?'':t}&n=${encodeURIComponent(nm)}`;
+  const text=rematch?`Refmania ⚔️ Rövanş! Düello kodu: ${code}\nAynı 5 pozisyon, ${DU_SEC} saniye. Önce sen oyna, sonra skorunu bana gönder.\n${link}\nOyun: https://apps.apple.com/app/id6835052862`
+    :`Refmania ⚔️ Düello kodu: ${code}\nBen ${marks} ${s}/${DU_N} yaptım (${fmtSec(t)} sn). Aynı 5 pozisyonda beni geçebilir misin?\n${link}\nOyun: https://apps.apple.com/app/id6835052862`;
+  if(rematch){ duState().hist.push({k:code,s:null,t:null,o:null,res:null}); save(); }
+  try{ if(navigator.share){ navigator.share({text}).catch(()=>{}); return; } }catch(e){}
+  try{ navigator.clipboard.writeText(text).then(()=>toast('Düello mesajı panoya kopyalandı'),()=>prompt('Kopyala:',text)); }catch(e){ prompt('Kopyala:',text); }
+}
+// derin bağlantı: refmania://duello?k=KOD&s=4&t=11.2&n=Ali
+(function(){ const _u=rtUrl; const h=function(u){ try{ const s=String(u||''); if(/duello/i.test(s)){ if(!S){ window.__pendingUrl=u; return; }
+      const q=s.split('?')[1]||''; const p={}; q.split('&').forEach(kv=>{ const [a,b]=kv.split('='); if(a) p[a]=decodeURIComponent(b||''); });
+      const k=(p.k||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5); const opp=(p.s!==undefined&&p.s!=='')?{s:+p.s,t:+p.t||DU_SEC*DU_N,n:(p.n||'Rakip').slice(0,20)}:null;
+      setTimeout(()=>{ if(FIRST_W||document.querySelector('.tunnel')){ window.__pendingUrl=u; return; } const md=$('#modal'); if(md&&!md.hidden){ md.hidden=true; md.innerHTML=''; } TAB='merkez'; render();
+        if(k.length===5){ if(opp){ openModal(head('Düello daveti',`${esc(opp.n)} sana meydan okuyor`,'')+`<div class="sh-body du"><div class="du-hero"><span>⚔️</span><p><b>${esc(opp.n)}</b> aynı 5 pozisyonda <b>${opp.s}/${DU_N}</b> yaptı (${fmtSec(opp.t)} sn). Sıra sende.</p></div><button class="btn primary" id="duGo">Kabul et</button><button class="btn" id="duNo">Sonra</button></div>`,true); $('#duGo').onclick=()=>duStart(k,opp); $('#duNo').onclick=modalX; }
+          else duOpen(k); } else duOpen(); },400); return; } }catch(e){} return _u(u); };
+  rtUrl=h; window.onRefmaniaUrl=h; })();
+
+//   V12-END
 // ---------- boot ----------
 document.body.classList.add('sg');
 function pauseForBackground(){

@@ -53,6 +53,11 @@ jobs:
           npm run build
           npx cap sync ios
 
+      - name: Add home screen widget target
+        run: |
+          sudo gem install xcodeproj --no-document >/dev/null
+          ruby scripts/add_ios_widget.rb
+
       - name: Install App Store Connect API key
         env:
           P8_RAW: ${{ secrets.ASC_KEY_P8_BASE64 }}

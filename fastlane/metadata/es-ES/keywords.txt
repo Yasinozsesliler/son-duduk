@@ -1,1 +1,1 @@
-VAR,fuera,juego,penalti,tarjeta,roja,amarilla,silbato,liga,partido,deporte,falta,colegiado,soccer
+fuera,tarjeta,roja,amarilla,silbato,liga,partido,deporte,falta,colegiado,soccer,3d,derbi,duelo

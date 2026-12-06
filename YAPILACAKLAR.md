@@ -111,3 +111,17 @@ Not: Maç sonlarında geçiş reklamı da çıkıyor (her 2 maçta bir, ilk 3 ma
 - Derin bağlantı refmania:// (derleme 29'da). App Store etkinliği "3 Saniye Meydan Okuması" taslakta: deepLink eklendi, bir sonraki sürüm gönderiminde asc.py submit onu otomatik ekler.
 - Karar ekranları yeniden tasarlandı (tekrar tam ekran, solda büyük butonlar; VAR'da monitör kasası ve "Kararı onayla / değiştir"). Saha tansiyonu göstergesi maç ısısının yerinde.
 - Skor tabelası temaları: Bölgesel/3. Lig metal (mavi-kırmızı), üst ligler lacivert-altın + lig bandı, finaller taçlı (altın-gümüş, defne), milli/uluslararası maçlar dünya amblemli gümüş.
+
+## 1.11 (kaynak: /home/claude/v12/*.js → index.html içinde V12-BEGIN/END)
+- Yeni pozisyonlar: avantaj (geri dönme), kaleci 8 saniye (köşe vuruşu), top oyun dışı mıydı, kol açısı. Maç programına %24 olasılıkla serpiştirilir.
+- Ofsayt çizgisi mini oyunu (VAR'lı maçlarda "VAR çizgisi çek"): kullanıcının ölçümü olgu olarak eklenir; yanlış ölçüm yanlış bilgi verir.
+- Gözlemci dosyası (maç öncesi) + "Takım analizi" hazırlığıyla karar ekranında hatırlatma. Dosyadaki oyuncular pozisyonlara gerçekten karışır.
+- Derbi haftası / büyük maç: ödül ×1,5, ısı +12, karar süresi −2.
+- Basın toplantısı (tartışmalı/büyük maç sonrası 3 soru) + medya baskısı (S.v12.media) → sonraki maç ısısı.
+- Yetenek ağacı: 4 dal × 5 yetenek (S.v12.tree), YP (S.v12.sp). Sıfırlama oyun içi parayla.
+- Başarımlar: 23 başarım × 3 seviye; her seviye YP + sezon kartı puanı.
+- Sezon kartı: 30 günlük döngü (6 Aralık 2026 başlangıç), ücretsiz + Premium kol (yeni IAP yok; Premium/Tam Paket sahiplerine açık).
+- Sezon sonu töreni (S.v12.cer).
+- Düello: 5 karakterli kod, refmania://duello?k=&s=&t=&n= derin bağlantısı.
+- Android ana ekran widget'ı (DailyWidget.java, CapacitorStorage'dan 3 Saniye serisini okur). iOS widget'ı CI'da scripts/add_ios_widget.rb ile hedef olarak eklenir.
+- Mağaza görselleri: scripts/store_shots_v12.py → node scripts/store-frame.js → python3 scripts/play-store.py

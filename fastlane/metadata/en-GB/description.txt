@@ -4,6 +4,15 @@ In Refmania you run the match. Penalty or not? Red or yellow? The crowd is screa
 
 You start in an amateur league. Referee well and you get the big games, the international badge, maybe one day a World Cup final. Referee badly and the committee calls you in while the TV pundits pick you apart.
 
+New in this update:
+• Skill tree: 20 skills across eye, fitness, authority and communication
+• Draw the offside line yourself, to the centimetre
+• Press conferences and media pressure: every answer has a price
+• Derby weeks and a pre-match observer’s file
+• New incidents: advantage, the keeper’s 8 seconds, ball out of play, arm angle
+• 69 achievement tiers, a 30-day season pass and an end-of-season awards night
+• Duels: send the same 5 incidents to a friend and see who’s the better ref
+
 What's inside:
 • Live 3D matches and replay cameras
 • Offside, handball, penalties, elbows, goalkeeper challenges and more

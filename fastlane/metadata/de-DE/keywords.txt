@@ -1,1 +1,1 @@
-VAR,Abseits,Elfmeter,Rote,Gelbe,Karte,Pfeife,Karriere,Liga,Sport,Foul,Unparteiischer,Spielleiter
+VAR,Abseits,Elfmeter,Rote,Gelbe,Karte,Pfeife,Karriere,Liga,Sport,Foul,Unparteiischer,3D,Derby,Duell

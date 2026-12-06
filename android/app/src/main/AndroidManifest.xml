@@ -28,6 +28,13 @@
             </intent-filter>
         </activity>
 
+        <receiver android:name=".DailyWidget" android:exported="false" android:label="Refmania">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_daily_info" />
+        </receiver>
+
         <!-- AdMob uygulama kimliği (zorunlu: yoksa reklam SDK'sı açılışta çöker). res/values/strings.xml > admob_app_id -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"

@@ -1,1 +1,1 @@
-VAR,offside,penalty,red,yellow,card,whistle,umpire,match,league,game,sports,foul,manager,rules,cup
+football,offside,red,yellow,card,whistle,umpire,match,league,sports,foul,career,rules,cup,3d,duel

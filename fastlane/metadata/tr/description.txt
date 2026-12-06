@@ -4,6 +4,15 @@ Refmania'da maçı sen yönetiyorsun. Penaltı mı, değil mi? Kırmızı mı, s
 
 Amatör ligde başlıyorsun. İyi maç çıkarırsan büyük maçlara atanırsın, kokartı alırsın, bir gün Dünya Kupası finalini yönetirsin. Kötü maç çıkarırsan kurul seni çağırır, maç sonu programlarında adın konuşulur.
 
+Yeni güncellemede:
+• Yetenek ağacı: göz, kondisyon, otorite ve iletişim dallarında 20 yetenek
+• Ofsayt çizgisini kendin çek, milim milim ölç
+• Basın toplantıları ve medya baskısı: her cevabın bir bedeli var
+• Derbi haftaları, maç öncesi gözlemci dosyası
+• Yeni pozisyonlar: avantaj, kalecinin 8 saniyesi, top oyun dışı mı, kol açısı
+• 69 seviyeli başarımlar, 30 günlük sezon kartı ve sezon sonu ödül gecesi
+• Düello: aynı 5 pozisyonu arkadaşına gönder, kim daha iyi hakem görün
+
 Neler var:
 • 3D canlı maç ve tekrar kameraları
 • Ofsayt, elle oynama, penaltı, dirsek, kaleci müdahalesi ve daha fazlası
