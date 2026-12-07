@@ -89,25 +89,31 @@ jobs:
           echo "ANDROID_KEYSTORE_PASSWORD=$KS_PASS" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_PASSWORD=${KEY_PASS:-$KS_PASS}" >> "$GITHUB_ENV"
 
+      - name: Compute version code
+        run: |
+          # Play'de 1.7.0 = 101 kullanıldı; otomatik kodlar her zaman bunun üstünde kalsın.
+          VC="${{ inputs.version_code }}"; [ -z "$VC" ] && VC=$(( ${{ github.run_number }} + 110 ))
+          echo "VC=$VC" >> "$GITHUB_ENV"
+
       - name: Build signed App Bundle
         working-directory: android
         env:
           VERSION_NAME: ${{ inputs.version }}
-          VERSION_CODE: ${{ inputs.version_code || github.run_number }}
+          VERSION_CODE: ${{ env.VC }}
         run: |
           chmod +x gradlew
           ./gradlew bundleRelease --no-daemon
-          cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/refmania-${{ inputs.version }}-${{ inputs.version_code || github.run_number }}.aab"
-          echo "AAB=$RUNNER_TEMP/refmania-${{ inputs.version }}-${{ inputs.version_code || github.run_number }}.aab" >> "$GITHUB_ENV"
+          cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/refmania-${{ inputs.version }}-${{ env.VC }}.aab"
+          echo "AAB=$RUNNER_TEMP/refmania-${{ inputs.version }}-${{ env.VC }}.aab" >> "$GITHUB_ENV"
 
       - name: Attach .aab to a GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="android-v${{ inputs.version }}-${{ inputs.version_code || github.run_number }}"
+          TAG="android-v${{ inputs.version }}-${{ env.VC }}"
           gh release create "$TAG" "$AAB" --target "${{ github.sha }}" --prerelease \
-            --title "Android ${{ inputs.version }} (build ${{ inputs.version_code || github.run_number }})" \
-            --notes "Google Play için imzalı App Bundle. Sürüm kodu: ${{ inputs.version_code || github.run_number }}"
+            --title "Android ${{ inputs.version }} (build ${{ env.VC }})" \
+            --notes "Google Play için imzalı App Bundle. Sürüm kodu: ${{ env.VC }}"
 
       - uses: ruby/setup-ruby@v1
         if: env.HAS_PLAY == 'true' && (inputs.upload_build || inputs.listing)
@@ -140,8 +146,8 @@ jobs:
         if: always()
         run: |
           {
-            echo "### Android ${{ inputs.version }} (sürüm kodu ${{ inputs.version_code || github.run_number }})"
-            echo "- .aab: Releases → android-v${{ inputs.version }}-${{ inputs.version_code || github.run_number }}"
+            echo "### Android ${{ inputs.version }} (sürüm kodu ${{ env.VC }})"
+            echo "- .aab: Releases → android-v${{ inputs.version }}-${{ env.VC }}"
             if [ "$HAS_PLAY" = "true" ]; then echo "- Google Play: ${{ inputs.track }} kanalı, durum ${{ inputs.status }}"; else echo "- Google Play'e otomatik yükleme kapalı (PLAY_SERVICE_ACCOUNT_JSON yok). İlk yüklemeyi Play Console'dan elle yap."; fi
           } >> "$GITHUB_STEP_SUMMARY"
           rm -f "$RUNNER_TEMP/upload.jks"
