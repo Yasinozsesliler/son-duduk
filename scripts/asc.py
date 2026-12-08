@@ -22,6 +22,11 @@ if cmd=='release_pending':
     print('release request', json.dumps(r)[:300])
     time.sleep(5)
     for v in call('GET',f'/apps/{aid}/appStoreVersions',params={'limit':10})['data']: print('now',v['attributes']['versionString'],v['attributes']['appStoreState'])
+if cmd=='auto_release':
+    ver=sys.argv[2]
+    v=[x for x in vers if x['attributes']['versionString']==ver][0]
+    r=call('PATCH',f"/appStoreVersions/{v['id']}",{'data':{'type':'appStoreVersions','id':v['id'],'attributes':{'releaseType':'AFTER_APPROVAL'}}})
+    print('releaseType now',r.get('data',{}).get('attributes',{}).get('releaseType'),r.get('data',{}).get('attributes',{}).get('appStoreState'))
 if cmd=='submit':
     ver=sys.argv[2] if len(sys.argv)>2 else None
     v=[x for x in vers if x['attributes']['versionString']==ver][0]; vid=v['id']
