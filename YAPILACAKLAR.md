@@ -125,3 +125,15 @@ Not: Maç sonlarında geçiş reklamı da çıkıyor (her 2 maçta bir, ilk 3 ma
 - Düello: 5 karakterli kod, refmania://duello?k=&s=&t=&n= derin bağlantısı.
 - Android ana ekran widget'ı (DailyWidget.java, CapacitorStorage'dan 3 Saniye serisini okur). iOS widget'ı CI'da scripts/add_ios_widget.rb ile hedef olarak eklenir.
 - Mağaza görselleri: scripts/store_shots_v12.py → node scripts/store-frame.js → python3 scripts/play-store.py
+
+## 1.12 (v13)
+- Hakem ekibi + kulaklık uyarıları, "Ekibine sor" isabeti ekipten gelir
+- Mekik koşu testi (terfi/kokart şartı), kurul değerlendirme toplantısı, sezon içi kural yorumları
+- Kulüp başkanları ilişkisi, tribün hafızası, özel hayat olayları (düğün, bebek, hastane, yıldönümü)
+- Yeni olaylar: ırkçılık protokolü (3 aşama), sis, saha işgali
+- DFF kokart yazılı sınavı, hakem okulu, unutulmaz maçlar müzesi
+- Görünüm editörü (Premium saç/sakal), telefon temaları
+- Haftanın tartışması (ISO hafta), Eğitmen modu (E-kodları, R- sonuç kodları)
+- Yeni ürünler: com.sonduduk.hakem.hizlandirici 2,99 $, com.sonduduk.hakem.varoda 1,99 $ (non-consumable)
+- Ocak App Store etkinliği: ios-store-listing task=event_draft version=haftalik (gönderim ayrı onayla)
+- Diller (öneri 6) sonraya

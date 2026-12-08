@@ -20,6 +20,19 @@ LOC={
  'es-MX':('Reto 3 Segundos','3 jugadas al día, 3 segundos para decidir','Todos ven las mismas 3 jugadas. La imagen se congela en el contacto: decide en 3 segundos y comparte tu resultado.')}
 for l,(n,s,d) in LOC.items(): assert len(n)<=30 and len(s)<=50 and len(d)<=120,(l,len(n),len(s),len(d))
 IMG={'EVENT_CARD':'store/event/event_card.png','EVENT_DETAILS_PAGE':'store/event/event_details.png'}
+DEEP='refmania://3saniye'
+if os.environ.get('EVENT_CFG')=='haftalik':
+    REF='Haftanin Tartismasi 2027-01'; DEEP='refmania://haftalik'
+    EV={'badge':'CHALLENGE','priority':'HIGH','purpose':'APPROPRIATE_FOR_ALL_USERS','primaryLocale':'tr',
+        'publishStart':'2026-12-28T09:00:00Z','eventStart':'2027-01-04T06:00:00Z','eventEnd':'2027-01-31T20:00:00Z'}
+    LOC={
+     'tr':('Haftanın Tartışması','Her hafta en çok tartışılan 5 pozisyon','Her pazartesi yeni paket: herkes aynı 5 pozisyonu oynar. Kararını ver, skorunu paylaş, haftalık serini koru.'),
+     'en-US':('Debate of the Week','The 5 most debated calls, every week','A new pack every Monday: everyone plays the same 5 incidents. Make your call, share your score, keep your streak.'),
+     'en-GB':('Debate of the Week','The 5 most debated calls, every week','A new pack every Monday: everyone plays the same 5 incidents. Make your call, share your score, keep your streak.'),
+     'de-DE':('Diskussion der Woche','Jede Woche die 5 strittigsten Szenen','Jeden Montag ein neues Paket: Alle spielen dieselben 5 Szenen. Entscheide, teile dein Ergebnis, halte die Serie.'),
+     'es-ES':('Polémica de la Semana','Las 5 jugadas más polémicas, cada semana','Cada lunes un pack nuevo: todos juegan las mismas 5 jugadas. Decide, comparte tu puntuación y mantén la racha.'),
+     'es-MX':('Polémica de la Semana','Las 5 jugadas más polémicas, cada semana','Cada lunes un pack nuevo: todos juegan las mismas 5 jugadas. Decide, comparte tu puntuación y mantén la racha.')}
+    IMG={'EVENT_CARD':'store/event/haftalik_card.png','EVENT_DETAILS_PAGE':'store/event/haftalik_details.png'}
 
 aid=call('GET','/apps',params={'filter[bundleId]':'com.sonduduk.hakem'})['data'][0]['id']
 evs=call('GET',f'/apps/{aid}/appEvents',params={'limit':50}).get('data',[])
@@ -28,10 +41,10 @@ ev=[e for e in evs if e['attributes'].get('referenceName')==REF]
 terr=[t['id'] for t in call('GET','/territories',params={'limit':200}).get('data',[])]
 print('territories',len(terr))
 sched=[{'territories':terr,'publishStart':EV['publishStart'],'eventStart':EV['eventStart'],'eventEnd':EV['eventEnd']}]
-attrs={'purchaseRequirement':'NO_COST_ASSOCIATED','deepLink':'refmania://3saniye','referenceName':REF,'badge':EV['badge'],'priority':EV['priority'],'purpose':EV['purpose'],'primaryLocale':EV['primaryLocale'],'territorySchedules':sched}
+attrs={'purchaseRequirement':'NO_COST_ASSOCIATED','deepLink':DEEP,'referenceName':REF,'badge':EV['badge'],'priority':EV['priority'],'purpose':EV['purpose'],'primaryLocale':EV['primaryLocale'],'territorySchedules':sched}
 if ev:
     eid=ev[0]['id']; print('exists',eid,ev[0]['attributes'].get('eventState'))
-    call('PATCH',f'/appEvents/{eid}',{'data':{'type':'appEvents','id':eid,'attributes':{'deepLink':'refmania://3saniye','purchaseRequirement':'NO_COST_ASSOCIATED'}}})
+    call('PATCH',f'/appEvents/{eid}',{'data':{'type':'appEvents','id':eid,'attributes':{'deepLink':DEEP,'purchaseRequirement':'NO_COST_ASSOCIATED'}}})
 else:
     r=call('POST','/appEvents',{'data':{'type':'appEvents','attributes':attrs,'relationships':{'app':{'data':{'type':'apps','id':aid}}}}})
     if 'data' not in r:

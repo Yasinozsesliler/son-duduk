@@ -47,6 +47,16 @@ PRODUCTS=[
    'tr':('Zaman Yolculuğu','5 dönem, o yılların kurallarıyla düdük'),
    'de-DE':('Zeitreise','5 Epochen, gepfiffen nach alten Regeln'),
    'es-ES':('Viaje en el Tiempo','5 épocas, arbitradas con reglas antiguas')}},
+ {'pid':'com.sonduduk.hakem.hizlandirici','ref':'Career Booster','usd':'2.99','loc':{
+   'en-US':('Career Booster','+10 skill points, +40 energy, pass boost'),
+   'tr':('Kariyer Hızlandırıcı','+10 yetenek puanı, +40 enerji, kart bonusu'),
+   'de-DE':('Karriere-Booster','+10 Fähigkeitspunkte, +40 Energie'),
+   'es-ES':('Acelerador de carrera','+10 puntos, +40 energía, pase más rápido')}},
+ {'pid':'com.sonduduk.hakem.varoda','ref':'VAR Room Unlimited','usd':'1.99','loc':{
+   'en-US':('VAR Room Unlimited','As many VAR shifts as you like'),
+   'tr':('VAR Odası Sınırsız','İstediğin kadar VAR vardiyası'),
+   'de-DE':('VAR-Raum Unbegrenzt','Beliebig viele VAR-Schichten'),
+   'es-ES':('Sala VAR Ilimitada','Todos los turnos VAR que quieras')}},
 ]
 
 app=call('GET','/v1/apps',params={'filter[bundleId]':'com.sonduduk.hakem'})['data'][0]; aid=app['id']
