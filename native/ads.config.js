@@ -7,6 +7,6 @@
 export const ADS = {
   ios:     { enabled: true, testing: false, rewardedId: "ca-app-pub-6387108639379747/1974589816",
              interstitialId: "ca-app-pub-6387108639379747/4072325451" },
-  android: { enabled: false, testing: true, rewardedId: "ca-app-pub-3940256099942544/5224354917",
-             interstitialId: "ca-app-pub-3940256099942544/1033173712" },
+  android: { enabled: true, testing: false, rewardedId: "ca-app-pub-6387108639379747/3356853003",
+             interstitialId: "ca-app-pub-6387108639379747/4213097112" },
 };

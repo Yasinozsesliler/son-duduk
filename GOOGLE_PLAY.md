@@ -115,7 +115,7 @@ Bunlar yalnızca elle yapılıyor. Önerilen cevaplar:
 |---|---|
 | Gizlilik politikası | `https://ozsstudio.vercel.app/son-duduk/privacy.html` |
 | Uygulama erişimi | Tüm işlevler özel erişim gerekmeden kullanılabilir |
-| Reklamlar | **Hayır, uygulamam reklam içermiyor** (Android sürümünde reklam kapalı) |
+| Reklamlar | **Evet, uygulamam reklam içeriyor** (1.13'ten itibaren AdMob; Unity Ads ve Liftoff arabuluculuğu) |
 | İçerik derecelendirmesi | Kategori: **Oyun**. Şiddet, cinsellik, küfür, uyuşturucu: Hayır. Kumar: Hayır (gerçek para yok). Kullanıcılar etkileşim kuruyor mu: Hayır. Dijital ürün satın alma: **Evet**. Konum paylaşımı: Hayır. |
 | Hedef kitle | **13–15, 16–17, 18 ve üzeri**. 13 yaş altı seçilirse "Aileler" politikaları devreye girer, önerilmez. |
 | Haber uygulaması | Hayır |

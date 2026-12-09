@@ -25,15 +25,8 @@ for node in tree.body:
         PRODUCTS = eval(compile(ast.Expression(node.value), 'asc_iap.py', 'eval'), {})
 assert PRODUCTS, 'PRODUCTS bulunamadı'
 
-# Android sürümünde reklam yok: "reklamsız" vaadi Play'de yazılmaz
-ANDROID_TEXT = {
-    'com.sonduduk.hakem.premium': {
-        'tr': ('Premium', 'Hakem Raporu, maç arşivi, özel ekipman, 250 bin ₺'),
-        'en-US': ('Premium', 'Referee Report, match archive, special kit, ₺250k'),
-        'de-DE': ('Premium', 'Schiri-Bericht, Spielarchiv, Spezialausrüstung, 250k'),
-        'es-ES': ('Premium', 'Informe arbitral, archivo, equipo especial, 250k'),
-    },
-}
+# Android'de de reklamlar açık: ürün metinleri iOS ile aynı
+ANDROID_TEXT = {}
 PLAY_LANG = {'tr': ['tr-TR'], 'en-US': ['en-US', 'en-GB'], 'de-DE': ['de-DE'], 'es-ES': ['es-ES', 'es-419']}
 
 cred = service_account.Credentials.from_service_account_file(
