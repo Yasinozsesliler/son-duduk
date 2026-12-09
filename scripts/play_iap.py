@@ -22,7 +22,7 @@ tree = ast.parse(src)
 PRODUCTS = None
 for node in tree.body:
     if isinstance(node, ast.Assign) and any(getattr(t, 'id', '') == 'PRODUCTS' for t in node.targets):
-        PRODUCTS = ast.literal_eval(node.value)
+        PRODUCTS = eval(compile(ast.Expression(node.value), 'asc_iap.py', 'eval'), {})
 assert PRODUCTS, 'PRODUCTS bulunamadı'
 
 # Android sürümünde reklam yok: "reklamsız" vaadi Play'de yazılmaz
