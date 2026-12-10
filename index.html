@@ -2874,6 +2874,74 @@ body.sg #modal.incfx #bConfirm:disabled{background:linear-gradient(180deg,#5a647
 .eg-t{width:100%;border-collapse:collapse;font-size:13px}.eg-t th,.eg-t td{padding:6px;border-top:1px solid rgba(255,255,255,.07);text-align:left}
 .eg-rc b{font-size:15px!important;word-break:break-all}
 /*V13-END*/
+/*V14-BEGIN*/
+/* 1.14: telefonda maç ekranı · karar paneli altta sabit, saha tansiyonu küçük */
+@media (max-width:760px){
+  .mbar .tens{display:grid;grid-template-columns:86px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:12px;row-gap:2px;padding:6px 12px;text-align:left;width:100%}
+  .mbar .tens .tens-h{grid-column:2;grid-row:1;font-size:12px;letter-spacing:.06em;color:#b8c7e6;align-self:end}
+  .mbar .tens .tens-g{grid-column:1;grid-row:1/3;width:86px;margin-top:0!important}
+  .mbar .tens .tens-l{grid-column:2;grid-row:2;margin:0;padding:0;display:flex;gap:8px;align-items:baseline;justify-content:flex-start;align-self:start}
+  .mbar .tens .tens-l span{display:none}
+  .mbar .tens .tens-l b{position:static;font-size:16px}
+  .mbar .tens .tens-s{display:none}
+  .mbar .tens{order:2}
+}
+@media (max-width:640px){
+  #modal.incfx .inc>.stack:first-child>.replay{height:min(30vh,230px)}
+  #modal.incfx .story{font-size:14px;line-height:1.42;margin:8px 0 6px}
+  #modal.incfx .tools .btn{min-height:34px;padding:6px 12px;font-size:13px}
+  .inc-dock{position:sticky;bottom:0;z-index:6;display:flex;flex-direction:column;gap:7px;margin:4px calc(-1*var(--dock-px,16px)) calc(-1*var(--dock-pb,16px));padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(9,14,28,.94),#090e1c 24px);border-top:1px solid rgba(255,255,255,.14);box-shadow:0 -14px 30px rgba(0,0,0,.6)}
+  #modal.incfx .inc-dock #decide{display:flex;flex-direction:column;gap:5px;margin:0}
+  #modal.incfx .inc-dock #decide .eyebrow{font-size:11px!important;margin:0;letter-spacing:.08em;opacity:.75;text-align:left}
+  #modal.incfx .inc-dock .dopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #modal.incfx .inc-dock .dopts .dopt:last-child:nth-child(odd){grid-column:1/-1}
+  #modal.incfx .inc-dock .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #modal.incfx .inc-dock .cards .cbtn:nth-child(2):last-child{grid-column:2/4}
+  body #modal.incfx .inc-dock .dopt,body #modal.incfx .inc-dock .cbtn{min-height:44px!important;padding:6px 8px!important;font-size:13px!important;line-height:1.15;gap:6px;letter-spacing:0;white-space:normal;text-align:center}
+  body #modal.incfx .inc-dock .cbtn{font-size:11.5px!important;min-height:40px!important}
+  #modal.incfx .inc-dock .dopt>svg,#modal.incfx .inc-dock .dopt>i,#modal.incfx .inc-dock .dopt>span:first-child:not(:only-child){display:none}
+  #modal.incfx .inc-dock .gpad{min-height:50px;grid-template-columns:40px minmax(0,1fr);gap:10px;padding:4px 12px;border-radius:12px}
+  #modal.incfx .inc-dock .gp-ic{width:40px;height:40px}
+  #modal.incfx .inc-dock .gp-ic>*{transform:scale(.52)}
+  #modal.incfx .inc-dock .gp-t b{font-size:14px}#modal.incfx .inc-dock .gp-t small{font-size:10px}
+  #modal.incfx .inc-dock .gp-alt{margin:0;padding:0;font-size:12px;align-self:center;min-height:0}
+  .inc-dock #bConfirm{min-height:46px}
+}
+@media (max-width:640px){
+  body #modal.incfx .inc-dock .cbtn{padding-left:8px!important}
+  #modal.incfx .inc-dock .cbtn .di{position:static!important;flex:0 0 auto;width:12px!important;height:17px!important;margin:0!important;transform:none!important;left:auto!important;top:auto!important}
+  #modal.incfx .inc-dock .dopt .di{display:none}
+}
+
+/* 1.14 ödeme ekranı: sabit satın alma çubuğu, hoş geldin şeridi, telefonda kısa vitrin */
+.sheet.pw.has-cta{padding-bottom:0;overflow:clip}
+.pw-cta{position:sticky;bottom:0;z-index:8;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));margin-top:10px;background:linear-gradient(180deg,rgba(7,14,34,.88),#070e22 30%);border-top:1px solid rgba(216,178,90,.45);box-shadow:0 -14px 30px rgba(0,0,0,.55)}
+.pw-cta:has(> :only-child){grid-template-columns:minmax(0,1fr)}
+.pw-cta-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;padding:6px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;font-weight:800;cursor:pointer}
+.pw-cta-b small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.85;font-weight:800}
+.pw-cta-b span{font-size:17px;line-height:1.1}.pw-cta-b s{opacity:.55;font-size:13px;font-weight:600}
+.pw-cta-b.pri{background:linear-gradient(180deg,#fff1b8 0%,#f3d26e 40%,#d6a637 75%,#b98a24 100%);color:#1a1405;border-color:#f6c62b}
+.pw-cta-b.pri small{opacity:.8}
+.pw-more{display:block;margin:4px auto 0;font-size:13px}
+.hg-rib{position:absolute;top:-11px;right:12px;z-index:2;padding:4px 10px;border-radius:999px;background:linear-gradient(90deg,#3ddc84,#1fa75c);color:#062113;font-size:12px;font-weight:900;letter-spacing:.02em;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.pw-card{position:relative}
+.hg-chip{background:rgba(61,220,132,.16)!important;border-color:rgba(61,220,132,.55)!important;color:#c8f7da!important}
+.hg-tile .pm-go{background:#3ddc84!important;color:#062113!important}
+.pm-note{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(242,194,48,.35);background:linear-gradient(90deg,rgba(242,194,48,.14),rgba(242,194,48,.03));color:var(--fg);text-align:left;font-size:13.5px;cursor:pointer}
+.pm-note span{flex:1;min-width:0}.pm-note b{color:#f6c62b;font-size:13px}
+@media (max-width:640px){
+  .pw.pw2 .pw-hero{padding:18px 16px 14px;gap:4px}
+  .pw.pw2 .pw-hero p{font-size:14px;margin:0}
+  .pw.pw2 .pw-hero h2{font-size:24px}
+  .pw.pw2 .pw-hero svg:first-of-type{width:40px;height:40px}
+  .pw-show{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding:10px 12px 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .pw-show::-webkit-scrollbar{display:none}
+  .pw-sh{flex:0 0 46%;scroll-snap-align:start;aspect-ratio:auto;height:104px}
+  .pw-sh b{font-size:12.5px}.pw-sh small{font-size:10.5px}
+  .pw-cta-b span{font-size:16px}
+}
+
+/*V14-END*/
 
 
 /* telefon: gezinme çubuğu, son uygulamalar, hızlı dokunuş */
@@ -10956,6 +11024,109 @@ function egOpen(){ const st=egState();
 (function(){ const _u=rtUrl; const h=function(u){ try{ if(/haftalik/i.test(String(u||''))){ if(!S){ window.__pendingUrl=u; return; } setTimeout(()=>{ if(FIRST_W||document.querySelector('.tunnel')){ window.__pendingUrl=u; return; } const md=$('#modal'); if(md&&!md.hidden){ md.hidden=true; md.innerHTML=''; } TAB='merkez'; render(); wkOpen(); },400); return; } }catch(e){} return _u(u); }; rtUrl=h; window.onRefmaniaUrl=h; })();
 
 //   V13-END
+//   V14-BEGIN
+// =========================================================
+//   V14: telefonda karar paneli ekranın altında sabit (kaydırmadan karar + düdük/kart)
+// =========================================================
+function incDock(){ try{
+  if(window.innerWidth>640) return; const m=$('#modal'); if(!m||m.hidden) return;
+  const d=m.querySelector('#decide'); if(!d||d.closest('.inc-dock')) return;
+  const inc=m.querySelector('.inc'); if(!inc) return;
+  const body=m.querySelector('.sh-body'); if(body){ const cs=getComputedStyle(body); m.style.setProperty('--dock-px',cs.paddingLeft); m.style.setProperty('--dock-pb',cs.paddingBottom); }
+  const dock=document.createElement('div'); dock.className='inc-dock';
+  [d,m.querySelector('.gpad'),m.querySelector('.gp-alt'),m.querySelector('#bConfirm'),m.querySelector('#bLg'),m.querySelector('#bAc')].forEach(e=>{ if(e&&!dock.contains(e)) dock.appendChild(e); });
+  inc.appendChild(dock); m.classList.add('docked');
+}catch(e){} }
+(function(){ try{ const m=document.getElementById('modal'); if(!m||!window.MutationObserver) return; let q=0;
+  new MutationObserver(()=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; incDock(); }); }).observe(m,{childList:true,subtree:true}); }catch(e){} })();
+// maç başlarken sayfa en üste: saha ve skor tabelası görünsün (telefonda "Başlama düdüğü" en altta kalıyordu)
+(function(){ const _k=kickOff; kickOff=function(){ const r=_k.apply(this,arguments); try{ window.scrollTo(0,0); document.querySelectorAll('#overlay').forEach(o=>{ o.scrollTop=0; }); setTimeout(()=>document.querySelectorAll('#overlay').forEach(o=>{ o.scrollTop=0; }),60); }catch(e){} return r; }; })();
+
+// =========================================================
+//   V14: Hoş geldin %20 (ilk 48 saat) · ödeme ekranında sabit satın alma çubuğu · sade paket ekranı · nazik hatırlatmalar
+// =========================================================
+SKU.premhg='com.sonduduk.hakem.premium_hg'; // Premium Hoş Geldin · 3,19 $ : yalnızca ilk 48 saat
+SKU.tamhg='com.sonduduk.hakem.tam_hg';      // Tam Paket Hoş Geldin · 4,79 $ : yalnızca ilk 48 saat
+ALL_SKUS.push(SKU.premhg,SKU.tamhg);
+Object.assign(PRICE_FB,{[SKU.premhg]:'3,19 $',[SKU.tamhg]:'4,79 $'});
+(function(){ const _e=expandOwned; expandOwned=function(o){ if(o.has(SKU.tamhg)) o.add(SKU.tam); if(o.has(SKU.premhg)) o.add(SKU.prem); return _e(o); }; OWNED=expandOwned(OWNED); })();
+(function(){ const _t=skuThanks; skuThanks=function(id){ return id===SKU.premhg?_t(SKU.prem):id===SKU.tamhg?_t(SKU.tam):_t(id); }; })();
+
+// ---------- hoş geldin penceresi: yalnız yeni oyunculara, kariyer açıldıktan sonra 48 saat ----------
+const HG_KEY='refmania_hg', HG_LEN=48*H1;
+let HG=lsJ(HG_KEY,null);
+function hgSave(){ lsSet(HG_KEY,JSON.stringify(HG)); }
+function hgReady(){ return iapDemo()||!!PRICES[SKU.premhg]; }
+function hgActive(now=Date.now()){ return !!(HG&&HG.start&&now<HG.start+HG_LEN&&!hasAll()&&!isPremium()&&hgReady()); }
+function hgEnds(){ return HG.start+HG_LEN; }
+function hgMaybeStart(){ try{ if(!S||(HG&&(HG.start||HG.old))) return;
+  // yalnız yeni oyuncu: kayıtlı maçı, eski fırsat kaydı ya da paketi olan oyuncuya açılmaz
+  if((S.totals&&S.totals.matches>0)||DEAL.hos||isPremium()||hasAll()){ HG={old:1}; hgSave(); return; }
+  HG={start:Date.now()}; hgSave(); hgNotify(); }catch(e){} }
+function hgNotify(){ try{ const N=NV(); if(!N||!N.notify||!S||S.settings.ntf===false) return; const at=hgEnds()-3*H1; if(at<Date.now()+10*60*1000||HG.ntf) return; HG.ntf=1; hgSave();
+  N.notify.perm(true).then(ok=>{ if(ok) N.notify.schedule([{id:7010,title:'Hoş geldin indirimin bitiyor',body:'Premium ve Tam Paket’teki %20 indirim 3 saat sonra sona eriyor.',at}]); }); }catch(e){} }
+// eski "Hoş geldin (Tam Paket yarı fiyat)" fırsatı, %20 penceresi bittikten sonra başlasın (aynı anda iki teklif olmasın)
+(function(){ const _w=maybeStartWelcome; maybeStartWelcome=function(){ if(HG&&HG.start&&Date.now()<hgEnds()) return; return _w(); }; })();
+DEAL_KINDS.push('hgel');
+Object.assign(PW_HEAD,{
+  hgel:['Hoş geldin hediyesi','Yalnızca ilk 48 saat: Premium ve Tam Paket %20 indirimli.'],
+  hgson:['Hoş geldin indirimi bitiyor','Son saatler: Premium ve Tam Paket hâlâ %20 indirimli.']
+});
+// ilk maçtan sonra bir kez hediye penceresi; bitmesine 6 saat kala bir hatırlatma
+(function(){ const _f=finishMatch; finishMatch=function(){ const m=M; _f(); try{ if(!m||m.auto) return; hgMaybeStart();
+    if(hgActive()&&!HG.shown){ HG.shown=1; hgSave(); PENDING_OFFER=PENDING_OFFER||'hgel'; }
+    else if(hgActive()&&!HG.rem&&hgEnds()-Date.now()<6*H1){ HG.rem=1; hgSave(); PENDING_OFFER=PENDING_OFFER||'hgson'; }
+  }catch(e){} }; })();
+DEAL_KINDS.push('hgson');
+
+// ---------- merkez kutucuğu ----------
+(function(){ const _p=premHubTile; premHubTile=function(){ try{ hgMaybeStart(); if(hgActive()&&!currentDeal()) return `<button class="tile t-prem deal hg-tile" data-paywall="hgel">${v11g('crown','#f6c62b',44)}<span class="pm-t"><span class="t-h">Hoş geldin hediyesi: %20 indirim</span><small>Premium ve Tam Paket · bitmesine <b class="num" data-left="${hgEnds()}">${fmtLeft(hgEnds()-Date.now())}</b></small></span><span class="pm-go">%20</span></button>`; }catch(e){} return _p(); }; })();
+
+// ---------- ödeme ekranı ----------
+function pwBtn(b,sku,oldSku){ b.dataset.sku=sku; const em=b.querySelector('em'); const t=em?em.outerHTML:''; b.innerHTML=`<s class="num" data-price="${oldSku}">${priceOf(oldSku)}</s> <span class="num" data-price="${sku}">${priceOf(sku)}</span>${t}`; }
+function pwPrimary(pw){ // en iyi teklif: süreli fırsat > hoş geldin > normal Tam Paket
+  const t=pw.querySelector('.pw-tam .pw-buy'), p=pw.querySelector('.pw-prem .pw-buy'); return {t,p}; }
+(function(){ const _o=openPaywall; openPaywall=function(reason){ _o(reason); try{
+    const m=$('#modal'), pw=m&&m.querySelector('.pw'); if(!pw) return;
+    const {t,p}=pwPrimary(pw);
+    // 1) hoş geldin %20
+    if(hgActive()){
+      if(t&&t.dataset.sku===SKU.tam) pwBtn(t,SKU.tamhg,SKU.tam);
+      if(p&&p.dataset.sku===SKU.prem) pwBtn(p,SKU.premhg,SKU.prem);
+      pw.querySelectorAll('.pw-card').forEach(c=>{ if(c.querySelector('.hg-rib')) return; const b=c.querySelector('.pw-buy'); if(b&&(b.dataset.sku===SKU.tamhg||b.dataset.sku===SKU.premhg)) c.insertAdjacentHTML('afterbegin',`<span class="hg-rib">%20 · <b class="num" data-left="${hgEnds()}">${fmtLeft(hgEnds()-Date.now())}</b></span>`); });
+      const hero=pw.querySelector('.pw-hero'); if(hero&&!hero.querySelector('.hg-chip')) hero.insertAdjacentHTML('beforeend',`<span class="pw-dealchip hg-chip">Hoş geldin %20 · <b class="num" data-left="${hgEnds()}">${fmtLeft(hgEnds()-Date.now())}</b></span>`);
+    }
+    // 2) yanlış indirim şeridi: süreli fırsat ve hoş geldin kartlarında genel %20 rozeti gösterilmez
+    pw.querySelectorAll('.pw-card').forEach(c=>{ const b=c.querySelector('.pw-buy'); if(b&&[SKU.deal,SKU.up,SKU.tamhg,SKU.premhg].includes(b.dataset.sku)) c.querySelectorAll('.sale-b').forEach(x=>x.remove()); });
+    // 3) telefonda: uzun ayrıcalık listesini kısalt, vitrin kutucuklarını tek sıra kaydırmalı yap
+    if(window.innerWidth<=640){
+      pw.querySelectorAll('.pw-perks').forEach(ul=>{ const li=[...ul.children]; if(li.length<=5||ul.dataset.cut) return; ul.dataset.cut=1; li.slice(4).forEach(x=>x.hidden=true);
+        ul.insertAdjacentHTML('afterend',`<button class="linkbtn pw-more" type="button">Tüm ayrıcalıklar (+${li.length-4})</button>`);
+        const mb=ul.nextElementSibling; mb.onclick=()=>{ li.forEach(x=>x.hidden=false); mb.remove(); }; });
+    }
+    // 4) sabit satın alma çubuğu: fiyat ve düğme her zaman ekranın altında
+    if(!hasAll()&&!pw.querySelector('.pw-cta')){
+      const t2=pw.querySelector('.pw-tam .pw-buy'), p2=pw.querySelector('.pw-prem .pw-buy');
+      const cell=(b,lab,cls)=>{ if(!b) return ''; const s=b.dataset.sku; const old=b.querySelector('s'); return `<button class="pw-cta-b ${cls}" data-sku="${s}"><small>${esc(lab)}</small><span>${old?`<s>${old.textContent}</s> `:''}<b class="num" data-price="${s}">${priceOf(s)}</b></span></button>`; };
+      const html=`<div class="pw-cta">${cell(p2,'Premium','sec')}${cell(t2,isPremium()?'Tam Paket’e yükselt':'Tam Paket','pri')}</div>`;
+      pw.insertAdjacentHTML('beforeend',html);
+      pw.querySelectorAll('.pw-cta-b').forEach(b=>b.onclick=()=>buySku(b.dataset.sku));
+      pw.classList.add('has-cta');
+    }
+  }catch(e){ console.warn('v14 pw',e); } }; })();
+
+// ---------- nazik, modal olmayan hatırlatmalar ----------
+// maç öncesi ekranında her 3 maçta bir tek satırlık Premium notu (Premium değilsen)
+(function(){ const _p=prematchUI; prematchUI=function(){ _p(); try{ if(!MONET||isPremium()||!S||!M||M.fx.role) return; const n=S.totals.matches||0; if(n<2||n%3!==1) return;
+    const k=document.querySelector('#bKick'); if(!k||document.querySelector('.pm-note')) return;
+    const L=hgActive()?[`Hoş geldin indirimi: Premium şimdi %20 ucuz`]:['Premium ile bu maçın ücreti anında kasanda','Premium ile maç arası reklam yok','Premium ile VAR odası sınırsız','Premium ile maç sonu ayrıntılı Hakem Raporu PRO'];
+    k.insertAdjacentHTML('beforebegin',`<button class="pm-note" type="button">${v11g('crown','#f6c62b',18)}<span>${esc(L[n%L.length])}</span><b>İncele</b></button>`);
+    document.querySelector('.pm-note').onclick=()=>openPaywall(hgActive()?'hgel':'shop');
+  }catch(e){} }; })();
+// hoş geldin penceresi, maç sonu kutlama bildirimleri dağıldıktan sonra açılsın
+(function(){ const _fp=flushPendingOffer; let wait=0; flushPendingOffer=function(){ if(wait) return; if(PENDING_OFFER==='hgel'||PENDING_OFFER==='hgson'){ wait=1; setTimeout(()=>{ wait=0; _fp(); },2600); return; } return _fp(); }; })();
+
+//   V14-END
 // ---------- boot ----------
 document.body.classList.add('sg');
 function pauseForBackground(){

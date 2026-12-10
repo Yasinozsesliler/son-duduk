@@ -57,6 +57,16 @@ PRODUCTS=[
    'tr':('VAR Odası Sınırsız','İstediğin kadar VAR vardiyası'),
    'de-DE':('VAR-Raum Unbegrenzt','Beliebig viele VAR-Schichten'),
    'es-ES':('Sala VAR Ilimitada','Todos los turnos VAR que quieras')}},
+ {'pid':'com.sonduduk.hakem.premium_hg','ref':'Premium Welcome','usd':'3.19','loc':{
+   'en-US':('Premium · Welcome offer','Premium 20% off, first 48 hours only'),
+   'tr':('Premium · Hoş geldin','İlk 48 saate özel %20 indirimli Premium'),
+   'de-DE':('Premium · Willkommen','Premium 20 % günstiger, nur 48 Stunden'),
+   'es-ES':('Premium · Bienvenida','Premium con 20 % dto., solo 48 horas')}},
+ {'pid':'com.sonduduk.hakem.tam_hg','ref':'Complete Pack Welcome','usd':'4.79','loc':{
+   'en-US':('Complete Pack · Welcome','Complete Pack 20% off, first 48 hours'),
+   'tr':('Tam Paket · Hoş geldin','İlk 48 saate özel %20 indirimli Tam Paket'),
+   'de-DE':('Komplettpaket · Willkommen','Komplettpaket 20 % günstiger, 48 Std.'),
+   'es-ES':('Pack Completo · Bienvenida','Pack Completo con 20 % dto., 48 horas')}},
 ]
 
 app=call('GET','/v1/apps',params={'filter[bundleId]':'com.sonduduk.hakem'})['data'][0]; aid=app['id']
