@@ -2941,6 +2941,33 @@ body.sg #modal.incfx #bConfirm:disabled{background:linear-gradient(180deg,#5a647
   .pw-cta-b span{font-size:16px}
 }
 
+.pk-list{display:flex;flex-direction:column;gap:8px}
+.pk-r{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--fg);text-align:left;cursor:pointer}
+.pk-r.own{opacity:.7}.pk-ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06)}
+.pk-t{display:flex;flex-direction:column;min-width:0}.pk-t small{color:var(--muted);font-size:12px}
+.pk-p{padding:7px 12px;border-radius:10px;background:#f2c230;color:#14110a;font-weight:800;font-size:14px}
+.pk-leg .leg-c.locked{opacity:.75}
+.lg-lock{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:2px 7px;border-radius:999px;background:rgba(246,198,43,.15);color:#f6c62b;font-size:11.5px;font-weight:800;vertical-align:middle}
+.ku{display:flex;flex-direction:column;gap:10px}
+.ku-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.ku-ch{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04)}
+.ku-ch b{font-size:13px}.ku-sets{display:flex;gap:6px}
+.ku-s{min-width:52px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.ku-s.ok{background:rgba(61,220,132,.2);border-color:#3ddc84;color:#c8f7da}.ku-s.lk{opacity:.6}
+.ku-cert-b{display:flex;align-items:center;gap:8px;justify-content:center;padding:12px;border-radius:12px;border:1px solid #f6c62b;background:rgba(246,198,43,.12);color:#f6c62b;font-weight:800;cursor:pointer}
+.ku-cert{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:26px 18px;border-radius:14px;background:linear-gradient(160deg,#fffaf0,#f1e4c2);color:#2b2210;border:6px double #b8913a}
+.ku-cert h3{margin:4px 0;font-family:var(--f-display);text-transform:uppercase;letter-spacing:.04em}.ku-cert b{font-size:22px}.ku-cert p{margin:0;font-size:13px}.ku-cert em{font-size:12px;margin-top:6px}
+.sm{display:flex;flex-direction:column;gap:10px}
+.sm-up{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px dashed rgba(255,122,89,.6)}
+.sm-up div{display:flex;flex-direction:column}.sm-up small{color:var(--muted);font-size:12px}
+/* telefon kasaları */
+.ph-dev.case-karbon,.lk-case i.case-karbon{background:repeating-linear-gradient(45deg,#1b1e23 0 4px,#2a2e35 4px 8px),#1b1e23!important}
+.ph-dev.case-ahsap,.lk-case i.case-ahsap{background:repeating-linear-gradient(90deg,#6b4325 0 6px,#7d5130 6px 9px,#5c381e 9px 14px)!important}
+.ph-dev.case-deri,.lk-case i.case-deri{background:radial-gradient(circle at 30% 20%,#9a6a42,#6b4528 70%)!important;box-shadow:inset 0 0 0 3px rgba(0,0,0,.25),inset 0 0 0 5px rgba(255,220,170,.35)!important}
+.ph-dev.case-mermer,.lk-case i.case-mermer{background:linear-gradient(125deg,#f5f5f2 0%,#dcdcd6 30%,#f8f8f6 45%,#c9c9c2 60%,#f1f1ec 100%)!important}
+.ph-dev.case-kamuflaj,.lk-case i.case-kamuflaj{background:radial-gradient(circle at 20% 30%,#4b5d2b 0 18%,transparent 19%),radial-gradient(circle at 70% 60%,#2f3d1c 0 20%,transparent 21%),radial-gradient(circle at 40% 80%,#6b7a3e 0 16%,transparent 17%),#556b2f!important}
+.ph-dev.case-neon,.lk-case i.case-neon{background:#0c0f1c!important;box-shadow:0 0 0 2px #24e0c8,0 0 18px rgba(36,224,200,.75)!important}
+
 /*V14-END*/
 
 
@@ -11125,6 +11152,190 @@ function pwPrimary(pw){ // en iyi teklif: süreli fırsat > hoş geldin > normal
   }catch(e){} }; })();
 // hoş geldin penceresi, maç sonu kutlama bildirimleri dağıldıktan sonra açılsın
 (function(){ const _fp=flushPendingOffer; let wait=0; flushPendingOffer=function(){ if(wait) return; if(PENDING_OFFER==='hgel'||PENDING_OFFER==='hgson'){ wait=1; setTimeout(()=>{ wait=0; _fp(); },2600); return; } return _fp(); }; })();
+
+// =========================================================
+//   V14: ek paketler · Derbi Paketi · Final Gecesi · Efsane Hakemler · Kural Ustası · Telefon kasaları · Kış Koleksiyonu · Hızlı Simülasyon
+//   Hepsi tek seferlik, ayrı satılır (Premium ve Tam Paket'e dahil değil)
+// =========================================================
+Object.assign(SKU,{
+  derbi:'com.sonduduk.hakem.derbipaketi',   // 1,99 $
+  finalg:'com.sonduduk.hakem.finalgecesi',  // 1,99 $
+  efsh:'com.sonduduk.hakem.efsanehakem',    // 2,99 $
+  kural:'com.sonduduk.hakem.kuralustasi',   // 1,99 $
+  kasa:'com.sonduduk.hakem.kasaseti',       // 0,99 $
+  kis:'com.sonduduk.hakem.kiskoleksiyonu',  // 1,99 $
+  sim:'com.sonduduk.hakem.hizlisim'         // 1,99 $
+});
+['derbi','finalg','efsh','kural','kasa','kis','sim'].forEach(k=>ALL_SKUS.push(SKU[k]));
+Object.assign(PRICE_FB,{[SKU.derbi]:'1,99 $',[SKU.finalg]:'1,99 $',[SKU.efsh]:'2,99 $',[SKU.kural]:'1,99 $',[SKU.kasa]:'0,99 $',[SKU.kis]:'1,99 $',[SKU.sim]:'1,99 $'});
+const own=k=>OWNED.has(SKU[k]);
+(function(){ const _t=skuThanks; const T={derbi:'Derbi Paketi açıldı. Tribünler hazır!',finalg:'Final Gecesi açıldı. Kupalar seni bekliyor!',efsh:'Efsane Hakemler açıldı. Yeni kariyerde seni bekliyorlar!',kural:'Kural Ustası açıldı. 200 vaka seni bekliyor!',kasa:'Telefon kasaları açıldı!',kis:'Kış Koleksiyonu dolabında!',sim:'Hızlı Simülasyon sınırsız!'};
+  skuThanks=function(id){ const k=Object.keys(T).find(k=>SKU[k]===id); return k?T[k]:_t(id); }; })();
+
+// ---------- paket vitrini ----------
+const PACKS={
+  derbi:{ic:'trophy',c:'#ff5a4d',t:'Derbi Paketi',s:'Ülkenin en sert 10 derbisi. Tribün baskısı, son dakika pozisyonları, bitmeyen itirazlar.',L:()=>DERBI.map(x=>[x.name,x.sub])},
+  finalg:{ic:'trophy',c:'#f6c62b',t:'Final Gecesi',s:'Kupa finallerinden kıta finallerine 8 büyük gece. Uzatmalar ve penaltılar dahil.',L:()=>FINALG.map(x=>[x.name,x.sub])},
+  efsh:{ic:'star',c:'#c58af0',t:'Efsane Hakemler',s:'Üç kurgusal efsane hakemle yeni kariyer: özel nitelikler, üst klasmandan başlangıç ve efsane hedefleri.',L:()=>Object.values(SPECS).filter(s=>s.legend).map(s=>[s.name,s.desc])},
+  kural:{ic:'book',c:'#4fb0ff',t:'Kural Ustası',s:'20 bölümde 200 vaka. Her bölüm bir pozisyon türü; hepsini bitirene Kural Ustası sertifikası.',L:()=>[['20 bölüm, 200 vaka','Penaltıdan ofsayta, elle oynamadan avantaja'],['Bölüm yıldızları','Her setten 4 ve üstü doğru yap'],['Kural Ustası sertifikası','Bitirince adına özel, paylaşılabilir']]},
+  kasa:{ic:'phone',c:'#3ddc84',t:'Telefon Kasaları',s:'Hakem telefonun için 6 özel kasa: karbon, ahşap, deri, mermer, kamuflaj, neon.',L:()=>PH_CASES.map(c=>[c.n,c.d])},
+  kis:{ic:'shirt',c:'#9fd0ff',t:'Kış Koleksiyonu',s:'2026-27 kışına özel 4 hakem forması ve kar beyazı krampon.',L:()=>KIS_KITS.map(k=>[k.name,'Hakem forması']).concat([['Kar beyazı krampon','Krampon']])},
+  sim:{ic:'play',c:'#ff7a59',t:'Hızlı Simülasyon',s:'Haftaları tek dokunuşla ilerlet, istersen sezon sonuna kadar. Hikâye ve kurul olaylarında durur.',L:()=>[['Sınırsız hafta simülasyonu','Ücretsiz sürümde günde bir hafta'],['Sezon sonuna kadar ilerlet','Önemli olaylarda durur, kararı sana bırakır'],['Hızlı özet','Simülasyonun sonunda notların ve sonuçlar']]}
+};
+function packStore(k){
+  loadPrices(); const P=PACKS[k]; if(!P) return; const m=$('#modal'); const has=own(k);
+  m.innerHTML=`<div class="sheet pw pk-store" role="dialog" aria-modal="true" aria-label="${esc(P.t)}">
+    <div class="pw-hero"><button class="pw-x" id="bPwClose" aria-label="Kapat">×</button>${v11g(P.ic,P.c,54)}<span class="pw-brand">Refmania<i></i></span><h2>${esc(P.t)}</h2><p>${esc(P.s)}</p></div>
+    <div class="sh-body pw-body"><ul class="pw-perks">${P.L().map(([a,b])=>`<li>${v11g(P.ic,P.c,24)}<span><b>${esc(a)}</b><small>${esc(b)}</small></span></li>`).join('')}</ul>
+    ${has?`<div class="pw-owned">${v11g('crown','#f6c62b',40)}<b>Bu paket sende</b></div>`:`<button class="btn primary lg pw-buy" data-sku="${SKU[k]}"><span class="num" data-price="${SKU[k]}">${priceOf(SKU[k])}</span><em>Paketi al</em></button>`}
+    <p class="pw-foot">Ayrı bir paket: Premium ve Tam Paket’e dahil değildir. Tek seferlik, abonelik yok. <button class="linkbtn" id="bRestore">Satın alımları geri yükle</button></p></div></div>`;
+  m.hidden=false; $('#bPwClose').onclick=closePaywall; m.onclick=e=>{ if(e.target===m) closePaywall(); }; bindPacks(m);
+}
+function packsShop(){
+  loadPrices(); const extra=[['zaman',SKU.zaman,'Zaman Yolculuğu','1930’dan 2018’e beş dönem','cal','#f6c62b',()=>{ closePaywall(); zamanOpen(); }],['hiz',SKU.hiz,'Kariyer Hızlandırıcı','+10 YP, +40 enerji, nitelikler +1,5','star','#ff7a59',null],['varoda',SKU.varoda,'VAR Odası Sınırsız','İstediğin kadar VAR vardiyası','vr','#4fb0ff',null]];
+  const rows=Object.entries(PACKS).map(([k,P])=>[k,SKU[k],P.t,P.s,P.ic,P.c,()=>packStore(k)]).concat(extra);
+  openModal(head('Mağaza','Ek paketler',`<button class="btn sm" id="pkX">Kapat</button>`)+`<div class="sh-body pk-list">
+    <p class="muted" style="font-size:13px;margin:0">Her paket tek seferlik ve kalıcı. Premium ve Tam Paket’e dahil değildir.</p>
+    ${rows.map(([k,id,t,s,ic,c])=>{ const has=OWNED.has(id)||(k==='varoda'&&varUnl()); return `<button class="pk-r ${has?'own':''}" data-pk="${k}"><span class="pk-ic">${v11g(ic,c,24)}</span><span class="pk-t"><b>${esc(t)}</b><small>${esc(s)}</small></span>${has?'<span class="chip g">Sende</span>':`<span class="pk-p num" data-price="${id}">${priceOf(id)}</span>`}</button>`; }).join('')}
+    <button class="linkbtn" id="bRestore">Satın alımları geri yükle</button></div>`,true);
+  $('#pkX').onclick=()=>{ modalX(); render(); };
+  $('#bRestore').onclick=restorePremium;
+  document.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{ const r=rows.find(x=>x[0]===b.dataset.pk); if(!r) return; if(r[6]) r[6](); else { modalX(); openPaywall(r[0]==='varoda'?'var':'hiz'); } });
+}
+
+// ---------- 1) Derbi Paketi ve 2) Final Gecesi: efsane maç motoru ----------
+const DERBI=[
+ {id:'d_ist',pack:'derbi',club:[0,1],name:'İstanbul derbisi',sub:'Boğaziçi ile Marmara. Şehir ikiye bölündü.',w:['Derbi düdüğü','Şehrin en büyük gecesini sen yönettin.'],inc:[['orta_saha_faul',18],['dirsek',44],['penalti_temas',77],['gol_oncesi_faul',90]]},
+ {id:'d_bog',pack:'derbi',club:[1,2],name:'Boğaz derbisi',sub:'Marmara Gücü ile Haliç Spor. Yüz yıllık rekabet.',w:['Boğaz düdüğü','İki yaka da kararlarını konuştu.'],inc:[['korner_cekme',23],['elle_oynama',58],['yuksek_ayak',81]]},
+ {id:'d_sam',pack:'derbi',club:[0,3],name:'Şampiyonluk düellosu',sub:'Boğaziçi ile Karadeniz. Kazanan zirveye yerleşecek.',w:['Zirve düdüğü','Şampiyonluk yarışını sen yönettin.'],inc:[['ofsayt_gol',31],['dogso',62],['penalti_temas',88],['top_disinda',90]]},
+ {id:'d_akd',pack:'derbi',club:[7,12],name:'Akdeniz derbisi',sub:'Çukurova ile Toros. Sıcak hava, daha sıcak tribün.',w:['Akdeniz düdüğü','Sıcak bir geceyi soğukkanlılıkla yönettin.'],inc:[['orta_saha_faul',12],['avantaj',39],['dirsek',70],['hucum_elle_gol',86]]},
+ {id:'d_mar',pack:'derbi',club:[8,13],name:'Marmara derbisi',sub:'Uludağ ile Sakarya. Komşu kentlerin gururu.',w:['Komşu düdüğü','Komşuların maçında son sözü sen söyledin.'],inc:[['kaleci_engelleme',27],['gol_oncesi_faul',55],['kol_acisi',83]]},
+ {id:'d_ana',pack:'derbi',club:[4,6],name:'İç Anadolu derbisi',sub:'Başkent ile Anadolu Yıldızları. Bozkırda rekabet.',w:['Bozkır düdüğü','Anadolu’nun kalbinde düdük çaldın.'],inc:[['geri_pas',15],['orta_saha_faul',49],['penalti_temas',72],['kaleci_8sn',89]]},
+ {id:'d_gun',pack:'derbi',club:[14,17],name:'Güneydoğu derbisi',sub:'Gaziantep Kale ile Fırat Malatya. Kale gibi tribünler.',w:['Kale düdüğü','Sert bir maçta oyunu elinde tuttun.'],inc:[['yuksek_ayak',21],['top_disinda',57],['dogso',84]]},
+ {id:'d_sah',pack:'derbi',club:[5,10],name:'Sahil derbisi',sub:'Ege İzmir ile Akdeniz Antalya. Deniz kenarında gergin bir akşam.',w:['Sahil düdüğü','Dalgalar kadar hareketli bir maçtı.'],inc:[['ofsayt_gol',34],['elle_oynama',66],['top_disari',79],['penalti_temas',92]]},
+ {id:'d_kuz',pack:'derbi',club:[3,15],name:'Kuzeydoğu derbisi',sub:'Karadeniz FK ile Doğu Erzurum. Karlı zemin, sert ikili mücadeleler.',w:['Kar düdüğü','Karlı zeminde bile pozisyon kaçırmadın.'],inc:[['orta_saha_faul',8],['dirsek',41],['kaleci_disari',74],['gol_oncesi_faul',88]]},
+ {id:'d_boz',pack:'derbi',club:[9,11],name:'Bozkır kupası',sub:'Konya Selçuklu ile Kapadokya. Kupa yolunda tek maç.',w:['Kupa düdüğü','Tek maçlık kupa savaşını sen bitirdin.'],inc:[['korner_cekme',29],['hucum_elle_gol',61],['penalti_atisi',120]]}
+];
+const FINALG=[
+ {id:'f_kupa',pack:'finalg',club:[0,2],name:'Kupa finali',sub:'Boğaziçi ile Haliç. Tarafsız saha, dolu tribünler.',w:['Kupa finali düdüğü','Kupa finalinin son düdüğü senindi.'],inc:[['orta_saha_faul',22],['penalti_temas',68],['dogso',104],['penalti_atisi',120]]},
+ {id:'f_super',pack:'finalg',club:[1,3],name:'Süper Kupa',sub:'Şampiyon ile kupa galibi sezonu açıyor.',w:['Süper Kupa düdüğü','Sezonun ilk kupasını sen yönettin.'],inc:[['ofsayt_gol',17],['yuksek_ayak',53],['gol_oncesi_faul',86]]},
+ {id:'f_avr',pack:'finalg',nat:['İspanya','İngiltere'],name:'Avrupa finali',sub:'Kıtanın en büyük maçı. İki dev, bir kupa.',w:['Avrupa düdüğü','Kıtanın gözü üzerindeydi.'],inc:[['dogso',38],['kol_acisi',71],['penalti_temas',99],['penalti_atisi',120]]},
+ {id:'f_kita',pack:'finalg',nat:['Brezilya','Arjantin'],name:'Kıta finali',sub:'Güney Amerika’nın iki devi kupa için karşı karşıya.',w:['Kıta düdüğü','Tango ile sambanın finalini sen yönettin.'],inc:[['top_disinda',33],['dirsek',59],['hucum_elle_gol',82],['penalti_temas',93]]},
+ {id:'f_genc',pack:'finalg',nat:['Fransa','Portekiz'],name:'Gençler finali',sub:'Geleceğin yıldızları ilk büyük finallerinde.',w:['Gençlik düdüğü','Geleceğin yıldızlarına adil davrandın.'],inc:[['avantaj',25],['elle_oynama',64],['ofsayt_gol',88]]},
+ {id:'f_afr',pack:'finalg',nat:['Fas','Senegal'],name:'Afrika finali',sub:'Kıtanın iki gücü. Atmosfer elektrik gibi.',w:['Afrika düdüğü','Bir kıtanın bayramında sen vardın.'],inc:[['korner_cekme',19],['dogso',57],['kaleci_engelleme',96],['penalti_atisi',120]]},
+ {id:'f_asya',pack:'finalg',nat:['Japonya','Güney Kore'],name:'Asya finali',sub:'Disiplinli iki takım, ince farklar.',w:['Asya düdüğü','İnce farkları sen gördün.'],inc:[['geri_pas',28],['top_disari',61],['kaleci_8sn',85]]},
+ {id:'f_dunya',pack:'finalg',nat:['Almanya','İtalya'],name:'Dünya şampiyonası finali',sub:'Dünyanın en büyük sahnesi. Bir düdük, milyarlarca göz.',w:['Dünya düdüğü','Dünyanın en büyük maçını sen yönettin.'],inc:[['orta_saha_faul',14],['yuksek_ayak',47],['penalti_temas',89],['gol_cizgisi',112],['penalti_atisi',120]]}
+];
+(function(){ const _a=allScenarios; allScenarios=function(){ return _a().concat(DERBI,FINALG); }; })();
+(function(){ const _o=legOpen; legOpen=function(sc){ if(sc&&sc.pack==='derbi') return own('derbi'); if(sc&&sc.pack==='finalg') return own('finalg'); return _o(sc); }; })();
+(function(){ const _s=legStart; legStart=function(id){ const sc=DERBI.concat(FINALG).find(x=>x.id===id); if(sc&&!legOpen(sc)){ packStore(sc.pack); return; } return _s(id); }; })();
+function packLegHTML(list,k,title){ const st=legState(); const has=own(k); const star=n=>[1,2,3].map(i=>`<i class="${i<=n?'on':''}">★</i>`).join('');
+  return `<section class="panel stack leg pk-leg"><div class="row" style="justify-content:space-between"><h3>${esc(title)}</h3>${has?`<span class="chip">${list.filter(x=>(st[x.id]||{}).best).length}/${list.length}</span>`:`<button class="btn sm primary" data-pks="${k}"><span class="num" data-price="${SKU[k]}">${priceOf(SKU[k])}</span></button>`}</div>
+    <p class="muted" style="font-size:14px">${esc(PACKS[k].s)}</p>
+    <div class="leg-grid">${list.map(sc=>{ const r=st[sc.id]||{}; return `<button class="leg-c ${has?'':'locked'}" data-leg="${sc.id}"><b>${esc(sc.name)}</b><small>${sc.inc.length} pozisyon</small><span class="leg-st">${has?star(r.best||0):v11g('lock','#9aa6b8',16)}</span></button>`; }).join('')}</div></section>`; }
+(function(){ const _l=legendsHTML; legendsHTML=function(){ return _l()+packLegHTML(DERBI,'derbi','Derbi Paketi')+packLegHTML(FINALG,'finalg','Final Gecesi'); }; })();
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-pks]'); if(b){ e.stopPropagation(); packStore(b.dataset.pks); } },true);
+
+// ---------- 3) Efsane Hakemler: yeni kariyerde seçilen kurgusal efsane hakem tipleri ----------
+Object.assign(SPECS,{
+  demir:{legend:true,name:'Efsane · Demir Düdük',desc:'Disiplin ustası. Kartlarına zor itiraz edilir, maç ısısı geç yükselir. 3. klasmandan başlar.',mod:{sogukkanlilik:14,iletisim:12,kural:6},tier:1,rep:22,goal:{k:'kokart',t:'4 sezonda kokart al',y:4},ageMin:30,ageMax:44},
+  kartal:{legend:true,name:'Efsane · Kartal Göz',desc:'Hiçbir pozisyonu kaçırmaz. Pozisyon alma ve kondisyon çok yüksek. 3. klasmandan başlar.',mod:{pozisyon:16,kondisyon:10,kural:4},tier:1,rep:18,goal:{k:'tier',t:'3 sezonda en üst lige çık',y:3},ageMin:26,ageMax:38},
+  profesor:{legend:true,name:'Efsane · Profesör',desc:'Kural kitabını o yazmış gibi. 3 ek kural kitabı hakkı, kurulun güveni yüksek başlar.',mod:{kural:18,sogukkanlilik:6,pozisyon:4},tier:0,rep:14,law:3,trust:70,goal:{k:'avg',t:'İlk sezonda 8.60 ortalama',y:1},ageMin:34,ageMax:48}
+});
+(function(){ const _ss=startSeason; startSeason=function(first){ try{ if(first&&S&&SPECS[S.spec]&&SPECS[S.spec].legend&&!S.legInit){ const sp=SPECS[S.spec]; S.legInit=1; S.tier=sp.tier||0; S.rep=sp.rep||S.rep; if(sp.law) S.lawBonus=sp.law; if(sp.trust&&S.kurul) S.kurul.trust=sp.trust; S.legGoal={k:sp.goal.k,t:sp.goal.t,until:S.season+sp.goal.y-1,done:false}; } }catch(e){} return _ss.apply(this,arguments); }; })();
+// sihirbazda kilitli efsane tipleri
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-spec]'); if(!b) return; const sp=SPECS[b.dataset.spec]; if(sp&&sp.legend&&!own('efsh')){ e.stopPropagation(); e.preventDefault(); packStore('efsh'); } },true);
+(function(){ const _w=wizardHTML; wizardHTML=function(){ let h=_w(); try{ if(!own('efsh')) Object.entries(SPECS).forEach(([k,s])=>{ if(!s.legend) return; h=h.replace(new RegExp('(data-spec="'+k+'"[^>]*>)'),`$1<span class="lg-lock">${v11g('crown','#f6c62b',13)} ${priceOf(SKU.efsh)}</span>`); }); }catch(e){} return h; }; })();
+// efsane hedefi
+function legGoalCheck(){ try{ const g=S&&S.legGoal; if(!g||g.done||g.fail) return; let ok=false;
+    if(g.k==='kokart') ok=!!S.fifa; else if(g.k==='tier') ok=(S.tier||0)>=4||!!S.fifa; else if(g.k==='avg'){ ok=!!(S.summary&&S.summary.rec&&(S.summary.rec.dAvg||0)>=8.6); }
+    if(ok){ g.done=true; S.money+=500000; tx('Efsane hedefi ödülü',500000,'odul'); mail('Efsane Hakemler','Efsane hedefini tamamladın!',`"${g.t}" hedefini başardın. Ödülün 500.000 ₺ ve adın efsaneler arasında.`); news('genel',`${S.name} efsane hedefine ulaştı`,'Efsane hakem yolunda büyük bir adım.'); save(); }
+    else if(S.season>g.until&&!ok){ g.fail=true; mail('Efsane Hakemler','Efsane hedefi kaçtı',`"${g.t}" hedefine bu sefer ulaşamadın. Kariyerin sürüyor; efsaneler de hata yapar.`); save(); } }catch(e){} }
+(function(){ const _s=seasonEnd; seasonEnd=function(){ const r=_s.apply(this,arguments); legGoalCheck(); return r; }; })();
+
+// ---------- 4) Kural Ustası: 20 bölüm × 2 set × 5 vaka ----------
+const KU_TYPES=['penalti_temas','elle_oynama','ofsayt_gol','orta_saha_faul','dogso','dirsek','top_disinda','kaleci_engelleme','gol_oncesi_faul','yuksek_ayak','hucum_elle_gol','gol_cizgisi','geri_pas','korner_cekme','kaleci_disari','penalti_atisi','avantaj','kaleci_8sn','top_disari','kol_acisi'];
+const KU_NAME={penalti_temas:'Ceza sahasında temas',elle_oynama:'Elle oynama',ofsayt_gol:'Ofsayt',orta_saha_faul:'Orta sahada faul',dogso:'Gol fırsatını engelleme',dirsek:'Dirsek',top_disinda:'Top oyun dışındayken',kaleci_engelleme:'Kaleciye müdahale',gol_oncesi_faul:'Gol öncesi faul',yuksek_ayak:'Yüksek ayak',hucum_elle_gol:'Hücumda elle gol',gol_cizgisi:'Gol çizgisi',geri_pas:'Geri pas',korner_cekme:'Kornerde çekme',kaleci_disari:'Kaleci ceza sahası dışında',penalti_atisi:'Penaltı atışı',avantaj:'Avantaj',kaleci_8sn:'Kalecinin 8 saniyesi',top_disari:'Top oyun alanı dışında',kol_acisi:'Kol açısı'};
+function kuState(){ const v=v13S(); v.ku=v.ku||{}; return v.ku; }
+function kuTypes(){ return KU_TYPES.filter(t=>GEN[t]); }
+function kuFree(ch,set){ return ch===0&&set===0; }
+function kuMake(ch,set){ const t=kuTypes()[ch]; const base=hash('refmania-ku-'+ch+'-'+set); const r=seeded(base);
+  return [0,1,2,3,4].map(i=>{ const c=caseMake((base+i*7919)>>>0,t,'Kural Ustası',false); const inc=c.inc, C=inc.correct; const opts=inc.steps[0].opts;
+    const bad=o=>o.id===C.d||inc.accept.some(a=>a.d===o.id)||inc.partial.some(a=>a.d===o.id);
+    let wr=opts.filter(o=>!bad(o)); if(!wr.length) wr=opts.filter(o=>o.id!==C.d);
+    const w=wr[Math.floor(r()*wr.length)]; const ok=opts.find(o=>o.id===C.d)||{id:C.d,label:labelOf(inc,'d',C.d)};
+    c.two=r()<.5?[ok,w]:[w,ok]; return c; }); }
+function kuDone(){ const st=kuState(); const T=kuTypes(); let n=0; T.forEach((t,ch)=>[0,1].forEach(s=>{ if((st[ch+'_'+s]||0)>=4) n++; })); return [n,T.length*2]; }
+function kuOpen(){ const st=kuState(); const T=kuTypes(); const has=own('kural'); const [d,tot]=kuDone();
+  openModal(head('Kural Ustası',`${d}/${tot} set tamam`,`${has?'':`<button class="btn sm primary" data-pks="kural"><span class="num" data-price="${SKU.kural}">${priceOf(SKU.kural)}</span></button>`}<button class="btn sm" id="kuX">Kapat</button>`)+`<div class="sh-body ku">
+    <p class="muted" style="font-size:13px;margin:0">Her bölüm bir pozisyon türü, iki set, her sette 5 vaka. Bir seti tamamlamak için en az 4 doğru gerekir. ${has?'':'İlk set ücretsiz.'}</p>
+    ${d>=tot?`<button class="ku-cert-b" id="kuCert">${v11g('trophy','#f6c62b',22)} Kural Ustası sertifikan hazır</button>`:''}
+    <div class="ku-grid">${T.map((t,ch)=>`<div class="ku-ch"><b>${ch+1}. ${esc(KU_NAME[t]||t)}</b><div class="ku-sets">${[0,1].map(s=>{ const sc=st[ch+'_'+s]; const open=has||kuFree(ch,s); return `<button class="ku-s ${sc>=4?'ok':''} ${open?'':'lk'}" data-ku="${ch}_${s}">${open?(sc!=null?`<span class="num">${sc}/5</span>`:`Set ${s+1}`):v11g('lock','#9aa6b8',13)}</button>`; }).join('')}</div></div>`).join('')}</div></div>`,true);
+  $('#kuX').onclick=()=>{ modalX(); render(); };
+  const c=$('#kuCert'); if(c) c.onclick=kuCert;
+  document.querySelectorAll('[data-ku]').forEach(b=>b.onclick=()=>{ const [ch,s]=b.dataset.ku.split('_').map(Number); if(!has&&!kuFree(ch,s)){ packStore('kural'); return; }
+    DU={code:'KU'+(ch+1)+'.'+(s+1),opp:null,cases:kuMake(ch,s),i:0,res:[],ku:{ch,s}}; duCase(); });
+}
+(function(){ const _c=duCase; duCase=function(){ _c(); try{ if(DU&&DU.ku){ const e=document.querySelector('#modal .sh-head .eyebrow'); if(e) e.textContent=`Kural Ustası · ${KU_NAME[kuTypes()[DU.ku.ch]]||''} · ${DU.i+1}/5`; } }catch(e){} }; })();
+(function(){ const _f=duFinish; duFinish=function(){ const D=DU; if(D&&D.ku){ try{ duStop&&duStop(); }catch(e){} const s=D.res.filter(r=>r.ok).length; const st=kuState(); const k=D.ku.ch+'_'+D.ku.s; const first=st[k]==null; st[k]=Math.max(st[k]||0,s); if(first&&s>=4) passXP&&passXP(15,'Kural Ustası'); save(); DU=null;
+    const [d,tot]=kuDone();
+    openModal(head('Kural Ustası',s>=4?'Set tamam!':'Biraz daha çalış',`<button class="btn sm" id="kuB">Bölümlere dön</button>`)+`<div class="sh-body"><div class="bz-score"><b class="num">${s}<span>/5</span></b><small>${s>=4?'Bu seti geçtin':'Geçmek için en az 4 doğru gerekiyor'}</small></div><p class="muted">${d}/${tot} set tamam${d>=tot?' · Sertifikan hazır!':''}</p></div>`,true);
+    $('#kuB').onclick=kuOpen; return; } return _f(); }; })();
+function kuCert(){ const dt=new Date().toLocaleDateString(); const nm=(S&&S.name)||'Hakem';
+  openModal(head('Kural Ustası','Sertifika',`<button class="btn sm" id="kcX">Kapat</button>`)+`<div class="sh-body"><div class="ku-cert"><span class="ku-cs">${v11g('whistle','#f6c62b',40)}</span><small>Refmania</small><h3>Kural Ustası Sertifikası</h3><p>Bu belge</p><b>${esc(nm)}</b><p>adlı hakemin 20 bölümde 200 vakayı başarıyla tamamladığını gösterir.</p><em>${esc(dt)}</em></div><button class="btn primary" id="kcSh">Paylaş</button></div>`,true);
+  $('#kcX').onclick=kuOpen;
+  $('#kcSh').onclick=()=>{ const text=`Refmania'da Kural Ustası oldum! 20 bölümde 200 vaka tamam. 🟨\nhttps://apps.apple.com/app/id6835052862`; try{ if(navigator.share){ navigator.share({text}).catch(()=>{}); return; } }catch(e){} try{ navigator.clipboard.writeText(text).then(()=>toast('Panoya kopyalandı')); }catch(e){} };
+}
+
+// ---------- 5) Telefon kasaları ----------
+const PH_CASES=[{id:'karbon',n:'Karbon',d:'Mat karbon fiber dokusu'},{id:'ahsap',n:'Ahşap',d:'Ceviz ağacı damarları'},{id:'deri',n:'Deri',d:'Dikişli kahverengi deri'},{id:'mermer',n:'Mermer',d:'Beyaz mermer desen'},{id:'kamuflaj',n:'Kamuflaj',d:'Yeşil tonlarda kamuflaj'},{id:'neon',n:'Neon',d:'Karanlıkta parlayan kenarlar'}];
+(function(){ const _r=phRender; phRender=function(){ const o=_r.apply(this,arguments); try{ const c=S&&S.v13&&S.v13.case; const d=document.querySelector('#phone .ph-dev'); if(d){ PH_CASES.forEach(x=>d.classList.remove('case-'+x.id)); if(c&&own('kasa')) d.classList.add('case-'+c); } }catch(e){} return o; }; })();
+(function(){ const _l=lookOpen; lookOpen=function(){ _l(); try{ const v=v13S(); const body=document.querySelector('#modal .sh-body.lk'); if(!body) return; const has=own('kasa');
+    body.insertAdjacentHTML('beforeend',`<div><span class="lbl">Telefon kasası ${has?'':`· <button class="linkbtn" data-pks="kasa">${priceOf(SKU.kasa)}</button>`}</span><div class="lk-ph">${[{id:'',n:'Kasasız'}].concat(PH_CASES).map(c=>`<button class="lk-t lk-case ${(v.case||'')===c.id?'on':''}" data-case="${c.id}"><i class="${c.id?'case-'+c.id:''}"></i><span>${esc(c.n)}</span>${c.id&&!has?`<em>${v11g('lock','#9aa6b8',11)}</em>`:''}</button>`).join('')}</div></div>`);
+    body.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{ const id=b.dataset.case; if(id&&!own('kasa')){ packStore('kasa'); return; } v.case=id; haptic('light'); save(); lookOpen(); });
+  }catch(e){} }; })();
+
+// ---------- 6) Kış Koleksiyonu ----------
+const KIS_KITS=[{id:'kis_kar',name:'Kar beyazı',shirt:'#f3f7fb',shorts:'#1d3a5f',socks:'#f3f7fb',how:'sku:kis'},{id:'kis_buzul',name:'Buzul mavisi',shirt:'#7fc4ec',shorts:'#0c2238',socks:'#0c2238',how:'sku:kis'},{id:'kis_cam',name:'Çam yeşili',shirt:'#1e5a3c',shorts:'#0d1f16',socks:'#e8e2d4',how:'sku:kis'},{id:'kis_yilbasi',name:'Yılbaşı kırmızısı',shirt:'#b3122e',shorts:'#f3f7fb',socks:'#b3122e',how:'sku:kis'}];
+REF_KITS.push(...KIS_KITS); WD_BOOTS.push({id:'kis_bot',name:'Kar beyazı',c:'#f7fbff',how:'sku:kis'});
+(function(){ const _h=wdHas; wdHas=function(it){ const h=it&&it.how||''; if(h.startsWith('sku:')) return own(h.slice(4)); return _h(it); };
+  const _k=wdLock; wdLock=function(it){ const h=it&&it.how||''; if(h.startsWith('sku:')&&!wdHas(it)) return `<small class="wd-lk wd-pr">${v11g('shirt','#9fd0ff',12)} Kış · ${priceOf(SKU.kis)}</small>`; return _k(it); };
+  const _o=wdOpen; wdOpen=function(){ _o.apply(this,arguments); try{ document.querySelectorAll('#modal [data-wi]').forEach(b=>{ const id=b.dataset.wi; const it=REF_KITS.concat(WD_BOOTS).find(x=>x.id===id&&String(x.how||'').startsWith('sku:')); if(it&&!wdHas(it)){ b.onclick=e=>{ e.stopPropagation(); packStore('kis'); }; } }); }catch(e){} }; })();
+
+// ---------- 7) Hızlı Simülasyon ----------
+function simState(){ const v=v13S(); v.sim=v.sim||{day:''}; return v.sim; }
+function simToday(){ return new Date().toISOString().slice(0,10); }
+function simFreeLeft(){ return simState().day!==simToday(); }
+function simOpen(){ const has=own('sim'); const free=simFreeLeft();
+  openModal(head('Hızlı Simülasyon','Haftaları ilerlet',`<button class="btn sm" id="smX">Kapat</button>`)+`<div class="sh-body sm">
+    <p class="muted" style="font-size:13px;margin:0">Maçların, kararları niteliklerine göre simüle edilerek oynanır. Hikâye, kurul ve teklif olaylarında simülasyon durur ve kararı sana bırakır.</p>
+    <button class="btn primary lg" id="smW" ${!has&&!free?'disabled':''}>Bu haftayı simüle et${has?'':free?' (bugün ücretsiz)':' (yarın yeniden ücretsiz)'}</button>
+    <button class="btn lg" id="smS">${has?'':v11g('lock','#9aa6b8',14)+' '}Sezon sonuna kadar simüle et</button>
+    ${has?'':`<div class="sm-up"><div><b>Sınırsız Hızlı Simülasyon</b><small>İstediğin kadar hafta ve sezon sonuna kadar ilerletme</small></div><button class="btn primary" data-pks="sim"><span class="num" data-price="${SKU.sim}">${priceOf(SKU.sim)}</span></button></div>`}</div>`,true);
+  $('#smX').onclick=()=>{ modalX(); render(); };
+  $('#smW').onclick=()=>{ if(!has){ if(!simFreeLeft()) return; simState().day=simToday(); save(); } modalX(); simRun(1); };
+  $('#smS').onclick=()=>{ if(!own('sim')){ packStore('sim'); return; } modalX(); simRun(60); };
+}
+function simRun(maxW){ if(!S) return; const r0={w:S.week,s:S.season,m:S.totals.matches}; let n=0, why='';
+  const step=()=>{ try{
+    if(!S||S.summary){ why='sezon'; return done(); }
+    const md=$('#modal'); if(md&&!md.hidden&&md.querySelector('.pw')){ closePaywall(); }
+    if(md&&!md.hidden){ why='olay'; return done(); }
+    const ms=(S.tasks&&S.tasks.matches||[]).filter(m=>!m.played); ms.forEach(m=>{ try{ startMatch(m.id,true); }catch(e){} }); M=null;
+    if(!canFinishWeek()){ why='dur'; return done(); }
+    finishWeek(); n++; render();
+    if(n>=maxW){ return done(); }
+    setTimeout(step,80);
+  }catch(e){ console.warn('sim',e); done(); } };
+  const done=()=>{ render(); const md=$('#modal'); const dm=S.totals.matches-r0.m;
+    const msg=`${n} hafta ilerledi · ${dm} maç`+(why==='olay'?' · bir olay kararını bekliyor':why==='sezon'?' · sezon bitti':'');
+    if(md&&!md.hidden) toast(msg); else toast(msg); };
+  step(); }
+(function(){ const _r=v13HubRow; v13HubRow=function(){ return _r().replace('<div class="t-modes v12row v13row">',`<div class="t-modes v12row v13row">
+    <button class="md-b md-sim" id="mdSim"><span class="md-ic">${v11g('star','#ff7a59',24)}</span><span class="md-t"><b>Hızlı simülasyon</b><small>${own('sim')?'Sınırsız':simFreeLeft()?'Bugün 1 hafta ücretsiz':'Yarın yeniden'}</small></span></button>
+    <button class="md-b md-ku" id="mdKu"><span class="md-ic">${v11g('book','#4fb0ff',24)}</span><span class="md-t"><b>Kural Ustası</b><small>${kuDone()[0]}/${kuDone()[1]} set</small></span></button>
+    <button class="md-b md-pk" id="mdPk"><span class="md-ic">${v11g('gift','#f6c62b',24)}</span><span class="md-t"><b>Ek paketler</b><small>Derbi, final, kasalar ve dahası</small></span></button>`); };
+  const _b=modesBind; modesBind=function(){ _b(); try{ const B=(id,f)=>{ const e=$(id); if(e) e.onclick=f; }; B('#mdSim',simOpen); B('#mdKu',kuOpen); B('#mdPk',packsShop); }catch(e){} }; })();
 
 //   V14-END
 // ---------- boot ----------

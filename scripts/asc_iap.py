@@ -67,6 +67,13 @@ PRODUCTS=[
    'tr':('Tam Paket · Hoş geldin','İlk 48 saate özel %20 indirimli Tam Paket'),
    'de-DE':('Komplettpaket · Willkommen','Komplettpaket 20 % günstiger, 48 Std.'),
    'es-ES':('Pack Completo · Bienvenida','Pack Completo con 20 % dto., 48 horas')}},
+ {'pid':'com.sonduduk.hakem.derbipaketi','ref':'Derby Pack','usd':'1.99','loc':{'en-US': ('Derby Pack', '10 fierce derby scenarios'), 'tr': ('Derbi Paketi', 'En sert 10 derbi senaryosu'), 'de-DE': ('Derby-Paket', '10 harte Derby-Szenarien'), 'es-ES': ('Pack Derbi', '10 derbis de máxima tensión')}},
+ {'pid':'com.sonduduk.hakem.finalgecesi','ref':'Final Night','usd':'1.99','loc':{'en-US': ('Final Night', '8 big finals with extra time'), 'tr': ('Final Gecesi', 'Uzatmalı 8 büyük final'), 'de-DE': ('Finalnacht', '8 große Finals mit Verlängerung'), 'es-ES': ('Noche de Finales', '8 grandes finales con prórroga')}},
+ {'pid':'com.sonduduk.hakem.efsanehakem','ref':'Legendary Referees','usd':'2.99','loc':{'en-US': ('Legendary Referees', '3 legendary referee careers'), 'tr': ('Efsane Hakemler', '3 efsane hakemle yeni kariyer'), 'de-DE': ('Legendäre Schiedsrichter', '3 legendäre Schiri-Karrieren'), 'es-ES': ('Árbitros Legendarios', '3 carreras de árbitros leyenda')}},
+ {'pid':'com.sonduduk.hakem.kuralustasi','ref':'Laws Master','usd':'1.99','loc':{'en-US': ('Laws Master', '200 cases and a certificate'), 'tr': ('Kural Ustası', '200 vaka ve sertifika'), 'de-DE': ('Regelmeister', '200 Fälle und ein Zertifikat'), 'es-ES': ('Maestro del Reglamento', '200 casos y un certificado')}},
+ {'pid':'com.sonduduk.hakem.kasaseti','ref':'Phone Cases','usd':'0.99','loc':{'en-US': ('Phone Cases', '6 special phone cases'), 'tr': ('Telefon Kasaları', '6 özel telefon kasası'), 'de-DE': ('Handyhüllen', '6 besondere Handyhüllen'), 'es-ES': ('Fundas de móvil', '6 fundas de móvil especiales')}},
+ {'pid':'com.sonduduk.hakem.kiskoleksiyonu','ref':'Winter Collection','usd':'1.99','loc':{'en-US': ('Winter Collection', '4 winter referee kits and boots'), 'tr': ('Kış Koleksiyonu', '4 kış forması ve krampon'), 'de-DE': ('Winterkollektion', '4 Wintertrikots und Schuhe'), 'es-ES': ('Colección de Invierno', '4 equipaciones de invierno y botas')}},
+ {'pid':'com.sonduduk.hakem.hizlisim','ref':'Quick Simulation','usd':'1.99','loc':{'en-US': ('Quick Simulation', 'Simulate weeks and whole seasons'), 'tr': ('Hızlı Simülasyon', 'Haftaları ve sezonu hızla ilerlet'), 'de-DE': ('Schnellsimulation', 'Wochen und Saisons simulieren'), 'es-ES': ('Simulación rápida', 'Simula semanas y temporadas')}},
 ]
 
 app=call('GET','/v1/apps',params={'filter[bundleId]':'com.sonduduk.hakem'})['data'][0]; aid=app['id']
