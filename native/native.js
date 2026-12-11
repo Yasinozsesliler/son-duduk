@@ -108,18 +108,22 @@ N.interstitial = async () => {
 };
 
 /* ---------- RevenueCat: yalnızca gözlemci ----------
-   Satın almayı StoreKit 2 (@capgo/native-purchases) yapar; RevenueCat satışları ve iadeleri raporlar.
+   Satın almayı StoreKit 2 / Google Play Billing (@capgo/native-purchases) yapar; RevenueCat satışları ve iadeleri raporlar (iOS ve Android).
    Gözlemci çağrıları satın alma akışını bekletmez ya da bozmaz (hata ve zaman aşımı sessizce yutulur). */
 const RC_KEY_IOS = "appl_eBgQhOtRwbFcSZVutLEBAEogEuR"; // açık SDK anahtarı (gizli değildir)
 let rcReady = false;
 const rcQuick = (p) => Promise.race([p, new Promise((r) => setTimeout(r, 4000))]).catch(() => undefined);
-if (isIOS) {
+const RC_KEY_ANDROID = "goog_slydLRurgiOzwLNqCEtqhIQJfBR"; // açık SDK anahtarı (gizli değildir)
+if (isIOS || platform === "android") {
   Purchases.configure({
-    apiKey: RC_KEY_IOS,
+    apiKey: isIOS ? RC_KEY_IOS : RC_KEY_ANDROID,
     purchasesAreCompletedBy: { type: PURCHASES_ARE_COMPLETED_BY_TYPE.MY_APP, storeKitVersion: STOREKIT_VERSION.STOREKIT_2 },
   }).then(() => { rcReady = true; }).catch(() => {});
 }
-const rcRecord = (id) => (rcReady ? rcQuick(Purchases.recordPurchase({ productID: id })) : undefined);
+/* iOS: tek işlemi bildirir. Android: Google Play'deki satın almaları RevenueCat'e eşitler. */
+const rcRecord = (id) => (!rcReady ? undefined
+  : isIOS ? rcQuick(Purchases.recordPurchase({ productID: id }))
+  : rcQuick(Purchases.syncPurchases()));
 const rcSync = () => (rcReady ? rcQuick(Purchases.syncPurchases()) : undefined);
 
 /* ---------- Uygulama içi satın alma (iOS: StoreKit 2, Android: Google Play Billing) ---------- */
