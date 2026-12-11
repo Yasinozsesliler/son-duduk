@@ -3048,6 +3048,34 @@ body.sg #modal.incfx #bConfirm:disabled{background:linear-gradient(180deg,#5a647
 .euroad .er-star{color:#ffd21f;font-size:15px;margin-left:2px}.euroad .er-need{color:#9fb0c4;font-size:12px}
 .monitor.armon::after{display:none}
 .lrate,.lostT{padding:3px 8px;gap:5px;bottom:6px}.lrate small,.lostT small{font-size:9px}.lrate b{font-size:16px}.lostT b{font-size:13px}.lrate{left:6px}.lostT{right:6px}
+/* ===== V16: tekrar ekranı — görüntünün üstünde yazı/buton yok, saha daha büyük, dokununca tam ekran ===== */
+@media (max-width:760px){
+  .replay{display:flex;flex-direction:column;aspect-ratio:auto;height:auto;overflow:visible;background:#05080d}
+  .replay>canvas{position:relative;inset:auto;flex:none;width:100%;height:auto;aspect-ratio:16/11;border-radius:12px 12px 0 0}
+  #modal.incfx .inc>.stack:first-child>.replay{height:auto!important}
+  #modal.varfx .vst .monitor .replay{height:auto!important}
+  #modal.varfx .vst .monitor .replay>canvas{height:min(40vh,56vw)!important;aspect-ratio:auto!important}
+  #modal.incfx .inc>.stack:first-child .replay>canvas{height:min(44vh,56vw + 20px)!important;aspect-ratio:auto!important}
+  .replay:not(.rp-full)>.rp-top{display:none!important}
+  .replay>.rp-top{position:static!important;order:2;display:flex;gap:6px;align-items:center;padding:5px 8px 0;flex-wrap:nowrap;overflow:hidden}
+  .replay>.rp-top .rp-live{font-size:10px;padding:2px 6px}
+  .replay>.rp-top .rp-ph,.replay>.rp-top .rp-warn{font-size:11px;padding:2px 6px;background:rgba(255,255,255,.07);white-space:nowrap}
+  .replay>.rp-top .rp-tap{display:inline}
+  .replay>.rp-ctl{position:static!important;order:3;display:flex;flex-wrap:nowrap;gap:6px;padding:5px 8px 6px;overflow-x:auto;scrollbar-width:none}
+  .replay>.rp-ctl::-webkit-scrollbar{display:none}
+  .replay>.rp-ctl .seg{flex:none;background:rgba(255,255,255,.06)}
+}
+.md-more{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:2px 0 4px;padding:12px 14px;border-radius:12px;border:1px dashed rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#dbe4f5;font-weight:700;font-size:14px}
+.md-more em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.04em;background:#f6c62b;color:#1d1405;border-radius:20px;padding:2px 8px}
+.md-more i{font-style:normal;opacity:.7}
+.md-rest[hidden]{display:none!important}
+/* tam ekran tekrar (tüm cihazlar) */
+.replay.rp-full{position:fixed!important;inset:0!important;z-index:9999;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0!important;border:0!important;margin:0!important;display:flex!important;flex-direction:column;background:#000;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.replay.rp-full>canvas{position:relative!important;inset:auto!important;flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:0;aspect-ratio:auto!important;border-radius:0!important}
+.replay.rp-full>.rp-top{position:static!important;order:2;padding:8px 12px 0}
+.replay.rp-full>.rp-top .rp-tap{display:inline}
+.rp-tap{display:none;margin-left:auto;font-size:11px;color:#8b97ad;white-space:nowrap}
+.replay.rp-full>.rp-ctl{position:static!important;order:3;padding:8px 12px 12px;justify-content:center}
 </style>
 
 <div id="app"></div>
@@ -5860,11 +5888,12 @@ function replayFocus(ctx,cam,R,t,W,H,dpr){
 }
 function replayHTML(inc,cams,studio){
   const names={yakin:'Yakın plan',hakem:'Hakem gözü',ust:'Taktik',tv:'Yayın',ters:'Ters açı',arka:'Kale arkası'};
-  return `<div class="replay"><canvas id="rcv" aria-label="Pozisyonun tekrar görüntüsü"></canvas><div class="rp-top"><span class="rp-live">TEKRAR</span><span id="rpT" class="rp-ph">Atak</span>${inc.vis!=null&&inc.vis<.55&&!inc.showOff?'<span class="rp-warn">Görüş kısıtlı</span>':''}</div>
+  return `<div class="replay"><canvas id="rcv" aria-label="Pozisyonun tekrar görüntüsü"></canvas><div class="rp-top"><span class="rp-live">TEKRAR</span><span id="rpT" class="rp-ph">Atak</span>${inc.vis!=null&&inc.vis<.55&&!inc.showOff?'<span class="rp-warn">Görüş kısıtlı</span>':''}<span class="rp-tap" id="rpTap">${'Büyütmek için dokun'}</span></div>
     <div class="rp-ctl"><div class="seg">${cams.map((c,i)=>`<button data-cam="${c}" class="${i===0?'on':''}">${names[c]}</button>`).join('')}</div><div class="seg"><button id="rpSlow">Yavaş</button><button id="rpPlay">Durdur</button></div></div></div>${studio?studioHTML():''}`;
 }
 function bindReplay(inc,cams,opt){
   const cv=$('#rcv'); if(!cv) return; replayStart(cv,inc,cams[0],opt); bindStudio();
+  const box=cv.parentElement; if(box){ cv.style.cursor='zoom-in'; cv.onclick=()=>{ const on=box.classList.toggle('rp-full'); cv.style.cursor=on?'zoom-out':'zoom-in'; const tp=$('#rpTap'); if(tp) tp.textContent=on?'Küçültmek için dokun':'Büyütmek için dokun'; haptic&&haptic('light'); }; }
   document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{ if(!RP) return; RP.cam=b.dataset.cam; document.querySelectorAll('[data-cam]').forEach(x=>x.classList.toggle('on',x===b)); RP.actors.forEach(a=>a.hl=!!a.t.hl&&RP.cam!=='hakem'); });
   $('#rpSlow').onclick=()=>{ RP.slow=!RP.slow; $('#rpSlow').classList.toggle('on',RP.slow); };
   $('#rpPlay').onclick=()=>{ RP.playing=!RP.playing; $('#rpPlay').textContent=RP.playing?'Durdur':'Oynat'; };
@@ -11376,4 +11405,24 @@ async function boot(data){
 }
 window.claude?.hot?.snapshot?.(()=>({save:S}));
 if(window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data ?? {});
+
+// =========================================================
+//   V16: sade merkez — ilk açılışta 4 ana kart, diğerleri "Tüm modlar" altında
+// =========================================================
+function hubTidy(){
+  const t=document.querySelector('.hub2 .tiles'); if(!t||t.querySelector('.md-more')) return;
+  const KEEP=['mdBz','mdVr','mdDu','mdTr']; const all=[...t.querySelectorAll('.t-modes .md-b')]; if(all.length<7) return;
+  const keep=KEEP.map(id=>all.find(b=>b.id===id)).filter(Boolean); const rest=all.filter(b=>!keep.includes(b)); if(rest.length<3) return;
+  const rows=[...new Set(all.map(b=>b.parentElement))]; const first=rows[0];
+  const prim=document.createElement('div'); prim.className='t-modes v12row md-prim'; keep.forEach(b=>prim.appendChild(b));
+  let open=false; try{ open=localStorage.getItem('sd_hub_more')==='1'; }catch(e){}
+  const nNew=rest.filter(b=>b.querySelector('.md-new')).length;
+  const tg=document.createElement('button'); tg.type='button'; tg.className='md-more';
+  const box=document.createElement('div'); box.className='t-modes v12row md-rest'; rest.forEach(b=>box.appendChild(b)); box.hidden=!open;
+  const lab=()=>{ tg.innerHTML=`<span>${box.hidden?`Tüm modlar ve özellikler (${rest.length})`:'Daha az göster'}</span>${box.hidden&&nNew?`<em>${nNew} ${'yeni'}</em>`:''}<i>${box.hidden?'▾':'▴'}</i>`; };
+  lab(); tg.onclick=()=>{ box.hidden=!box.hidden; try{ localStorage.setItem('sd_hub_more',box.hidden?'0':'1'); }catch(e){} lab(); haptic&&haptic('light'); };
+  first.parentElement.insertBefore(prim,first); prim.after(tg); tg.after(box);
+  rows.forEach(r=>{ if(!r.querySelector('.md-b')) r.remove(); });
+}
+(function(){ const _r=render; render=function(){ const out=_r.apply(this,arguments); try{ hubTidy(); }catch(e){} return out; }; })();
 </script>
