@@ -32,12 +32,8 @@ SHORT = {  # en fazla 80 karakter
     'de': "Elfmeter oder nicht? Du hast die Pfeife: Fußball-Schiedsrichter-Karriere.",
     'es': "¿Penalti o no? El silbato es tuyo: juego de carrera de árbitro de fútbol.",
 }
-# Android sürümünde reklam yok; marka adları Play kurallarına göre genel ifadeyle
+# Marka adları Play kurallarına göre genel ifadeyle (Android'de de reklam var)
 FIX = [
-    ("Ücretsiz; isteğe bağlı reklam ve paketler var.", "Ücretsiz; isteğe bağlı paketler var."),
-    ("Free, with optional ads and packs.", "Free, with optional packs."),
-    ("Kostenlos, mit optionaler Werbung und Paketen.", "Kostenlos, mit optionalen Paketen."),
-    ("Gratis, con anuncios y paquetes opcionales.", "Gratis, con paquetes opcionales."),
     ("Dünya Kupası finalini", "dünya finalini"),
     ("a World Cup final", "a world final"),
     ("das FIFA-Abzeichen und vielleicht eines Tages ein WM-Finale", "das internationale Abzeichen und vielleicht eines Tages ein Weltfinale"),
