@@ -147,12 +147,12 @@ N.iap = {
     try {
       const t = await NativePurchases.purchaseProduct({ productIdentifier: id, productType: INAPP, quantity: 1 });
       if (okTx(t)) { await rcRecord(id); return "ok"; }
-      return "error";
+      return "error:tx";
     } catch (e) {
       const m = String((e && (e.message || e.code)) || e).toLowerCase();
       if (m.includes("cancel")) return "cancel";
       if (m.includes("pending") || m.includes("deferred")) return "pending";
-      return "error";
+      return "error:" + String((e && (e.code || e.message)) || "?").slice(0, 60);
     }
   },
   async restore() {

@@ -3114,6 +3114,76 @@ body.sg #modal.incfx #bConfirm:disabled{background:linear-gradient(180deg,#5a647
 .hof{margin:6px 0;padding:12px;border-radius:12px;background:#151d31;border:1px solid rgba(246,198,43,.35)}
 .hof ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}.hof li{display:flex;align-items:center;gap:8px}.hof li b{flex:0 1 auto}.hof li small{flex:1;color:#9aa6bf}.hof li.me b{color:#ffd60a}
 .hof-m{margin:10px 0 0;font-weight:700;color:#3ddc84}.hof-m small{color:#c9cfdb;font-weight:500}
+/* V19 Hakempedi */
+body .wiki h1,body .wiki h2,body .wiki h3,body.sg .wiki h2,body.sg .wiki h3{font-stretch:normal!important;text-transform:none!important;font-style:normal!important;letter-spacing:0!important;text-wrap:wrap;transform:none!important}
+.wiki .wp-h1,.wiki .wp-h2,.wiki .wp-wel h1,.wiki .wp-box h2{font-family:"Linux Libertine",Georgia,"Times New Roman",serif;font-weight:400}
+.wiki .wp-h1{font-size:28px}.wiki .wp-h2{font-size:22px}.wiki .wp-box h2{font-size:17px}.wiki .wp-wel h1{font-size:22px}
+.wiki .wp-grp h3{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;font-weight:700;font-size:14.5px}
+.wiki .hp-av svg{width:130px;height:130px}.wiki .wp-fei svg{width:70px;height:70px}
+
+.wiki{position:fixed;inset:0;z-index:9500;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;color:#202122;animation:wkIn .25s ease-out;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:400;font-size:15px;line-height:1.6;user-select:text}
+@keyframes wkIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wp-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:4px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px;background:#fff;border-bottom:1px solid #c8ccd1}
+.wp-ic{width:40px;height:40px;border:none;background:none;border-radius:4px;font-size:18px;color:#202122}
+.wp-ic:active{background:#eaecf0}
+.wp-logo{flex:1;display:flex;flex-direction:column;align-items:center;border:none;background:none;line-height:1;color:#000}
+.wp-logo b{font-family:"Linux Libertine","Georgia","Times",serif;font-weight:400;font-size:21px;letter-spacing:.06em;font-variant:small-caps}
+.wp-logo small{font-family:"Linux Libertine","Georgia","Times",serif;font-size:11.5px;letter-spacing:.12em;color:#54595d}
+.wp-page{padding:14px 16px calc(28px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+.wp-h1{margin:0;font-family:"Linux Libertine","Georgia","Times",serif;font-weight:400;font-size:28px;line-height:1.25;color:#000;padding-bottom:4px;border-bottom:1px solid #a2a9b1}
+.wp-tabs{display:flex;gap:16px;margin:6px 0 2px;font-size:13.5px}
+.wp-tabs span,.wp-tabs a,.wp-tabs em{font-style:normal;padding:4px 0;color:#36c;cursor:pointer}
+.wp-tabs .on{color:#202122;border-bottom:2px solid #36c;font-weight:600}.wp-tabs em{margin-left:auto;color:#72777d;cursor:default}
+.wp-sub{font-size:12.5px;color:#54595d;margin:4px 0 10px}
+.wkl{color:#36c;text-decoration:none;cursor:pointer}.wkl:active{text-decoration:underline}.wkl.red{color:#d73333}
+.wp-p{margin:0 0 10px}
+.wp-ib{width:100%;margin:0 0 14px;border:1px solid #a2a9b1;border-collapse:collapse;background:#f8f9fa;font-size:13px;line-height:1.45}
+.wp-ib th,.wp-ib td{padding:4px 8px;vertical-align:top;text-align:left}
+.wp-ib th{width:40%;font-weight:700}
+.wp-ibt{text-align:center!important;font-size:15.5px;padding:7px!important;background:color-mix(in srgb,var(--sc) 28%,#eaecf0)}
+.wp-ibi{text-align:center!important;padding:8px!important}
+.wp-img{display:grid;place-items:center;height:170px;background:#fff;border:1px solid #c8ccd1}
+.wp-img .tico{width:140px;height:140px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}.wp-img .cardIco{font-size:120px}
+.wp-img.dark .tico,.wp-img.dark .cardIco{filter:grayscale(1) brightness(0) opacity(.25)}
+.wp-cap{font-size:12px;color:#54595d;margin-top:4px}
+.wp-rd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--rc);vertical-align:0}
+.wp-toc{display:inline-block;margin:4px 0 12px;padding:8px 14px 8px 10px;border:1px solid #a2a9b1;background:#f8f9fa;font-size:13.5px}
+.wp-toc b{display:block;text-align:center;font-size:14px;margin-bottom:2px}.wp-toc ol{margin:0;padding-left:22px}.wp-toc li{line-height:1.7}
+.wp-h2{clear:both;margin:20px 0 8px;padding-bottom:3px;border-bottom:1px solid #a2a9b1;font-family:"Linux Libertine","Georgia","Times",serif;font-weight:400;font-size:22px;line-height:1.3;color:#000}
+.wp-dyk{margin:10px 0;padding:8px 12px;border:1px solid #a7d7f9;background:#f5faff;font-size:14px}.wp-dyk b{display:block;font-size:13px}.wp-dyk p{margin:2px 0 0}
+.wp-tbl{border-collapse:collapse;margin:0 0 8px;font-size:13.5px;background:#f8f9fa;border:1px solid #a2a9b1;width:100%}
+.wp-tbl th,.wp-tbl td{border:1px solid #a2a9b1;padding:5px 8px;text-align:left}
+.wp-tbl th{background:#eaecf0;font-weight:700}.wp-tbl tr.me td{background:#fef6e7;font-weight:600}
+.wp-ul{margin:0 0 10px;padding-left:20px}.wp-ul li{margin:3px 0}
+.wp-cols{columns:2;column-gap:20px}
+.wp-notes{margin:0;padding-left:22px;font-size:13px;color:#202122}
+.wp-cats{margin:22px 0 0;padding:6px 10px;border:1px solid #a2a9b1;background:#f8f9fa;font-size:13px}.wp-cats span{color:#36c}
+.wp-foot{margin-top:18px;padding-top:10px;border-top:1px solid #c8ccd1;font-size:12px;color:#54595d}.wp-foot p{margin:0 0 4px}
+.wp-miss{margin:0 0 14px;padding:10px 12px;border:1px solid #a2a9b1;border-left:4px solid #d73333;background:#fef6e7;font-size:14px}.wp-miss p{margin:4px 0 0}
+.wk-p{margin:0 0 10px}.wk-tip{padding:8px 12px;border:1px solid #c8ccd1;background:#f8f9fa}.wk-dim{color:#54595d;font-size:13.5px}
+.wp-home .wp-wel{text-align:center;padding:10px 6px 12px;margin-bottom:12px;border:1px solid #a2a9b1;background:#f6f6f6}
+.wp-wel h1{margin:0;font-family:"Linux Libertine","Georgia","Times",serif;font-weight:400;font-size:22px;line-height:1.3}
+.wp-wel p{margin:2px 0 0;font-size:13px;color:#54595d}.wp-wel .wp-cnt{color:#202122}
+.wp-search{display:flex;align-items:center;gap:8px;margin:0 0 14px;padding:0 12px;border:1px solid #a2a9b1;border-radius:2px;background:#fff;box-shadow:inset 0 0 0 1px transparent}
+.wp-search:focus-within{border-color:#36c;box-shadow:inset 0 0 0 1px #36c}
+.wp-search input{flex:1;border:none;outline:none;height:40px;font:15px -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#202122;background:none;user-select:text}
+.wp-box{margin:0 0 14px;border:1px solid #a2a9b1;background:#fff}
+.wp-box h2{margin:0;padding:4px 10px;font-family:"Linux Libertine","Georgia","Times",serif;font-weight:400;font-size:17px;border-bottom:1px solid #a2a9b1;background:#eaecf0}
+.wp-box.wp-gr{border-color:#a3bfb1}.wp-box.wp-gr h2{background:#cef2e0;border-color:#a3bfb1}.wp-box.wp-bl{border-color:#a3b0bf}.wp-box.wp-bl h2{background:#cedff2;border-color:#a3b0bf}
+.wp-box{display:block}.wp-box h2{display:block}.wp-box>p,.wp-box>ul,.wp-box>div{margin:0;padding:8px 10px}.wp-box li,.wp-box p{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;font-weight:400;letter-spacing:0}.wp-box ul{padding-left:28px}.wp-box li{margin:4px 0;font-size:14px}
+.wp-fe{display:flex;gap:10px;align-items:flex-start}.wp-fe p{margin:0;font-size:14px}
+.wp-fei{flex:none;display:grid;place-items:center;width:84px;height:84px;border:1px solid #c8ccd1;background:#f8f9fa}.wp-fei .tico{width:70px;height:70px}.wp-fei.dark .tico{filter:grayscale(1) brightness(0) opacity(.25)}
+.wp-leg{font-size:12.5px;color:#54595d}
+.wp-grp{padding:6px 10px!important;border-top:1px solid #eaecf0}.wp-grp h3{margin:0 0 2px;font-size:14.5px;font-weight:700}.wp-grp h3 small{font-weight:400;color:#72777d}.wp-grp p{margin:0;font-size:14px;line-height:1.75}
+
+.wiki .wp-img.hp-av{height:150px}.wiki .wp-img.hp-law{height:120px}.wiki .wp-img.hp-law b{font-family:Georgia,serif;font-size:72px;font-weight:400;color:#36c}
+.wiki .wp-fei svg{display:block}.wiki .hp-nav{display:flex;justify-content:space-between}
+.wiki .hp-study{display:block;width:100%;margin:12px 0;padding:10px 12px;border:1px solid #a3bfb1;background:#f0fbf5;color:#14532d;font:600 14px -apple-system,Arial,sans-serif;text-align:left;border-radius:2px}
+.wiki sup{font-size:10px;color:#36c}
+.hp-ban{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 0;border:1px solid #c8ccd1;border-radius:14px;padding:11px 14px;text-align:left;color:#202122;background:linear-gradient(180deg,#ffffff,#eef0f3);box-shadow:0 3px 0 #9aa3b2}
+.hp-ban>span{font-size:24px}.hp-ban div{flex:1;min-width:0}.hp-ban b{display:block;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:17px;letter-spacing:.04em;font-variant:small-caps}.hp-ban small{font-size:12px;color:#54595d}.hp-ban i{font-style:normal;font-size:22px;color:#36c}
+.hp-lk{display:inline-block;margin-top:2px;font-size:12px;color:#7fb2ff;text-decoration:underline}
+
 /* tam ekran tekrar (tüm cihazlar) */
 .replay.rp-full{position:fixed!important;inset:0!important;z-index:9999;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0!important;border:0!important;margin:0!important;display:flex!important;flex-direction:column;background:#000;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .replay.rp-full>canvas{position:relative!important;inset:auto!important;flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:0;aspect-ratio:auto!important;border-radius:0!important}
@@ -7991,7 +8061,7 @@ async function buySku(id){
   const res=await N.iap.buy(id);
   if(res==='ok'){ grantSku(id); haptic('success'); toast(skuThanks(id)); afterGrant(); }
   else if(res==='pending') toast('Satın alma onay bekliyor.');
-  else if(res==='error') toast('Satın alma tamamlanamadı. Daha sonra tekrar dene.');
+  else if(String(res).startsWith('error')){ const code=String(res).slice(6); toast(code?`Satın alma tamamlanamadı (${code}). Daha sonra tekrar dene.`:'Satın alma tamamlanamadı. Daha sonra tekrar dene.'); }
 }
 const buyPremium=()=>buySku(SKU.prem);
 async function restorePremium(){
@@ -11645,13 +11715,13 @@ function v18Analysis(r){
   const tl=L.map(d=>`<i class="${okv(d)?'ok':'bad'}" style="left:${clamp(minNum(d.min)/96*100,1,99)}%" title="${esc(d.min+' '+d.title)}"></i>`).join('');
   const full=`<h4>${'Pozisyon türüne göre'}</h4><div class="an-t">${rows.map(o=>`<div><span>${esc(o.nm)}</span><i><u style="width:${Math.round(o.ok/o.n*100)}%"></u></i><b class="num">${o.ok}/${o.n}</b></div>`).join('')||'<p class="muted">Bu maçta karar anı olmadı.</p>'}</div>
     <h4>${'Zaman çizelgesi'}</h4><div class="an-tl">${tl}<span>0'</span><span>45'</span><span>90'</span></div>
-    <h4>${'Çalışman gerekenler'}</h4>${weak.length?`<ul class="an-w">${weak.map(o=>`<li><b>${esc(o.nm)}</b>${o.law?`<small>${esc(o.law)}</small>`:''}</li>`).join('')}</ul>`:`<p class="muted">${'Hata yok. Kusursuz bir maç!'}</p>`}
+    <h4>${'Çalışman gerekenler'}</h4>${weak.length?`<ul class="an-w">${weak.map(o=>`<li><b>${esc(o.nm)}</b>${o.law?`<small>${esc(o.law)}</small>`:''}${typeof hpLawNo==='function'&&hpLawNo(o.law)?`<a class="hp-lk" data-hpl="k${hpLawNo(o.law)}">${'Hakempedi’de oku'}</a>`:''}</li>`).join('')}</ul>`:`<p class="muted">${'Hata yok. Kusursuz bir maç!'}</p>`}
     <div class="an-top sm"><div><small>${'Pozisyon alma'}</small><b class="num">${r.posTotal?Math.round(r.posGood/r.posTotal*100)+'%':'—'}</b></div><div><small>${'En yüksek ısı'}</small><b class="num">${r.tempMax||0}</b></div><div><small>${'Kart'}</small><b class="num">${(r.cards||[]).length}</b></div></div>`;
   return `<div class="an">${free}${pro?full:`<div class="an-lock"><div class="an-blur" aria-hidden="true">${full}</div><button class="an-cta" id="anPro" type="button">${v11g('crown','#f6c62b',26)}<b>${'Detaylı analiz Premium’a dahil'}</b><small>${'Pozisyon türüne göre döküm, zaman çizelgesi ve çalışman gereken kural maddeleri.'}</small><span class="btn primary">${'Premium’a bak'}</span></button></div>`}</div>`;
 }
 (function(){ const _r=reportUI; reportUI=function(r){ const out=_r.apply(this,arguments); try{ const tabs=document.querySelector('#overlay .rtabs'); if(tabs&&!tabs.querySelector('[data-rt="analiz"]')){
     tabs.insertAdjacentHTML('beforeend',`<button data-rt="analiz">${'Analiz'}${isPremium()?'':` <span class="an-pr">${v11g('crown','#f6c62b',12)}</span>`}</button>`);
-    const b=tabs.querySelector('[data-rt="analiz"]'); b.onclick=()=>{ REP_TAB='analiz'; tabs.querySelectorAll('[data-rt]').forEach(x=>x.classList.toggle('on',x===b)); const el=$('#rtab'); el.innerHTML=v18Analysis(r); const p=$('#anPro'); if(p) p.onclick=()=>openPaywall('analiz'); }; } }catch(e){} return out; }; })();
+    const b=tabs.querySelector('[data-rt="analiz"]'); b.onclick=()=>{ REP_TAB='analiz'; tabs.querySelectorAll('[data-rt]').forEach(x=>x.classList.toggle('on',x===b)); const el=$('#rtab'); el.innerHTML=v18Analysis(r); const p=$('#anPro'); if(p) p.onclick=()=>openPaywall('analiz'); el.onclick=e=>{ const a=e.target.closest('[data-hpl]'); if(a&&typeof hpOpen==='function') hpOpen(a.dataset.hpl); }; }; } }catch(e){} return out; }; })();
 
 // ---------- tekrar hakkı: ücretsiz maç başına 3, reklamla +3, Premium sınırsız ----------
 const V18RP={id:null,n:0,x:0};
@@ -11719,4 +11789,164 @@ function v18Row(){
 }
 (function(){ const _r=render; render=function(){ const out=_r.apply(this,arguments); try{ if(S&&TAB==='merkez'&&S.phase!=='ended'){ const t=document.querySelector('.hub2 .tiles'); if(t&&!t.querySelector('.v18row')){ const anchor=t.querySelector('.md-prim')||t.querySelector('.t-modes'); if(anchor){ anchor.insertAdjacentHTML('beforebegin',v18Row()); $('#md18g').onclick=grOpen; $('#md18r').onclick=rivalOpen; } } grAuto(); }
   if(S&&TAB==='kurul') v18HearInject(); }catch(e){} return out; }; })();
+
+// =========================================================
+//   V19: Hakempedi — oyun içi Vikipedi görünümlü hakem ansiklopedisi (17 kural maddesi, senin biyografin,
+//   hakemler, VAR, kurul, Altın Düdük); satın alma hatalarında hata kodu
+// =========================================================
+const HP_LAWS=[
+{n:1,t:"Oyun Alanı",s:"Oyun alanı dikdörtgendir; çizgiler sınırladıkları alanın parçasıdır. Uluslararası maçlarda saha 100-110 m uzunluğunda, 64-75 m genişliğindedir.",p:["Ceza alanı kale direklerinden 16,5 m dışarı ve sahanın içine doğru 16,5 m uzanır.","Kale 7,32 m genişliğinde ve 2,44 m yüksekliğindedir."],f:"Penaltı noktası kale çizgisinin ortasından 11 metre uzaklıktadır; bu yüzden penaltıya bazı ülkelerde 'on bir metre' denir."},
+{n:2,t:"Top",s:"Top küre biçimindedir; çevresi 68-70 cm, ağırlığı maç başında 410-450 gramdır.",p:["Top maç sırasında patlarsa oyun durdurulur ve hakem topla yeniden başlatır.","Top, penaltı ya da serbest vuruş sırasında patlarsa vuruş tekrarlanır."],f:"Büyük turnuva toplarında artık top teması ölçen sensörler var; VAR ekibi elle oynama ve ofsayt kararlarında bu verilerden yararlanıyor."},
+{n:3,t:"Oyuncular",s:"Her takım en fazla 11 oyuncuyla başlar; biri kalecidir. Takımlardan birinin oyuncu sayısı 7'nin altına düşerse maç başlamaz ya da devam etmez.",p:["Resmi maçlarda en fazla beş oyuncu değişikliği, üç ayrı duraklamada yapılabilir.","Sahada fazladan biri golde etkili olursa gol iptal edilir."],f:"Beyin sarsıntısı şüphesinde birçok turnuvada sayıya dahil edilmeyen ek değişiklik hakkı tanınıyor."},
+{n:4,t:"Oyuncuların Donanımı",s:"Zorunlu donanım forma, şort, tozluk, tekmelik ve ayakkabıdır. Oyuncu kendisi ya da başkası için tehlikeli bir şey takamaz.",p:["İki takımın formaları birbirinden ve hakemlerden ayırt edilebilir renkte olmalıdır.","Ayakkabısı çıkan oyuncu, top oyundan çıkana kadar oynayabilir ve gol atabilir."],f:"Hakemler de bu kurala tabidir; hakem forması her iki takımdan ayrışmak zorunda olduğu için çoğu maçta birden fazla renk seçeneği götürülür."},
+{n:5,t:"Hakem",s:"Hakem kuralları uygulamak için tam yetkiye sahiptir. Oyunla ilgili kararları kesindir; oyun yeniden başladıktan sonra değiştirilemez.",p:["Faule uğrayan takım için avantaj sürüyorsa oyun devam eder; avantaj birkaç saniye içinde gerçekleşmezse ilk faul cezalandırılır.","Kart, avantaj uygulansa bile bir sonraki duruşta gösterilebilir."],f:"Bir hakem 90 dakikalık bir maçta ortalama 10-12 kilometre koşar; bu, sahadaki birçok oyuncudan fazladır."},
+{n:6,t:"Diğer Maç Görevlileri",s:"Yardımcı hakemler, dördüncü hakem, ek yardımcı hakemler ve video hakemleri (VAR) hakeme yardım eder; son karar her zaman hakemindir.",p:["Yardımcı hakem bayrakla ofsaytı, topun oyun dışına çıkışını ve hakemin göremediği ihlalleri bildirir.","Dördüncü hakem oyuncu değişikliklerini ve teknik alandaki davranışları denetler."],f:"VAR yalnızca dört durumda müdahale eder: gol, penaltı, direkt kırmızı kart ve yanlış oyuncuya kart."},
+{n:7,t:"Maçın Süresi",s:"Maç 45’er dakikalık iki devreden oluşur. Devre arası 15 dakikayı geçemez.",p:["Değişiklikler, sakatlıklar, gol sevinçleri, VAR incelemeleri ve zaman geçirme için kaybedilen süre uzatma olarak eklenir.","Uzatma süresini yalnızca hakem belirler; dördüncü hakem tabelada en az süreyi gösterir."],f:"Penaltı vuruşu, devre süresi dolmuş olsa bile tamamlanmak için uzatılır."},
+{n:8,t:"Oyunun Başlaması ve Yeniden Başlaması",s:"Başlama vuruşu maçın her iki devresini, uzatmaları ve golden sonraki oyunu başlatır.",p:["Başlama vuruşundan doğrudan rakip kaleye gol atılabilir.","Hakem topu, ceza alanı içindeyse kaleciye, değilse topa son dokunan takımın oyuncusuna bırakılır."],f:"Hakem topu kuralı 2019’da değişti; öncesinde top herkesin kapışabileceği şekilde yere bırakılıyordu."},
+{n:9,t:"Topun Oyunda ve Oyun Dışında Olması",s:"Top, yerde ya da havada, kale çizgisini veya taç çizgisini tamamen geçtiğinde ya da hakem oyunu durdurduğunda oyun dışındadır.",p:["Top hakeme çarpıp gole giderse, top el değiştirirse ya da umut vaat eden bir atak başlarsa oyun hakem topuyla yeniden başlar.","Direkten, üst direkten ya da köşe bayrağından dönen top oyunda kalır."],f:"Çizgi üzerindeki top hâlâ oyundadır; çizgiler sahaya dahildir."},
+{n:10,t:"Maçın Sonucunun Belirlenmesi",s:"Topun tamamı direkler arasından ve üst direğin altından kale çizgisini geçtiğinde gol olur.",p:["Kupa maçlarında berabere bitişte uzatma ve/veya penaltı atışlarıyla kazanan belirlenebilir.","Penaltı atışlarında iki takım da beşer atış yapar; eşitlik sürerse birer atışla devam edilir."],f:"Gol çizgisi teknolojisi saniyeler içinde hakemin saatine titreşimli bir 'GOL' sinyali gönderir."},
+{n:11,t:"Ofsayt",s:"Takım arkadaşı topu oynadığı anda rakip yarı alanda, toptan ve sondan ikinci rakipten kale çizgisine daha yakın olan oyuncu ofsayt pozisyonundadır.",p:["Ofsayt pozisyonunda olmak ihlal değildir; oyuncu oyuna müdahale ederse, rakibi etkilerse ya da avantaj sağlarsa cezalandırılır.","Kol ve eller ofsayt değerlendirmesine dahil edilmez; aut, kale vuruşu ve köşe vuruşundan ofsayt olmaz."],f:"Ofsayt kuralı futbolun en eski kurallarından biri; ilk hâlinde atakçının önünde en az üç rakip olması gerekiyordu."},
+{n:12,t:"Fauller ve Kötü Davranış",s:"Rakibe dikkatsiz, pervasız ya da aşırı güçle yapılan çelme, itme, tutma, tekme ve benzeri ihlaller direkt serbest vuruşla, kendi ceza alanında penaltıyla cezalandırılır.",p:["Dikkatsiz = sadece faul, pervasız = sarı kart, aşırı güç = kırmızı kart.","Bariz gol fırsatını faulle engellemek kırmızı karttır; ceza alanında topa oynama girişimi varsa sarıya düşer."],f:"Sarı ve kırmızı kartlar ilk kez 1970 Dünya Kupası’nda kullanıldı; fikir bir hakemin trafik ışıklarına bakarken aklına gelmişti."},
+{n:13,t:"Serbest Vuruşlar",s:"Direkt serbest vuruştan doğrudan gol atılabilir; endirekt serbest vuruşta top kaleye girmeden önce başka bir oyuncuya dokunmalıdır.",p:["Rakipler toptan en az 9,15 m uzakta durmalıdır; barajda en az üç oyuncu varsa hücum oyuncuları barajdan 1 m uzakta olmalıdır.","Endirekt serbest vuruşta hakem kolunu, top başka bir oyuncuya dokunana kadar havada tutar."],f:"Kaybolan sprey 2014 Dünya Kupası’yla dünyaya yayıldı; baraj mesafesini işaretleyen bu köpük bir dakika içinde yok olur."},
+{n:14,t:"Penaltı Vuruşu",s:"Kaleci vuruş anında en az bir ayağının bir kısmı kale çizgisine değer ya da çizgi hizasında olmalıdır.",p:["Kaleci ihlal eder ve top kaleye girmezse vuruş tekrarlanır; gol olursa geçerlidir.","Vurucu koşu sırasında aldatma yapabilir ama koşusunu tamamladıktan sonra duraksayıp aldatamaz."],f:"Penaltı kuralı 1891’de İrlandalı kaleci William McCrum’un önerisiyle oyuna girdi."},
+{n:15,t:"Taç Atışı",s:"Top taç çizgisini tamamen geçtiğinde, topa son dokunan oyuncunun rakibine taç atışı verilir.",p:["Atan oyuncu sahaya dönük durur, iki ayağının bir kısmı çizgide ya da çizginin dışında yerde olur ve topu iki eliyle başının arkasından ve üstünden atar.","Taç atışından doğrudan gol olmaz; top doğrudan rakip kaleye girerse kale vuruşu verilir."],f:"Taç atışından ofsayt olmadığı için bazı takımlar uzun taçları köşe vuruşu gibi kullanır."},
+{n:16,t:"Kale Vuruşu",s:"Top en son hücum takımından bir oyuncuya dokunup kale çizgisini geçerse ve gol olmazsa kale vuruşu verilir.",p:["Top kale alanının herhangi bir yerinden vurulur ve vurulduğu anda oyundadır.","Rakipler top oyuna girene kadar ceza alanı dışında beklemelidir."],f:"2019’dan beri top ceza alanından çıkmadan da oynanabiliyor; kısa pasla oyun kurmanın yaygınlaşması bu değişiklikle hızlandı."},
+{n:17,t:"Köşe Vuruşu",s:"Top en son savunma takımından bir oyuncuya dokunup kale çizgisini geçerse ve gol olmazsa köşe vuruşu verilir.",p:["Top köşe yayının içine konur; rakipler top oyuna girene kadar en az 9,15 m uzakta durur.","Köşe vuruşundan doğrudan gol atılabilir ama sadece rakip kaleye."],f:"Köşe vuruşundan doğrudan atılan gole Güney Amerika’da 'olimpik gol' denir; adı 1924’te Olimpiyat şampiyonu Uruguay’a atılan bir golden gelir."}
+];
+// ---------- yardımcılar ----------
+const HP_OPEN_AT={1:1,2:2,3:3,4:5,6:7,7:0,8:9,15:12,16:15,17:18};
+function hpS(){ const v=V18(); v.hp=v.hp||{law:{},read:{}}; v.hp.law=v.hp.law||{}; v.hp.read=v.hp.read||{}; return v.hp; }
+function hpLawOpen(n){ if(!S) return false; const st=hpS().law[n]; if(st&&st.c) return true; if(n===5) return true; const at=HP_OPEN_AT[n]; return at!=null&&S.totals.matches>=at; }
+function hpLawNo(txt){ const m=/(?:Kural|Law|Regel|Regla)\s*(\d+)/.exec(String(txt||'')); return m?+m[1]:null; }
+function hpTrack(r){ try{ if(!r||!r.log) return; const H=hpS(); r.log.forEach(d=>{ let n=hpLawNo(d.law)||hpLawNo(d.explain); if(!n&&d.type&&LAWS[d.type]) n=hpLawNo(LAWS[d.type]); if(!n) return; const o=H.law[n]||(H.law[n]={c:0,ok:0}); const first=!o.c; o.c++; if(['dogru','kabul','durdu','var'].includes(d.v)) o.ok++; if(first) H.fresh=n; }); }catch(e){} }
+(function(){ const _a=afterReport; afterReport=function(){ try{ hpTrack(S&&S.lastReport); }catch(e){} return _a.apply(this,arguments); }; })();
+function hpLawsOpen(){ return HP_LAWS.filter(l=>hpLawOpen(l.n)).length; }
+function hpAvgAll(){ const a=(S.stats&&S.stats.all)||[]; return a.length?avg(a):null; }
+function hpBirth(){ return S.season-(S.age||28); }
+function hpLink(key,txt,red){ return `<a class="wkl${red?' red':''}" data-hp="${key}">${esc(txt)}</a>`; }
+function hpLawLink(n){ const l=HP_LAWS[n-1]; return hpLink('k'+n,`Kural ${n}: ${l.t}`,!hpLawOpen(n)); }
+function hpRefFace(name){ try{ const g=seeded(hash('hpf-'+name)); const lk=Object.assign({},defLook()); Object.keys(lk).forEach(k=>{ if(typeof lk[k]==='number') lk[k]=Math.floor(g()*4); }); return avatarSVG(lk,110); }catch(e){ return ''; } }
+function hpRefs(){ try{ return refRanking(); }catch(e){ return []; } }
+
+// ---------- sayfa iskeleti ----------
+function hpTop(){ return `<div class="wp-bar"><button class="wp-ic" data-hp="home" aria-label="${'Ana sayfa'}">☰</button><button class="wp-logo" data-hp="home"><b>${'Hakempedi'}</b><small>${'Özgür hakem ansiklopedisi'}</small></button><button class="wp-ic" data-hp="back" aria-label="${'Geri'}">‹</button><button class="wp-ic" data-hp="x" aria-label="${'Kapat'}">✕</button></div>`; }
+function hpFoot(){ return `<div class="wp-foot"><p>${`Bu sayfa en son ${seasonLabel(S.season)} sezonu, ${S.week}. haftada değiştirildi.`}</p><p>${'Metin, Refmania hakemleri tarafından yazılmıştır.'} <a class="wkl" data-hp="home">${'Ana Sayfa'}</a> · <a class="wkl" data-hp="x">${'Oyuna dön'}</a></p></div>`; }
+function hpTabs(a,b){ return `<div class="wp-tabs"><span class="on">${'Madde'}</span>${b?`<a data-go="${b}">${a}</a>`:''}<em>${'Oku'}</em></div>`; }
+const hpRow=(k,v)=>`<tr><th>${k}</th><td>${v}</td></tr>`;
+
+// ---------- madde: senin biyografin ----------
+function hpBio(){
+  const v=V18(); const all=hpAvgAll(); const tr=(v.tr||[]); const nat=(HOMES[S.nationality]||{}).name||'';
+  const ms=(typeof MILESTONES!=='undefined'?MILESTONES:[]).filter(m=>S.milestones&&S.milestones[m.id]);
+  const hist=(S.history||[]).filter(h=>h.rating!=null);
+  const best=hist.slice().sort((a,b)=>b.rating-a.rating).slice(0,5), worst=hist.filter(h=>h.rating<7).sort((a,b)=>a.rating-b.rating).slice(0,3);
+  const R=rivalInfo();
+  const ib=`<table class="wp-ib"><tr><th colspan="2" class="wp-ibt" style="--sc:#f6c62b">${esc(S.name)}</th></tr><tr><td colspan="2" class="wp-ibi"><div class="wp-img hp-av">${avatarSVG(S.look,130)}</div><div class="wp-cap">${`${esc(S.name)}, ${seasonLabel(S.season)} sezonunda`}</div></td></tr>
+    ${hpRow('Doğum',`${hpBirth()} (${S.age||28} ${'yaşında'})`)}${nat?hpRow('Uyruğu',esc(nat)):''}${hpRow('Kategori',esc(rankText()))}${hpRow('Lig',esc(leagueName()))}
+    ${hpRow('Uzmanlık',esc((SPECS[S.spec]||{}).name||'—'))}${hpRow('Maç',S.totals.matches)}${hpRow('Not ortalaması',all?f1(all):'—')}${hpRow('Sarı / kırmızı kart',`${S.totals.yellows||0} / ${S.totals.reds||0}`)}${hpRow('Penaltı',S.totals.pens||0)}${hpRow('Kupa',tr.length)}</table>`;
+  const lead=`<p class="wp-p"><b>${esc(S.name)}</b> (${`${hpBirth()} doğumlu`}), ${`${esc(rankText())} kategorisinde görev yapan futbol hakemidir. ${esc(leagueName())} maçlarını yönetmektedir.`} ${all?`${`Kariyerinde ${S.totals.matches} maçta ${f1(all)} not ortalaması tutturmuştur.`}`:`${'Hakemlik kariyerinin henüz başındadır.'}`}</p>`;
+  const sz=(S.seasons||[]).map(r=>`<tr><td>${seasonLabel(r.season)}</td><td>${esc(r.league)}</td><td>${r.matches}</td><td>${r.dAvg?f1(r.dAvg):'—'}</td><td>${r.award?esc(r.award):'—'}</td></tr>`).join('');
+  const cur=`<tr class="me"><td>${seasonLabel(S.season)}</td><td>${esc(leagueName())}</td><td>${(S.stats.dom||[]).length+(S.stats.intl||[]).length}</td><td>${S.stats.dom&&S.stats.dom.length?f1(avg(S.stats.dom)):'—'}</td><td>${'sürüyor'}</td></tr>`;
+  const mrow=h=>`<li>${esc(h.comp||'')}: ${esc(h.home||'')} ${h.score?h.score.join('–'):''} ${esc(h.away||'')} · <b>${f1(h.rating)}</b> <small>(${seasonLabel(h.season)}, ${h.week}. ${'hafta'})</small></li>`;
+  const toc=[['hb1','Hakemlik kariyeri'],['hb2','Unutulmaz maçları'],['hb3','Tartışmalı maçları'],['hb4','Ödüller ve başarılar'],['hb5','Ayrıca bakınız']];
+  return hpTop()+`<div class="wp-page"><h1 class="wp-h1">${esc(S.name)}</h1>${hpTabs('Kariyer','hb1')}<div class="wp-sub">${'Hakempedi, özgür hakem ansiklopedisi'}</div>${ib}${lead}
+   <div class="wp-toc"><b>${'İçindekiler'}</b><ol>${toc.map(([id,t])=>`<li><a class="wkl" data-go="${id}">${t}</a></li>`).join('')}</ol></div>
+   <h2 class="wp-h2" id="hb1">${'Hakemlik kariyeri'}</h2><p class="wp-p">${`${esc(S.name)} hakemliğe ${(S.seasons&&S.seasons[0]?S.seasons[0].season:S.season)} yılında başladı.`} ${S.kurul?`${`${NAT().kurul} nezdindeki güven puanı ${Math.round(S.kurul.trust)}/100.`}`:''}</p>
+   <table class="wp-tbl"><tr><th>${'Sezon'}</th><th>${'Lig'}</th><th>${'Maç'}</th><th>${'Ort.'}</th><th>${'Ödül'}</th></tr>${sz}${cur}</table>
+   <h2 class="wp-h2" id="hb2">${'Unutulmaz maçları'}</h2>${best.length?`<ul class="wp-ul">${best.map(mrow).join('')}</ul>`:`<p class="wp-p">${'Henüz kayda geçen maç yok.'}</p>`}
+   <h2 class="wp-h2" id="hb3">${'Tartışmalı maçları'}</h2>${worst.length?`<p class="wp-p">${'Basında ve kurulda en çok tartışılan maçları:'}</p><ul class="wp-ul">${worst.map(mrow).join('')}</ul>`:`<p class="wp-p">${'Kariyerinde büyük bir tartışmaya karışmadı.'}<sup>[${'kaynak belirtilmeli'}]</sup></p>`}
+   <h2 class="wp-h2" id="hb4">${'Ödüller ve başarılar'}</h2>${tr.length||ms.length?`<ul class="wp-ul">${tr.map(x=>`<li>🏆 ${TROPHY[x.id][0]} (${seasonLabel(x.s)})</li>`).join('')}${ms.map(m=>`<li>${esc(m.name)} <small>(${esc(S.milestones[m.id])})</small></li>`).join('')}</ul>`:`<p class="wp-p">${'Henüz ödül kazanmadı.'}</p>`}
+   <h2 class="wp-h2" id="hb5">${'Ayrıca bakınız'}</h2><ul class="wp-ul">${R?`<li>${hpLink('r:'+R.name,R.name)} <small>(${'rakip hakem'})</small></li>`:''}<li>${hpLink('kurul',NAT().kurul)}</li><li>${hpLink('var','VAR')}</li><li>${hpLink('odul','Altın Düdük')}</li><li>${hpLawLink(12)}</li></ul>
+   <div class="wp-cats"><b>${'Kategoriler'}:</b> <span>${'Futbol hakemleri'}</span> | <span>${esc(nat)}</span> | <span>${esc(rankText())}</span></div>${hpFoot()}</div>`;
+}
+
+// ---------- madde: kural ----------
+function hpLaw(n){
+  const l=HP_LAWS[n-1]; if(!l) return hpHome(); const open=hpLawOpen(n); const st=hpS().law[n]||{c:0,ok:0};
+  const types=Object.keys(LAWS).filter(t=>hpLawNo(LAWS[t])===n);
+  const ib=`<table class="wp-ib"><tr><th colspan="2" class="wp-ibt" style="--sc:#4fb0ff">${`Kural ${n}`}</th></tr><tr><td colspan="2" class="wp-ibi"><div class="wp-img hp-law"><b>${n}</b></div><div class="wp-cap">${esc(l.t)}</div></td></tr>${hpRow('Kural kitabı','IFAB Oyun Kuralları')}${hpRow('Senin kararların',st.c?`${st.c} (${Math.round(st.ok/st.c*100)}% ${'doğru'})`:'—')}</table>`;
+  const nav=`<p class="wp-p hp-nav">${n>1?hpLink('k'+(n-1),'‹ '+`Kural ${n-1}`,!hpLawOpen(n-1)):''}${n<17?hpLink('k'+(n+1),`Kural ${n+1}`+' ›',!hpLawOpen(n+1)):''}</p>`;
+  if(!open){ const at=HP_OPEN_AT[n];
+    return hpTop()+`<div class="wp-page"><h1 class="wp-h1">${`Kural ${n}: ${l.t}`}</h1><div class="wp-sub">${'Hakempedi, özgür hakem ansiklopedisi'}</div>
+      <div class="wp-miss"><b>${'Hakempedi’de henüz bu adda bir madde yok.'}</b><p>${at!=null?`${`Bu madde ${at}. maçını yönettiğinde kendiliğinden yazılır.`}`:'Bu madde, bu kuralla ilgili ilk kararını verdiğinde kendiliğinden yazılır.'}</p></div>${ib}<p class="wp-p">${esc(l.s)}</p>${nav}${hpFoot()}</div>`; }
+  const H=hpS(); if(!H.read['k'+n]){ H.read['k'+n]=1; const a=v18m(1500); S.money+=a; try{ tx('Hakempedi',a,'odul'); }catch(e){} save(); setTimeout(()=>toast(`Yeni madde okundu: +${moneyShort(a)}`),300); }
+  return hpTop()+`<div class="wp-page"><h1 class="wp-h1">${`Kural ${n}: ${l.t}`}</h1>${hpTabs('Kayıtlarım','hl3')}<div class="wp-sub">${'Hakempedi, özgür hakem ansiklopedisi'}</div>${ib}
+   <p class="wp-p"><b>${`Kural ${n}`}</b> ${'Oyun Kuralları’nın'} ${`${n}. maddesidir.`} ${esc(l.s)}</p>
+   <h2 class="wp-h2" id="hl1">${'Temel noktalar'}</h2><ul class="wp-ul">${l.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+   <div class="wp-dyk"><b>${'Biliyor musunuz?'}</b><p>${esc(l.f)}</p></div>
+   ${types.length?`<h2 class="wp-h2" id="hl2">${'Oyunda karşına çıkan pozisyonlar'}</h2><ul class="wp-ul">${types.map(t=>`<li><b>${esc(TYPE_TITLES[t]||t)}</b>: ${esc(String(LAWS[t]).replace(/^Kural \d+:\s*/,''))}</li>`).join('')}</ul>`:''}
+   <h2 class="wp-h2" id="hl3">${'Senin kayıtların'}</h2><table class="wp-tbl">${hpRow('Bu kuralla verdiğin karar',st.c)}${hpRow('Doğru',st.ok)}${hpRow('Doğruluk',st.c?Math.round(st.ok/st.c*100)+'%':'—')}</table>
+   ${typeof kuOpen==='function'?`<button class="hp-study" data-hp="ku">${'Kural Ustası: bu kuralı vakalarla çalış'} ›</button>`:''}
+   <h2 class="wp-h2">${'Ayrıca bakınız'}</h2>${nav}<ul class="wp-ul"><li>${hpLink('var','VAR')}</li><li>${hpLink('ben',S.name)}</li></ul>
+   <div class="wp-cats"><b>${'Kategoriler'}:</b> <span>${'Oyun Kuralları'}</span> | <span>IFAB</span></div>${hpFoot()}</div>`;
+}
+
+// ---------- madde: hakem ----------
+function hpRef(name){
+  const rk=hpRefs(); const i=rk.findIndex(r=>r.name===name&&!r.me); if(i<0) return hpHome(); const r=rk[i]; const R=rivalInfo(); const rv=R&&R.name===name;
+  const g=seeded(hash('hp-'+name)); const age=29+Math.floor(g()*14); const yrs=2+Math.floor(g()*12); const cities=['İstanbul','Ankara','İzmir','Bursa','Trabzon','Antalya','Konya','Kayseri','Samsun','Eskişehir'];
+  const city=cities[Math.floor(g()*cities.length)];
+  return hpTop()+`<div class="wp-page"><h1 class="wp-h1">${esc(name)}</h1>${hpTabs()}<div class="wp-sub">${'Hakempedi, özgür hakem ansiklopedisi'}</div>
+   <table class="wp-ib"><tr><th colspan="2" class="wp-ibt" style="--sc:${rv?'#ff9a6a':'#a2a9b1'}">${esc(name)}</th></tr><tr><td colspan="2" class="wp-ibi"><div class="wp-img hp-av">${hpRefFace(name)}</div></td></tr>${hpRow('Doğum',S.season-age)}${hpRow('Lig',esc(leagueName()))}${hpRow('Bu sezon maç',r.n)}${hpRow('Bu sezon ort.',r.avg?f1(r.avg):'—')}${hpRow('Klasman',`${i+1}/${rk.length}`)}</table>
+   <p class="wp-p"><b>${esc(name)}</b> (${`${S.season-age} doğumlu`}), ${`${esc(leagueName())} liginde görev yapan futbol hakemidir. ${yrs} yıldır bu ligde düdük çalmaktadır.`}</p>
+   ${rv?`<div class="wp-dyk"><b>${'Rakip hakem'}</b><p>${`Bu sezon ${S.name} ile klasmanda yarışıyor. Sezonu önde bitiren hakem ödül alacak.`}</p></div>`:''}
+   <h2 class="wp-h2">${'Ayrıca bakınız'}</h2><ul class="wp-ul"><li>${hpLink('ben',S.name)}</li><li>${hpLink('odul','Altın Düdük')}</li></ul>${hpFoot()}</div>`;
+}
+
+// ---------- madde: kurumlar ve ödüller ----------
+function hpVar(){
+  return hpTop()+`<div class="wp-page"><h1 class="wp-h1">${'Video Yardımcı Hakem'}</h1>${hpTabs()}<div class="wp-sub">${'Hakempedi, özgür hakem ansiklopedisi'}</div>
+   <p class="wp-p"><b>${'Video Yardımcı Hakem'}</b> (VAR), ${'saha hakemine yalnızca açık ve net hatalarda ya da gözden kaçan ciddi olaylarda yardım eden maç görevlisidir.'}</p>
+   <h2 class="wp-h2">${'Müdahale ettiği durumlar'}</h2><ul class="wp-ul"><li>${'Gol ve golle sonuçlanan atak'}</li><li>${'Penaltı kararı'}</li><li>${'Direkt kırmızı kart'}</li><li>${'Yanlış oyuncuya kart'}</li></ul>
+   <h2 class="wp-h2">${'Süreç'}</h2><p class="wp-p">${'VAR her pozisyonu sessizce kontrol eder. Açık bir hata görürse hakemi uyarır; hakem kararı değiştirebilir ya da saha kenarındaki monitörde pozisyonu kendisi izler. Son karar her zaman saha hakemindir.'}</p>
+   <div class="wp-dyk"><b>${'Senin kayıtların'}</b><p>${`Kariyerinde ${S.totals.var||0} kez VAR incelemesine gittin.`}</p></div>
+   <h2 class="wp-h2">${'Ayrıca bakınız'}</h2><ul class="wp-ul"><li>${hpLawLink(5)}</li><li>${hpLawLink(6)}</li><li>${hpLawLink(12)}</li></ul>${hpFoot()}</div>`;
+}
+function hpKurul(){ const k=S.kurul||{};
+  return hpTop()+`<div class="wp-page"><h1 class="wp-h1">${esc(NAT().kurul)}</h1>${hpTabs()}<div class="wp-sub">${'Hakempedi, özgür hakem ansiklopedisi'}</div>
+   <p class="wp-p"><b>${esc(NAT().kurul)}</b>, ${`${esc(NAT().fed)} bünyesinde hakem atamalarını, terfileri ve disiplin süreçlerini yöneten kuruldur.`}</p>
+   <h2 class="wp-h2">${'Görevleri'}</h2><ul class="wp-ul"><li>${'Haftalık maç atamaları'}</li><li>${'Sezon sonu klasmanı, terfi ve küme düşme'}</li><li>${'Tartışmalı kararlar için toplantı ve yaptırımlar'}</li></ul>
+   <div class="wp-dyk"><b>${'Senin kayıtların'}</b><p>${`Kurulun sana güveni: ${Math.round(k.trust||0)}/100.`}</p></div>
+   <h2 class="wp-h2">${'Ayrıca bakınız'}</h2><ul class="wp-ul"><li>${hpLink('ben',S.name)}</li><li>${hpLink('odul','Altın Düdük')}</li></ul>${hpFoot()}</div>`;
+}
+function hpOdul(){ const v=V18(); const mine=(v.tr||[]);
+  return hpTop()+`<div class="wp-page"><h1 class="wp-h1">${'Altın Düdük'}</h1>${hpTabs()}<div class="wp-sub">${'Hakempedi, özgür hakem ansiklopedisi'}</div>
+   <p class="wp-p"><b>${'Altın Düdük'}</b>, ${'her sezon sonunda ligin en yüksek gözlemci notu ortalamasına sahip hakeme verilen ödüldür. İkinciye Gümüş, üçüncüye Bronz Düdük verilir; terfi edenler arasında öne çıkan hakem Yılın Çıkışı ödülünü alır.'}</p>
+   <h2 class="wp-h2">${'Kazananlar'}</h2>${mine.length?`<table class="wp-tbl"><tr><th>${'Sezon'}</th><th>${'Ödül'}</th><th>${'Hakem'}</th></tr>${mine.slice().reverse().map(x=>`<tr class="me"><td>${seasonLabel(x.s)}</td><td>${TROPHY[x.id][0]}</td><td>${hpLink('ben',S.name)}</td></tr>`).join('')}</table>`:`<p class="wp-p">${'Bu tabloda henüz senin adın yok.'}</p>`}
+   <p class="wp-p"><small>${'Ödül için sezonda en az 8 lig maçı yönetmek gerekir.'}</small></p>
+   <h2 class="wp-h2">${'Ayrıca bakınız'}</h2><ul class="wp-ul"><li>${hpLink('ben',S.name)}</li><li>${hpLink('kurul',NAT().kurul)}</li></ul>${hpFoot()}</div>`;
+}
+
+// ---------- ana sayfa ----------
+function hpHome(){
+  const open=HP_LAWS.filter(l=>hpLawOpen(l.n)); const rk=hpRefs().filter(r=>!r.me).slice(0,12);
+  const facts=open.slice().sort((a,b)=>hash(a.t+S.week)%97-hash(b.t+S.week)%97).slice(0,3);
+  const all=hpAvgAll();
+  return hpTop()+`<div class="wp-page wp-home"><div class="wp-wel"><h1>${'Hakempedi’ye hoş geldiniz'}</h1><p>${'hakemlerin yazdığı özgür ansiklopedi'}</p><p class="wp-cnt">${`17 kural maddesinden ${open.length} tanesi açık`}</p></div>
+   <div class="wp-search"><span>🔍</span><input id="hpq" type="search" placeholder="${'Hakempedi’de ara'}" autocomplete="off"></div>
+   <div class="wp-box wp-gr"><h2>${'Seçkin madde'}</h2><div class="wp-fe"><div class="wp-fei">${avatarSVG(S.look,70)}</div><p><b>${hpLink('ben',S.name)}</b>, ${`${esc(rankText())} kategorisinde futbol hakemi.`} ${all?`${`${S.totals.matches} maçta ${f1(all)} ortalama.`}`:''} <a class="wkl" data-hp="ben">(${'Devamı…'})</a></p></div></div>
+   ${facts.length?`<div class="wp-box wp-bl"><h2>${'Biliyor musunuz…'}</h2><ul>${facts.map(l=>`<li>${esc(l.f)} <small>(${hpLawLink(l.n)})</small></li>`).join('')}</ul></div>`:''}
+   <div class="wp-box"><h2>${'Madde dizini'}</h2><p class="wp-leg">${'Mavi bağlantılar açık maddelerdir, kırmızı olanlar henüz yazılmadı.'}</p>
+    <div class="wp-grp"><h3>${'Oyun Kuralları'} <small>(${open.length}/17)</small></h3><p>${HP_LAWS.map(l=>`<span class="wp-li" data-n="${esc((l.n+' '+l.t).toLocaleLowerCase('tr-TR'))}">${hpLawLink(l.n)}</span>`).join(' · ')}</p></div>
+    <div class="wp-grp"><h3>${'Hakemler'}</h3><p><span class="wp-li" data-n="${esc(S.name.toLocaleLowerCase('tr-TR'))}">${hpLink('ben',S.name)}</span>${rk.map(r=>` · <span class="wp-li" data-n="${esc(r.name.toLocaleLowerCase('tr-TR'))}">${hpLink('r:'+r.name,r.name)}</span>`).join('')}</p></div>
+    <div class="wp-grp"><h3>${'Kurumlar ve ödüller'}</h3><p><span class="wp-li" data-n="var video">${hpLink('var','VAR')}</span> · <span class="wp-li" data-n="kurul">${hpLink('kurul',NAT().kurul)}</span> · <span class="wp-li" data-n="altın düdük ödül">${hpLink('odul','Altın Düdük')}</span></p></div></div>
+   ${hpFoot()}</div>`;
+}
+
+// ---------- gezinme ----------
+let HP_STACK=[];
+function hpRender(key){
+  if(key==='ben') return hpBio(); if(key==='var') return hpVar(); if(key==='kurul') return hpKurul(); if(key==='odul') return hpOdul();
+  if(/^k\d+$/.test(key)) return hpLaw(+key.slice(1)); if(key.startsWith('r:')) return hpRef(key.slice(2)); return hpHome(); }
+function hpEl(){ let el=$('#hpWiki'); if(!el){ el=document.createElement('div'); el.id='hpWiki'; el.className='wiki'; el.setAttribute('role','dialog'); document.body.appendChild(el);
+  el.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(g){ const t=document.getElementById(g.dataset.go); if(t) el.scrollTo({top:t.offsetTop-56,behavior:'smooth'}); return; }
+    const a=e.target.closest('[data-hp]'); if(!a) return; const k=a.dataset.hp;
+    if(k==='x') return hpClose(); if(k==='back'){ HP_STACK.pop(); const p=HP_STACK.pop(); return hpOpen(p||'home'); } if(k==='ku'){ hpClose(); try{ kuOpen(); }catch(err){} return; }
+    hpOpen(k); });
+  el.addEventListener('input',e=>{ if(e.target&&e.target.id==='hpq'){ const q=e.target.value.trim().toLocaleLowerCase('tr-TR'); el.querySelectorAll('.wp-li').forEach(b=>{ b.style.display=!q||b.dataset.n.includes(q)?'':'none'; }); } }); }
+  return el; }
+function hpOpen(key){ if(!S) return; key=key||'home'; const el=hpEl(); el.innerHTML=hpRender(key); el.scrollTop=0; if(HP_STACK[HP_STACK.length-1]!==key) HP_STACK.push(key); if(HP_STACK.length>30) HP_STACK.shift(); try{ haptic('light'); }catch(e){} }
+function hpClose(){ const el=$('#hpWiki'); if(el) el.remove(); HP_STACK=[]; try{ render(); }catch(e){} }
+function hpBanner(){ const n=hpLawsOpen(); const f=hpS().fresh; return `<button class="hp-ban" id="hpBan" type="button"><span>📖</span><div><b>${'Hakempedi'}</b><small>${f?`Yeni madde: Kural ${f}`:`${n}/17 kural maddesi açık · senin sayfan da burada`}</small></div><i>›</i></button>`; }
+(function(){ const _r=render; render=function(){ const out=_r.apply(this,arguments); try{ if(S&&TAB==='merkez'&&S.phase!=='ended'&&!document.querySelector('#hpBan')){ const row=document.querySelector('.hub2 .v18row'); if(row){ row.insertAdjacentHTML('afterend',hpBanner()); $('#hpBan').onclick=()=>{ const f=hpS().fresh; hpS().fresh=null; save(); hpOpen(f?'k'+f:'home'); }; } } }catch(e){} return out; }; })();
 </script>
