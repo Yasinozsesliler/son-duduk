@@ -7929,9 +7929,13 @@ let PRICES_LOADING=null;
 function loadPrices(){
   const N=NV(); if(!N||!N.iapOn) return Promise.resolve();
   if(PRICES_LOADING) return PRICES_LOADING;
-  PRICES_LOADING=N.iap.products(ALL_SKUS).then(ps=>{ (ps||[]).forEach(p=>{ const id=p.identifier||p.productIdentifier||p.id; const pr=p.priceString||p.localizedPrice||p.displayPrice; if(id&&pr) PRICES[id]=pr; }); document.querySelectorAll('[data-price]').forEach(el=>{ if(PRICES[el.dataset.price]) el.textContent=PRICES[el.dataset.price]; }); }).catch(()=>{ PRICES_LOADING=null; });
+  PRICES_LOADING=N.iap.products(ALL_SKUS).then(ps=>{ (ps||[]).forEach(p=>{ const id=p.identifier||p.productIdentifier||p.id; const pr=p.priceString||p.localizedPrice||p.displayPrice; if(id&&pr) PRICES[id]=pr; }); document.querySelectorAll('[data-price]').forEach(el=>{ if(PRICES[el.dataset.price]) el.textContent=PRICES[el.dataset.price]; }); if(!Object.keys(PRICES).length) pricesRetry(); else { PRICES_TRY=0; try{ if(document.querySelector('.hub2')&&!($('#modal')&&!$('#modal').hidden)) render(); }catch(e){} } }).catch(()=>{ PRICES_LOADING=null; pricesRetry(); });
   return PRICES_LOADING;
 }
+let PRICES_TRY=0;
+// V16: mağaza açılışta hazır değilse fiyat listesi boş geliyordu; boş kalınca hoş geldin/fırsat teklifleri hiç görünmüyordu. Artık tekrar denenir.
+function pricesRetry(){ PRICES_LOADING=null; if(PRICES_TRY>=6) return; const w=[3,8,20,45,90,180][PRICES_TRY++]*1000; setTimeout(()=>{ if(!Object.keys(PRICES).length) loadPrices(); },w); }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&!Object.keys(PRICES).length){ PRICES_TRY=0; PRICES_LOADING=null; loadPrices(); } });
 const dealReady=()=>iapDemo()||!!PRICES[SKU.deal];
 function afterGrant(){ founderCheck(); if(S){ v11Ensure(); save(); } closePaywall(); render(); }
 function skuThanks(id){ return id===SKU.zaman?'Zaman Yolculuğu açıldı. İyi yolculuklar!':id===SKU.prem?'Premium etkin. Teşekkürler!':'Tam Paket etkin. Teşekkürler!'; }
