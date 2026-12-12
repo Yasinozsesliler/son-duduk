@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "340728167791",
+    "project_id": "refmania-c4b66",
+    "storage_bucket": "refmania-c4b66.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:340728167791:android:cff1ff0e09753a6c9a3c9a",
+        "android_client_info": {
+          "package_name": "com.sonduduk.hakem"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBJevCxKwyCAp4P0Sb57iUTCMkkP1pqMBc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

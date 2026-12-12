@@ -11949,4 +11949,27 @@ function hpOpen(key){ if(!S) return; key=key||'home'; const el=hpEl(); el.innerH
 function hpClose(){ const el=$('#hpWiki'); if(el) el.remove(); HP_STACK=[]; try{ render(); }catch(e){} }
 function hpBanner(){ const n=hpLawsOpen(); const f=hpS().fresh; return `<button class="hp-ban" id="hpBan" type="button"><span>📖</span><div><b>${'Hakempedi'}</b><small>${f?`Yeni madde: Kural ${f}`:`${n}/17 kural maddesi açık · senin sayfan da burada`}</small></div><i>›</i></button>`; }
 (function(){ const _r=render; render=function(){ const out=_r.apply(this,arguments); try{ if(S&&TAB==='merkez'&&S.phase!=='ended'&&!document.querySelector('#hpBan')){ const row=document.querySelector('.hub2 .v18row'); if(row){ row.insertAdjacentHTML('afterend',hpBanner()); $('#hpBan').onclick=()=>{ const f=hpS().fresh; hpS().fresh=null; save(); hpOpen(f?'k'+f:'home'); }; } } }catch(e){} return out; }; })();
+
+// =========================================================
+//   V20: Firebase Analytics olayları (maç, satın alma hunisi, reklam, teklif, günlük ödül, Hakempedi, ekranlar)
+// =========================================================
+function T(n,p){ try{ const N=window.NATIVE; if(!N||!N.track) return; N.track(n,Object.assign({tier:S?(S.tier||0):0,matches:S&&S.totals?S.totals.matches:0,premium:(typeof isPremium==='function'&&S&&isPremium())?1:0},p||{})); }catch(e){} }
+function TP(){ try{ const N=window.NATIVE; if(!N||!N.userProp||!S) return; N.userProp('tier',S.tier||0); N.userProp('premium',isPremium()?'yes':'no'); N.userProp('full_pack',hasAll()?'yes':'no'); N.userProp('lang',(document.documentElement.lang||'tr')); const m=S.totals.matches; N.userProp('matches_bucket',m<3?'0-2':m<10?'3-9':m<30?'10-29':m<100?'30-99':'100+'); }catch(e){} }
+(function(){
+  const w=(name,fn)=>{ try{ const o=window[name]; if(typeof o!=='function') return; window[name]=fn(o); }catch(e){} };
+  w('startMatch',o=>function(fxId,auto){ const r=o.apply(this,arguments); try{ T('match_start',{auto:auto?1:0,derby:M&&M.fx&&M.fx.derby?1:0}); if(S&&S.totals.matches===0) T('first_match_start',{}); }catch(e){} return r; });
+  w('afterReport',o=>function(){ try{ const r=S&&S.lastReport; if(r){ T('match_end',{rating:Math.round((r.rating||0)*10)/10,auto:r.auto?1:0,fee:r.fee||0}); const n=S.totals.matches; if([1,2,3,5,10,20,50,100].includes(n)) T('matches_'+n,{}); } TP(); }catch(e){} return o.apply(this,arguments); });
+  w('openPaywall',o=>function(reason){ T('paywall_view',{reason:String(reason||'')}); return o.apply(this,arguments); });
+  w('openOffer',o=>function(reason,mode){ const r=o.apply(this,arguments); if(r!==false) T('offer_view',{reason:String(reason||''),mode:String(mode||'')}); return r; });
+  w('buySku',o=>async function(id){ const N=window.NATIVE; T('purchase_click',{sku:String(id||''),iap:N&&N.iapOn?1:0,price:(typeof PRICES!=='undefined'&&PRICES[id])?1:0}); const r=await o.apply(this,arguments); TP(); return r; });
+  w('rewarded',o=>async function(label,cb){ T('ad_rewarded_req',{label:String(label||'')}); return o.call(this,label,function(){ T('ad_rewarded_done',{label:String(label||'')}); return cb.apply(this,arguments); }); });
+  w('noteInterstitialShown',o=>function(){ T('ad_interstitial',{}); return o.apply(this,arguments); });
+  w('grClaim',o=>function(mult){ let d=0; try{ d=grToday().day; }catch(e){} const r=o.apply(this,arguments); T('login_reward',{day:d,mult:mult||1}); return r; });
+  w('hpOpen',o=>function(key){ const k=String(key||'home'); T('wiki_open',{page:/^k\d+/.test(k)?'law':k.startsWith('r:')?'ref':k}); return o.apply(this,arguments); });
+  w('seasonEnd',o=>function(){ const r=o.apply(this,arguments); T('season_end',{}); TP(); return r; });
+  w('newCareer',o=>function(){ const r=o.apply(this,arguments); T('career_start',{}); TP(); return r; });
+})();
+let T_TAB=null;
+(function(){ const _r=render; render=function(){ const out=_r.apply(this,arguments); try{ if(S&&TAB!==T_TAB){ T_TAB=TAB; const N=window.NATIVE; if(N&&N.screen) N.screen(String(TAB)); } }catch(e){} return out; }; })();
+setTimeout(()=>{ try{ TP(); T('app_open',{}); }catch(e){} },2500);
 </script>

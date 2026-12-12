@@ -8,6 +8,7 @@ import { NativePurchases, PURCHASE_TYPE } from "@capgo/native-purchases";
 import { Purchases, PURCHASES_ARE_COMPLETED_BY_TYPE, STOREKIT_VERSION } from "@revenuecat/purchases-capacitor";
 import { LocalNotifications } from "@capacitor/local-notifications";
 import { App } from "@capacitor/app";
+import { FirebaseAnalytics } from "@capacitor-firebase/analytics";
 import { ADS } from "./ads.config.js";
 
 const isNative = Capacitor.isNativePlatform();
@@ -210,3 +211,28 @@ if (isNative) {
   try { App.getLaunchUrl().then((r) => { if (r && r.url) openUrl(r.url); }).catch(() => {}); } catch (e) {}
   try { LocalNotifications.addListener("localNotificationActionPerformed", (a) => openUrl(a && a.notification && a.notification.extra && a.notification.extra.url)); } catch (e) {}
 }
+
+/* ---------- Firebase Analytics (yalnızca telefonda; tarayıcıda sessiz) ---------- */
+N.track = (name, params) => {
+  if (!N.isNative) return;
+  try { FirebaseAnalytics.logEvent({ name, params: params || {} }).catch(() => {}); } catch (e) {}
+};
+N.userProp = (key, value) => {
+  if (!N.isNative) return;
+  try { FirebaseAnalytics.setUserProperty({ key, value: String(value) }).catch(() => {}); } catch (e) {}
+};
+N.screen = (name) => {
+  if (!N.isNative) return;
+  try { FirebaseAnalytics.setCurrentScreen({ screenName: name }).catch(() => {}); } catch (e) {}
+};
+/* satın alma sonucu Firebase'e (hata kodlarıyla) */
+(() => {
+  const _buy = N.iap.buy.bind(N.iap);
+  N.iap.buy = async (id) => {
+    const t0 = Date.now();
+    let r;
+    try { r = await _buy(id); } catch (e) { r = "error:" + String((e && (e.code || e.message)) || "throw").slice(0, 60); }
+    N.track("purchase_result", { sku: String(id), res: String(r).slice(0, 90), ok: r === "ok" ? 1 : 0, secs: Math.round((Date.now() - t0) / 1000), platform });
+    return r;
+  };
+})();
