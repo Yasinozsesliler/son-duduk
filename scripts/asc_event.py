@@ -18,7 +18,6 @@ LOC={
  'de-DE':('3-Sekunden-Challenge','Täglich 3 Szenen, 3 Sekunden zum Entscheiden','Alle sehen dieselben 3 Szenen. Das Bild friert beim Kontakt ein: Entscheide in 3 Sekunden und teile dein Ergebnis.'),
  'es-ES':('Reto 3 Segundos','3 jugadas al día, 3 segundos para decidir','Todos ven las mismas 3 jugadas. La imagen se congela en el contacto: decide en 3 segundos y comparte tu resultado.'),
  'es-MX':('Reto 3 Segundos','3 jugadas al día, 3 segundos para decidir','Todos ven las mismas 3 jugadas. La imagen se congela en el contacto: decide en 3 segundos y comparte tu resultado.')}
-for l,(n,s,d) in LOC.items(): assert len(n)<=30 and len(s)<=50 and len(d)<=120,(l,len(n),len(s),len(d))
 IMG={'EVENT_CARD':'store/event/event_card.png','EVENT_DETAILS_PAGE':'store/event/event_details.png'}
 DEEP='refmania://3saniye'
 if os.environ.get('EVENT_CFG')=='haftalik':
@@ -34,6 +33,20 @@ if os.environ.get('EVENT_CFG')=='haftalik':
      'es-MX':('Polémica de la Semana','Las 5 jugadas más polémicas, cada semana','Cada lunes un pack nuevo: todos juegan las mismas 5 jugadas. Decide, comparte tu puntuación y mantén la racha.')}
     IMG={'EVENT_CARD':'store/event/haftalik_card.png','EVENT_DETAILS_PAGE':'store/event/haftalik_details.png'}
 
+if os.environ.get('EVENT_CFG')=='altin':
+    REF='Altin Duduk Yarisi 2026-12'; DEEP='refmania://altinduduk'
+    EV={'badge':'COMPETITION','priority':'HIGH','purpose':'APPROPRIATE_FOR_ALL_USERS','primaryLocale':'tr',
+        'publishStart':'2026-12-18T09:00:00Z','eventStart':'2026-12-19T06:00:00Z','eventEnd':'2027-01-18T20:00:00Z'}
+    LOC={
+     'tr':('Altın Düdük Yarışı','Rakibini geç, sezonun en iyi hakemi ol','Her sezon bir rakip hakem seni bekliyor. Ortalamada onu geç, ligi zirvede bitir ve Altın Düdük’ü kazan.'),
+     'en-US':('Golden Whistle Race','Beat your rival, be the season’s best ref','Every season a rival referee awaits. Beat their average, finish top of the league and win the Golden Whistle.'),
+     'en-GB':('Golden Whistle Race','Beat your rival, be the season’s best ref','Every season a rival referee awaits. Beat their average, finish top of the league and win the Golden Whistle.'),
+     'de-DE':('Rennen um die Goldene Pfeife','Schlag deinen Rivalen, werde bester Schiri','Jede Saison wartet ein Rivale. Übertriff seinen Schnitt, werde Erster der Liga und hol die Goldene Pfeife.'),
+     'es-ES':('Carrera al Silbato de Oro','Supera a tu rival, sé el mejor árbitro','Cada temporada te espera un árbitro rival. Supera su media, termina líder y gana el Silbato de Oro.'),
+     'es-MX':('Carrera al Silbato de Oro','Supera a tu rival, sé el mejor árbitro','Cada temporada te espera un árbitro rival. Supera su media, termina líder y gana el Silbato de Oro.')}
+    IMG={'EVENT_CARD':'store/event/altin_card.png','EVENT_DETAILS_PAGE':'store/event/altin_details.png'}
+
+for l,(n,s_,d) in LOC.items(): assert len(n)<=30 and len(s_)<=50 and len(d)<=120,(l,len(n),len(s_),len(d))
 aid=call('GET','/apps',params={'filter[bundleId]':'com.sonduduk.hakem'})['data'][0]['id']
 evs=call('GET',f'/apps/{aid}/appEvents',params={'limit':50}).get('data',[])
 for e in evs: print('event',e['id'],e['attributes'].get('referenceName'),e['attributes'].get('eventState'))

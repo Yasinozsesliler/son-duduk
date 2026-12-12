@@ -11972,4 +11972,9 @@ function TP(){ try{ const N=window.NATIVE; if(!N||!N.userProp||!S) return; N.use
 let T_TAB=null;
 (function(){ const _r=render; render=function(){ const out=_r.apply(this,arguments); try{ if(S&&TAB!==T_TAB){ T_TAB=TAB; const N=window.NATIVE; if(N&&N.screen) N.screen(String(TAB)); } }catch(e){} return out; }; })();
 setTimeout(()=>{ try{ TP(); T('app_open',{}); }catch(e){} },2500);
+
+// derin bağlantı: refmania://altinduduk (App Store etkinliği) → rakip hakem ve ödüller, refmania://hakempedi → ansiklopedi
+(function(){ const prev=window.onRefmaniaUrl; const h=function(u){ try{ const m=String(u||'').toLowerCase(); const t=/altinduduk|rakip/.test(m)?'r':/hakempedi|wiki|refpedia/.test(m)?'w':null;
+  if(t){ if(!S){ window.__pendingUrl=u; return; } setTimeout(()=>{ if(FIRST_W||document.querySelector('.tunnel')){ window.__pendingUrl=u; return; } const md=$('#modal'); if(md&&!md.hidden){ md.hidden=true; md.innerHTML=''; } TAB='merkez'; render(); if(t==='r') rivalOpen(); else hpOpen('home'); },400); return; } }catch(e){}
+  return prev&&prev(u); }; window.onRefmaniaUrl=h; try{ rtUrl=h; }catch(e){} })();
 </script>
