@@ -3069,6 +3069,11 @@ body.sg #modal.incfx #bConfirm:disabled{background:linear-gradient(180deg,#5a647
 .md-more em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.04em;background:#f6c62b;color:#1d1405;border-radius:20px;padding:2px 8px}
 .md-more i{font-style:normal;opacity:.7}
 .md-rest[hidden]{display:none!important}
+.wd-try{flex-wrap:wrap}.wd-try .wd-tt{flex:1 1 calc(100% - 40px)}
+.ab-sheet{position:fixed;left:0;right:0;bottom:0;z-index:9000;padding:12px 12px calc(12px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s ease}
+.ab-sheet.on{transform:none}
+.ab-card{display:flex;align-items:center;gap:12px;max-width:560px;margin:0 auto;padding:14px 14px;border-radius:16px;background:linear-gradient(160deg,#1f2a48,#111829);border:1px solid rgba(246,198,43,.45);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.ab-t{flex:1;display:flex;flex-direction:column;gap:2px}.ab-t b{font-size:16px}.ab-t small{color:#b9c4da;font-size:12.5px}.ab-c b{color:#f6c62b}
 /* tam ekran tekrar (tüm cihazlar) */
 .replay.rp-full{position:fixed!important;inset:0!important;z-index:9999;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0!important;border:0!important;margin:0!important;display:flex!important;flex-direction:column;background:#000;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .replay.rp-full>canvas{position:relative!important;inset:auto!important;flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:0;aspect-ratio:auto!important;border-radius:0!important}
@@ -11429,4 +11434,42 @@ function hubTidy(){
   rows.forEach(r=>{ if(!r.querySelector('.md-b')) r.remove(); });
 }
 (function(){ const _r=render; render=function(){ const out=_r.apply(this,arguments); try{ hubTidy(); }catch(e){} return out; }; })();
+
+// =========================================================
+//   V17: reklam ritmi — yeni oyuncu 2 maçtan sonra reklam görür (eskiden 8 maç + 3 gün),
+//   her maç sonu ve mod sonlarında ara (en az 3 dk arayla), 3 maçta bir "maç bonusu" ödüllü geçiş,
+//   hakem dolabında reklamla 24 saat deneme
+// =========================================================
+const ADV={gap:180000,minMatches:2,bonusEvery:3};
+rtAdsGrace=function(){ return !S||((S.totals&&S.totals.matches)||0)<ADV.minMatches; };
+function adFree(){ return isPremium()||hourActive(); }
+function adBreakDue(){ return MONET&&adsOn()&&!adFree()&&!!S&&((S.totals&&S.totals.matches)||0)>=ADV.minMatches&&!AD_BUSY&&Date.now()-LAST_INT>=ADV.gap; }
+function adBreak(){ if(!adBreakDue()) return false; LAST_INT=Date.now();
+  setTimeout(async()=>{ let ok=false; try{ ok=await NV().interstitial(); }catch(e){} if(ok) noteInterstitialShown(); },350); return true; }
+// maç bonusu: kullanıcı 5 sn içinde vazgeçebilir (ödüllü geçiş reklamı kuralı), izlerse ücretin yarısı kadar bonus
+function bonusAdOffer(r){ try{
+  const bonus=Math.max(500,Math.round(((r&&r.fee)||0)/2/100)*100); if(document.querySelector('.ab-sheet')) return false;
+  LAST_INT=Date.now();
+  const d=document.createElement('div'); d.className='ab-sheet'; let left=5;
+  d.innerHTML=`<div class="ab-card">${v11g('whistle','#f6c62b',30)}<div class="ab-t"><b>${'Maç bonusu'}: +${moneyShort(bonus)}</b><small>${'Kısa bir reklam izle, bonus kasana eklensin.'}</small><small class="ab-c">${'Reklam başlıyor'}: <b class="num">${left}</b></small></div><button class="btn sm" type="button" data-ab="x">${'Atla'}</button></div>`;
+  document.body.appendChild(d); requestAnimationFrame(()=>d.classList.add('on'));
+  const close=()=>{ clearInterval(t); d.classList.remove('on'); setTimeout(()=>d.remove(),250); };
+  d.querySelector('[data-ab="x"]').onclick=()=>{ close(); };
+  const t=setInterval(()=>{ left--; const b=d.querySelector('.ab-c b'); if(b) b.textContent=left;
+    if(left<=0){ close(); rewarded('matchbonus',()=>{ if(!S) return; S.money+=bonus; try{ tx('Maç bonusu',bonus,'odul'); }catch(e){} save(); haptic('success'); toast(`Maç bonusu kasanda: +${money(bonus)}`); render(); }); } },1000);
+  return true; }catch(e){ return false; } }
+v11AfterReport=function(){ MATCH_N++; maybeStartWelcome(); if(!adBreakDue()) return;
+  const r=S.lastReport; if(MATCH_N%ADV.bonusEvery===0&&r&&(r.fee||0)>0&&!r.doubled){ if(bonusAdOffer(r)) return; }
+  adBreak(); };
+// mod sonları: 3 Saniye, VAR odası, Düello sonuç penceresi kapanınca ara
+let AD_AFTER_MODE=false;
+(function(){ [['bzFinish'],['vrFinish'],['duFinish']].forEach(([n])=>{ const f=window[n]; if(typeof f!=='function') return; window[n]=function(){ const r=f.apply(this,arguments); AD_AFTER_MODE=true; return r; }; }); })();
+(function(){ try{ const m=document.getElementById('modal'); if(!m||!window.MutationObserver) return;
+  new MutationObserver(()=>{ if(m.hidden&&AD_AFTER_MODE){ AD_AFTER_MODE=false; setTimeout(adBreak,300); } }).observe(m,{attributes:true,attributeFilter:['hidden']}); }catch(e){} })();
+// hakem dolabı: Premium/Tam Paket parçasını reklamla 24 saat dene
+const WD_TRIAL_LEN=24*H1;
+(function(){ const _h=wdHas; wdHas=function(it){ if(_h(it)) return true; try{ const t=S&&S.wd&&S.wd.trial; return !!(t&&it&&t.id===it.id&&Date.now()<t.until); }catch(e){ return false; } }; })();
+(function(){ const _t=wdTryHTML; wdTryHTML=function(){ let h=_t(); if(!h||!adsOn()||adFree()) return h;
+  return h.replace('<button class="btn sm" id="wdTryX">',`<button class="btn sm v11-ad" id="wdTryAd" type="button"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${V11G.ad}</svg><span>${'24 saat dene'}</span></button><button class="btn sm" id="wdTryX">`); };
+  const _o=wdOpen; wdOpen=function(){ const r=_o.apply(this,arguments); const b=$('#wdTryAd'); if(b&&WD_PREV){ const P={...WD_PREV}; b.onclick=()=>rewarded('wdtrial',()=>{ const w=wdEnsure(); if(!w) return; w.trial={id:P.id,until:Date.now()+WD_TRIAL_LEN}; if(P.tab==='kit') w.kit=P.id; else if(P.tab==='boot') w.boot=P.id; save(); haptic('success'); toast('24 saat boyunca senin! Beğenirsen kalıcı yapabilirsin.'); WD_PREV=null; wdOpen(); }); } return r; }; })();
 </script>
