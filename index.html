@@ -3074,6 +3074,46 @@ body.sg #modal.incfx #bConfirm:disabled{background:linear-gradient(180deg,#5a647
 .ab-sheet.on{transform:none}
 .ab-card{display:flex;align-items:center;gap:12px;max-width:560px;margin:0 auto;padding:14px 14px;border-radius:16px;background:linear-gradient(160deg,#1f2a48,#111829);border:1px solid rgba(246,198,43,.45);box-shadow:0 18px 50px rgba(0,0,0,.55)}
 .ab-t{flex:1;display:flex;flex-direction:column;gap:2px}.ab-t b{font-size:16px}.ab-t small{color:#b9c4da;font-size:12.5px}.ab-c b{color:#f6c62b}
+.v18row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.v18row .md-b{min-height:60px}.v18row .md-ic{display:grid;place-items:center}
+.v18row .md-new{background:#ffd60a;color:#111}
+.gr-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gr-d{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:12px;background:#151d31;border:1px solid var(--line2);text-align:center;opacity:.6}
+.gr-d small{font-size:11px;color:#9aa6bf}.gr-d span{font-weight:800;font-size:18px;min-height:26px;display:grid;place-items:center}.gr-d b{font-size:11.5px;line-height:1.25}
+.gr-d.done{opacity:.85;border-color:#2f8f5a}.gr-d.done span{color:#3ddc84}
+.gr-d.now{opacity:1;border-color:#ffd60a;box-shadow:0 0 0 2px rgba(255,214,10,.25);background:linear-gradient(160deg,#2a2a14,#151d31)}
+.gr-d.big{grid-column:span 1;background:linear-gradient(160deg,#3a2f10,#151d31)}
+.gr-now{margin:14px 0 8px;text-align:center}.gr-now small{color:#9aa6bf}.gr-now b{display:block;font-size:22px;margin-top:2px}
+.gr-next{margin:14px 0;text-align:center;color:#cfd8ea}
+.gr-btns{justify-content:center;gap:10px;flex-wrap:wrap}
+.gr-chest{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid rgba(246,198,43,.45);background:linear-gradient(160deg,#2b2410,#141b2c);text-align:left;color:#fff}
+.gr-chest div{flex:1;display:flex;flex-direction:column;gap:2px}.gr-chest small{color:#c9cfdb;font-size:12.5px}.gr-chest i{font-style:normal;font-size:22px;color:#f6c62b}
+.gr-ft{font-size:12.5px;margin-top:10px}
+.rv-vs{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.rv-p{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:#151d31;border:1px solid var(--line2)}.rv-p b{flex:1}.rv-p.me{border-color:#ffd60a}
+.rv-st{font-weight:700}.rv-st.ok{color:#3ddc84}.rv-st.bad{color:#ff9a6a}
+.rv-aw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.rv-aw div{display:flex;flex-direction:column;gap:3px;padding:10px;border-radius:10px;background:#151d31;border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}.rv-aw small{color:#9aa6bf;font-size:11.5px}
+.rv-cab{display:flex;flex-wrap:wrap;gap:8px}.rv-cab span{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#151d31;border:1px solid color-mix(in srgb,var(--c) 50%,transparent)}.rv-cab small{color:#9aa6bf}
+.av-bar{position:relative;height:16px;margin:10px 0;border-radius:8px;background:linear-gradient(90deg,#1f7a4a,#3ddc84);overflow:hidden;transition:background .2s}
+.av-bar.red{background:linear-gradient(90deg,#1f7a4a 0,#1f7a4a 30%,#d64545 30%,#ff6b6b)}
+.av-bar i{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:#fff;border-radius:2px;box-shadow:0 0 8px #fff}
+.an{display:flex;flex-direction:column;gap:10px;padding:6px 0}
+.an h4{margin:6px 0 0;font-size:14px;color:#cfd8ea}
+.an-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.an-top>div{padding:10px;border-radius:10px;background:#151d31;border:1px solid var(--line2);display:flex;flex-direction:column}
+.an-top small{color:#9aa6bf;font-size:11.5px}.an-top b{font-size:22px}.an-top.sm b{font-size:18px}.an-top em{font-style:normal;font-size:12px;font-weight:700}.an-top em.up{color:#3ddc84}.an-top em.dn{color:#ff7a7a}
+.an-t{display:flex;flex-direction:column;gap:6px}.an-t>div{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px}
+.an-t i{height:8px;border-radius:4px;background:#2a3350;overflow:hidden}.an-t u{display:block;height:100%;background:#3ddc84}
+.an-tl{position:relative;height:30px;border-radius:8px;background:#151d31;border:1px solid var(--line2)}.an-tl i{position:absolute;top:6px;width:10px;height:10px;margin-left:-5px;border-radius:50%}.an-tl i.ok{background:#3ddc84}.an-tl i.bad{background:#ff5b5b}
+.an-tl span{position:absolute;bottom:-17px;font-size:10px;color:#8090ad}.an-tl span:nth-of-type(1){left:0}.an-tl span:nth-of-type(2){left:47%}.an-tl span:nth-of-type(3){right:0}
+.an-w{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}.an-w small{display:block;color:#9aa6bf;font-size:12px}
+.an-lock{position:relative}.an-blur{filter:blur(6px);opacity:.55;pointer-events:none;user-select:none}
+.an-cta{position:absolute;inset:0;margin:auto;height:max-content;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px;border-radius:14px;background:rgba(14,20,34,.94);border:1px solid rgba(246,198,43,.5);color:#fff;text-align:center}
+.an-cta small{color:#c9cfdb}.an-pr{display:inline-flex;vertical-align:middle}
+.v18-vid small{margin-left:6px;color:#f6c62b;font-weight:600}
+.hof{margin:6px 0;padding:12px;border-radius:12px;background:#151d31;border:1px solid rgba(246,198,43,.35)}
+.hof ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}.hof li{display:flex;align-items:center;gap:8px}.hof li b{flex:0 1 auto}.hof li small{flex:1;color:#9aa6bf}.hof li.me b{color:#ffd60a}
+.hof-m{margin:10px 0 0;font-weight:700;color:#3ddc84}.hof-m small{color:#c9cfdb;font-weight:500}
 /* tam ekran tekrar (tüm cihazlar) */
 .replay.rp-full{position:fixed!important;inset:0!important;z-index:9999;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0!important;border:0!important;margin:0!important;display:flex!important;flex-direction:column;background:#000;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .replay.rp-full>canvas{position:relative!important;inset:auto!important;flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:0;aspect-ratio:auto!important;border-radius:0!important}
@@ -11472,4 +11512,211 @@ const WD_TRIAL_LEN=24*H1;
 (function(){ const _t=wdTryHTML; wdTryHTML=function(){ let h=_t(); if(!h||!adsOn()||adFree()) return h;
   return h.replace('<button class="btn sm" id="wdTryX">',`<button class="btn sm v11-ad" id="wdTryAd" type="button"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${V11G.ad}</svg><span>${'24 saat dene'}</span></button><button class="btn sm" id="wdTryX">`); };
   const _o=wdOpen; wdOpen=function(){ const r=_o.apply(this,arguments); const b=$('#wdTryAd'); if(b&&WD_PREV){ const P={...WD_PREV}; b.onclick=()=>rewarded('wdtrial',()=>{ const w=wdEnsure(); if(!w) return; w.trial={id:P.id,until:Date.now()+WD_TRIAL_LEN}; if(P.tab==='kit') w.kit=P.id; else if(P.tab==='boot') w.boot=P.id; save(); haptic('success'); toast('24 saat boyunca senin! Beğenirsen kalıcı yapabilirsin.'); WD_PREV=null; wdOpen(); }); } return r; }; })();
+
+// =========================================================
+//   V18: günlük giriş ödülü + Premium sandığı · rakip hakem · sezon ödülleri (Altın Düdük) ·
+//   avantaj kuralı mini oyunu · maç analizi · tekrar hakkı · Premium +%25 YP · satış anları ·
+//   kurulda video savunması · Onur Listesi ve miras · yeni bildirimler
+// =========================================================
+function V18(){ if(!S) return {}; if(!S.v18) S.v18={}; const v=S.v18; v.tr=v.tr||[]; return v; }
+function v18k(){ return 1+(S.tier||0)*.6+(S.fifa?1:0); }
+function v18m(n){ return Math.round(n*v18k()/500)*500; }
+PW_HEAD.sandik=['Premium günlük sandığı','Her gün ek para ödülü, 3 günde bir yetenek puanı ve seri koruması. Premium’a dahil.'];
+PW_HEAD.analiz=['Detaylı maç analizi','Her maçın pozisyon türüne göre dökümü, zaman çizelgesi ve çalışman gereken kural maddeleri. Premium’a dahil.'];
+PW_HEAD.derbiK=['Büyük maçların hakemi','Bu formu Premium ile sürdür: reklamsız oyun, anında ödüller ve Hakem Raporu PRO.'];
+PW_HEAD.kurtar=['Zor bir maçtı','Hakem Raporu PRO ve kişisel kural koçu hatalarını gösterir; bir sonraki maça hazır çık. Premium’a dahil.'];
+PW_HEAD.kurulpro=['Video analiziyle savun','Kurul toplantısında kare kare görüntülerle savunma hakkı. Premium’a dahil.'];
+try{ PERKS_PREM.push(['gift','Günlük Premium sandığı','Her gün ek ödül, 3 günde bir yetenek puanı ve seri koruması.'],['chart','Detaylı maç analizi','Her maçın pozisyon dökümü ve çalışman gereken kural maddeleri.'],['star','+%25 yetenek puanı','Kazandığın her yetenek puanına Premium bonusu.']); }catch(e){}
+
+// ---------- 7 günlük giriş ödülü ----------
+const GR_KEY='refmania_giris';
+const GR_DAYS=[{m:10000},{yp:1},{m:15000},{kit:1},{m:20000},{yp:1},{m:40000,yp:2}];
+function grState(){ return lsJ(GR_KEY,{day:0,last:''}); }
+function grToday(){ const st=grState(); const k=dayKey(); if(st.last===k) return {claimed:true,day:st.day||1};
+  let day=1; if(st.last===dayShift(k,-1)) day=(st.day%7)+1; else if(isPremium()&&st.last===dayShift(k,-2)) day=(st.day%7)+1;
+  return {claimed:false,day}; }
+function grKit(){ try{ return REF_KITS.find(k=>(k.how==='prem'||k.how==='tam')&&!wdHas(k)); }catch(e){ return null; } }
+function grLabel(d){ const g=GR_DAYS[d-1]; const p=[]; if(g.m) p.push('+'+moneyShort(v18m(g.m))); if(g.yp) p.push(`+${g.yp} YP`); if(g.kit) p.push(grKit()?'24 saat Premium forma':'+'+moneyShort(v18m(25000))); return p.join(' · '); }
+function grChest(day){ return {m:v18m(12000),yp:day%3===0?1:0}; }
+function grClaim(mult){
+  const t=grToday(); if(t.claimed||!S) return; const g=GR_DAYS[t.day-1]; mult=mult||1;
+  if(g.m){ const a=v18m(g.m)*mult; S.money+=a; tx('Günlük ödül',a,'odul'); }
+  if(g.kit){ const it=grKit(); if(it){ const w=wdEnsure(); w.trial={id:it.id,until:Date.now()+24*H1*mult}; w.kit=it.id; toast(`${it.name||'Premium forma'}: ${24*mult} saat senin!`); } else { const a=v18m(25000)*mult; S.money+=a; tx('Günlük ödül',a,'odul'); } }
+  if(g.yp) spGive(g.yp*mult,'Günlük ödül');
+  if(isPremium()){ const c=grChest(t.day); S.money+=c.m; tx('Premium sandığı',c.m,'odul'); if(c.yp) spGive(c.yp,'Premium sandığı'); }
+  lsSet(GR_KEY,JSON.stringify({day:t.day,last:dayKey()})); save(); haptic('success'); if(t.day===7) try{ confettiBurst(70); }catch(e){}
+}
+function grOpen(){
+  if(!S) return; const t=grToday(); const prem=isPremium(); const c=grChest(t.day);
+  const box=i=>{ const d=i+1; const st=d<t.day||(t.claimed&&d===t.day)?'done':d===t.day?'now':''; return `<div class="gr-d ${st} ${d===7?'big':''}"><small>${`${d}. gün`}</small><span>${st==='done'?'✓':d===7?v11g('trophy','#f6c62b',26):GR_DAYS[i].yp?'YP':GR_DAYS[i].kit?v11g('shirt','#9fc3ff',22):'₺'}</span><b>${esc(grLabel(d))}</b></div>`; };
+  const chest=prem?`<div class="gr-chest on">${v11g('crown','#f6c62b',28)}<div><b>${'Premium sandığı'}</b><small>${t.claimed?'Bugünkü sandığı açtın. Yarın yine gel.':`Bugün: +${moneyShort(c.m)}${c.yp?' · +1 YP':''} · seri koruması açık`}</small></div></div>`
+    :`<button class="gr-chest lock" id="grPrem" type="button">${v11g('lock','#f6c62b',24)}<div><b>${'Premium sandığı kilitli'}</b><small>${`Premium ile her gün +${moneyShort(c.m)}, 3 günde bir +1 YP; bir gün kaçırsan da serin bozulmaz.`}</small></div><i>›</i></button>`;
+  openModal(head('Her gün gel','Günlük ödül',`<button class="btn sm" id="grX">${'Kapat'}</button>`)+`<div class="sh-body gr">
+    <div class="gr-g">${GR_DAYS.map((_,i)=>box(i)).join('')}</div>
+    ${t.claimed?`<p class="gr-next">${`Yarın ${t.day%7+1}. günün ödülü seni bekliyor: ${grLabel(t.day%7+1)}`}</p>`:`<div class="gr-now"><small>${`Bugün · ${t.day}. gün`}</small><b>${esc(grLabel(t.day))}</b></div>
+    <div class="row gr-btns"><button class="btn primary lg" id="grTake">${'Ödülü al'}</button>${!prem&&adsOn()?`<button class="btn lg v11-ad" id="grAd"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${V11G.ad}</svg><span>${'Reklamla 2 katı'}</span></button>`:''}</div>`}
+    ${chest}<p class="muted gr-ft">${'Bir gün kaçırırsan seri 1. güne döner. 7. gün büyük ödül.'}</p></div>`,true);
+  $('#grX').onclick=()=>{ modalX(); render(); };
+  const tk=$('#grTake'); if(tk) tk.onclick=()=>{ grClaim(1); grOpen(); };
+  const ad=$('#grAd'); if(ad) ad.onclick=()=>rewarded('giris2x',()=>{ grClaim(2); toast('Ödülün 2 katına çıktı!'); grOpen(); });
+  const pp=$('#grPrem'); if(pp) pp.onclick=()=>{ modalX(); openPaywall('sandik'); };
+}
+let GR_ASKED=false;
+function grAuto(){ try{ if(GR_ASKED||!S||TAB!=='merkez'||S.totals.matches<1||FIRST_W||PENDING_OFFER) return; if(grToday().claimed) return;
+  const ov=$('#overlay'); if(ov&&!ov.hidden) return; GR_ASKED=true;
+  setTimeout(()=>{ const m=$('#modal'); if(!m||!m.hidden||TAB!=='merkez'||!S) { GR_ASKED=false; return; } grOpen(); },900); }catch(e){} }
+
+// ---------- rakip hakem ----------
+function rivalPick(){ try{ const v=V18(); if(!S.refs||!S.refs.list||!S.refs.list.length) return null;
+  if(v.rival&&v.rivalS===S.season&&S.refs.list.some(r=>r.name===v.rival)) return v.rival;
+  const rk=refRanking(); const i=rk.findIndex(r=>r.me); const c=(i>0?rk[i-1]:null)||rk[i+1]||rk.find(r=>!r.me); if(!c) return null;
+  v.rival=c.name; v.rivalS=S.season; v.rAhead=null; return v.rival; }catch(e){ return null; } }
+function rivalInfo(){ const n=rivalPick(); if(!n) return null; const rk=refRanking(); const ri=rk.findIndex(r=>r.name===n&&!r.me), mi=rk.findIndex(r=>r.me); if(ri<0) return null;
+  return {name:n,avg:rk[ri].avg,my:rk[mi].avg,pos:ri+1,myPos:mi+1,n:rk[ri].n,myN:rk[mi].n,ahead:mi<ri,total:rk.length}; }
+function rivalCheck(){ try{ const R=rivalInfo(); if(!R||!R.myN) return; const v=V18(); const a=R.ahead;
+  if(v.rAhead===false&&a){ toast(`Rakibin ${R.name}'ı klasmanda geçtin!`); haptic('success'); }
+  else if(v.rAhead===true&&!a){ toast(`${R.name} klasmanda seni geçti. Sıradaki maçta karşılık ver!`); }
+  v.rAhead=a; }catch(e){} }
+const TROPHY={altin:['Altın Düdük','#f6c62b'],gumus:['Gümüş Düdük','#c9d3e3'],bronz:['Bronz Düdük','#d08a4f'],cikis:['Yılın Çıkışı','#3ddc84'],rakip:['Rakibini geçti','#4fb0ff']};
+function rivalOpen(){
+  const R=rivalInfo(); const v=V18();
+  const row=(nm,av,pos,me)=>`<div class="rv-p ${me?'me':''}"><span class="num">${pos}.</span><b>${esc(nm)}</b><span class="num">${av?f1(av):'—'}</span></div>`;
+  const tr=v.tr.slice().reverse();
+  openModal(head('Klasman','Rakip hakem',`<button class="btn sm" id="rvX">${'Kapat'}</button>`)+`<div class="sh-body rv">
+    ${R?`<p class="muted">${`Bu sezonun rakibi ${R.name}. Sezon sonunda ortalamada onu geçersen +1 YP ve para ödülü kazanırsın.`}</p>
+      <div class="rv-vs">${R.ahead?row(S.name,R.my,R.myPos,true)+row(R.name,R.avg,R.pos):row(R.name,R.avg,R.pos)+row(S.name,R.my,R.myPos,true)}</div>
+      <p class="rv-st ${R.ahead?'ok':'bad'}">${R.ahead?'Şu an öndesin. Farkı koru!':R.myN?`Arayı kapatmak için ${R.avg&&R.my?f1(Math.max(.1,R.avg-R.my+.05)):'—'} puan daha yüksek ortalama lazım.`:'İlk lig maçından sonra kıyaslama başlar.'}</p>`:`<p class="muted">${'Lig klasmanı oluşunca rakibin belli olacak.'}</p>`}
+    <h3>${'Sezon sonu ödülleri'}</h3>
+    <div class="rv-aw">${['altin','gumus','bronz','cikis','rakip'].map(k=>`<div style="--c:${TROPHY[k][1]}">${v11g('trophy',TROPHY[k][1],22)}<b>${TROPHY[k][0]}</b><small>${{altin:'Klasman 1.si · +3 YP',gumus:'Klasman 2.si · +2 YP',bronz:'Klasman 3.sü · +1 YP',cikis:'Terfi eden hakem · +1 YP',rakip:'Rakibini geç · +1 YP'}[k]}</small></div>`).join('')}</div>
+    <h3>${'Kupa dolabın'}</h3>
+    ${tr.length?`<div class="rv-cab">${tr.map(x=>`<span style="--c:${TROPHY[x.id][1]}">${v11g('trophy',TROPHY[x.id][1],18)}<b>${TROPHY[x.id][0]}</b><small>${esc(seasonLabel(x.s))}</small></span>`).join('')}</div>`:`<p class="muted">${'Henüz kupan yok. Sezon sonunda ilk kupanı kazan!'}</p>`}
+    <p class="muted" style="font-size:12.5px">${'Ödüller lig maçlarındaki gözlemci notu ortalamasına göre verilir; en az 8 lig maçı gerekir.'}</p></div>`,true);
+  $('#rvX').onclick=()=>{ modalX(); render(); };
+}
+(function(){ const _se=seasonEnd; seasonEnd=function(){ let pre=null; try{ pre={tier:S.tier,R:rivalInfo(),rk:refRanking(),n:S.stats.dom.length}; }catch(e){}
+  const out=_se.apply(this,arguments);
+  try{ if(pre&&S.summary&&pre.n>=8){ const v=V18(); const L=S.summary.lines; const pos=pre.rk.findIndex(r=>r.me)+1;
+    const give=(id,yp,m,txt)=>{ v.tr.push({s:S.season,id}); const a=v18m(m); S.money+=a; tx(TROPHY[id][0],a,'odul'); spGive(yp,TROPHY[id][0]); L.push(['up',`${txt} +${yp} YP, +${moneyShort(a)}`]); };
+    if(pos===1) give('altin',3,60000,'Altın Düdük ödülü senin! Ligin en yüksek ortalaması.');
+    else if(pos===2) give('gumus',2,35000,'Gümüş Düdük: ligin en iyi ikinci hakemisin.');
+    else if(pos===3) give('bronz',1,20000,'Bronz Düdük: ligin en iyi üçüncü hakemisin.');
+    if(S.tier>pre.tier) give('cikis',1,20000,'Yılın Çıkışı ödülü: terfi eden hakemler arasında öne çıktın.');
+    if(pre.R&&pre.R.ahead) give('rakip',1,15000,`Rakibin ${pre.R.name}'ı sezonu önde bitirerek geçtin.`);
+    else if(pre.R) L.push(['same',`Rakibin ${pre.R.name} sezonu önde bitirdi. Yeni sezonda rövanş!`]);
+    v.rival=null; save(); } }catch(e){}
+  return out; }; })();
+
+// ---------- avantaj kuralı: zamanlama ----------
+(function(){ const _oe=openEvent; openEvent=function(ev){ try{ if(ev&&ev.kind==='quick'&&M&&!M.auto&&!M.fx.role&&!M.advDone&&M.min>=8&&chance(.5)){ M.advDone=true; return runAdvantage(ev); } }catch(e){} return _oe.apply(this,arguments); }; })();
+function runAdvantage(ev){
+  const c=ctxFor(M,ev.side); const good=chance(.55); M.inline=true; let ph=0, recalled=false, redAt=0, t0=0, raf=0;
+  const text=`${pl(c.dp)}, ${pl(c.ap)}'a arkadan faul yaptı ama top ${c.A.name} oyuncusunda kaldı, atak sürüyor.`;
+  const law='Kural 5: Faule uğrayan takım için avantaj sürüyorsa hakem oyunu devam ettirir; avantaj birkaç saniye içinde gerçekleşmezse ilk faulü cezalandırır.';
+  const done=(v,your,correct,msg)=>{ cancelAnimationFrame(raf); stopTimer(); whistle(); const ok=v==='dogru';
+    M.log.push({cat:'quick',title:'Avantaj kuralı',min:M.minLabel(),text,your,correct,v,explain:law}); S.totals.decisions++; if(ok) S.totals.correct++; M.temp=clamp(M.temp+(ok?-2:5),0,100);
+    try{ const V=V18(); V.adv=(V.adv||0)+(ok?1:0); }catch(e){}
+    showPrompt(`<div class="pr-head"><span class="pr-tag ${ok?'ok':'bad'}">${ok?'Doğru karar':'Hatalı karar'}</span></div><p class="pr-q">${esc(msg)}</p>`);
+    setTimeout(()=>{ hidePrompt(); if(M) M.inline=false; },S.settings.feedback?3400:1400); };
+  showPrompt(`<div class="pr-head"><span class="pr-tag">${M.minLabel()} · ${'Avantaj mı?'}</span><span class="num" id="ptLab"></span></div><p class="pr-q">${esc(text)}</p><div class="pr-opts row"><button class="dopt" data-av="av">${'Avantaj ver, oyun sürsün'}</button><button class="dopt" data-av="du">${'Düdük çal, faul'}</button></div><div class="timer" id="ptmr"><i></i></div>`);
+  const second=()=>{ ph=1; t0=performance.now(); redAt=good?99999:1100+Math.random()*700; const END=3200;
+    showPrompt(`<div class="pr-head"><span class="pr-tag">${'Avantaj sürüyor'}</span></div><p class="pr-q" id="avMsg">${'Atak gelişiyor… Avantaj gerçekleşmezse faulü geri çağır.'}</p><div class="av-bar"><i id="avNeedle"></i><span id="avZone"></span></div><div class="pr-opts row"><button class="dopt danger" id="avBack">${'Geri çağır: faul!'}</button></div>`);
+    const tick=()=>{ const t=performance.now()-t0; const nd=$('#avNeedle'); if(nd) nd.style.left=Math.min(100,t/END*100)+'%';
+      if(t>=redAt&&!document.querySelector('.av-bar.red')){ const b=document.querySelector('.av-bar'); if(b) b.classList.add('red'); const m=$('#avMsg'); if(m) m.textContent='Top kaybedildi! Avantaj gerçekleşmedi.'; haptic&&haptic('error'); }
+      if(t>=END){ if(good) done('dogru','Avantaj verdin, oyun sürdü','Avantaj',"Avantaj gerçekleşti, atak devam etti. Faul yapan oyuncu ilk duruşta uyarılabilir."); else done('hata','Avantaj verdin, geri çağırmadın','Avantaj, sonra faulü geri çağırmak','Avantaj gerçekleşmedi; birkaç saniye içinde faulü geri çağırıp serbest vuruş vermeliydin.'); return; }
+      raf=requestAnimationFrame(tick); };
+    raf=requestAnimationFrame(tick);
+    $('#avBack').onclick=()=>{ const t=performance.now()-t0; if(t>=redAt) done('dogru','Avantaj verip zamanında geri çağırdın','Avantaj, sonra faulü geri çağırmak','Mükemmel zamanlama: avantaj gerçekleşmeyince faulü geri çağırdın, serbest vuruş.');
+      else done('hata','Avantajı erken geri çağırdın','Avantaj',"Atak hâlâ avantajlıydı; erken düdük faule uğrayan takımın gol şansını öldürdü."); };
+  };
+  document.querySelectorAll('#prompt [data-av]').forEach(b=>b.onclick=()=>{ stopTimer(); if(b.dataset.av==='av'){ whistle(); second(); } else { if(good) done('hata','Hemen düdük çaldın','Avantaj','Top faule uğrayan takımdaydı ve atak avantajlıydı; düdük onları cezalandırdı.'); else done('dogru','Hemen düdük çaldın','Düdük (avantaj yoktu)','Doğru: atak sürecek gibi değildi, faulü hemen vermek en iyisiydi.'); } });
+  startTimer(Math.max(5,Math.round(decisionTime()*.4)),()=>{ if(ph===0) done('hata','Karar vermedin','Avantaj ya da düdük','Kararsız kaldın; oyuncular ne olduğunu anlamadı.'); },'ptmr','ptLab');
+}
+
+// ---------- maç analizi (rapor sekmesi) ----------
+function v18Analysis(r){
+  const L=r.log||[]; const okv=d=>['dogru','kabul','durdu','var'].includes(d.v); const by={};
+  L.forEach(d=>{ const k=d.cat==='major'?(d.type||'diger'):d.title; const nm=String(d.title||'').replace(/^VAR · /,''); const o=by[k]||(by[k]={n:0,ok:0,nm,law:d.law}); o.n++; if(okv(d)) o.ok++; });
+  const acc=L.length?Math.round(L.filter(okv).length/L.length*100):0;
+  const prev=(S.history||[]).slice(1,11).map(h=>h.rating); const pa=prev.length?avg(prev):null; const diff=pa?r.rating-pa:0;
+  const pro=isPremium();
+  const free=`<div class="an-top"><div><small>${'Karar doğruluğu'}</small><b class="num">%${acc}</b></div><div><small>${'Not'}</small><b class="num">${f1(r.rating)}</b></div><div><small>${'Son 10 maç ort.'}</small><b class="num">${pa?f1(pa):'—'}</b>${pa?`<em class="${diff>=0?'up':'dn'}">${diff>=0?'+':''}${f1(diff)}</em>`:''}</div></div>`;
+  const rows=Object.values(by).sort((a,b)=>(a.ok/a.n)-(b.ok/b.n));
+  const weak=rows.filter(o=>o.ok<o.n);
+  const tl=L.map(d=>`<i class="${okv(d)?'ok':'bad'}" style="left:${clamp(minNum(d.min)/96*100,1,99)}%" title="${esc(d.min+' '+d.title)}"></i>`).join('');
+  const full=`<h4>${'Pozisyon türüne göre'}</h4><div class="an-t">${rows.map(o=>`<div><span>${esc(o.nm)}</span><i><u style="width:${Math.round(o.ok/o.n*100)}%"></u></i><b class="num">${o.ok}/${o.n}</b></div>`).join('')||'<p class="muted">Bu maçta karar anı olmadı.</p>'}</div>
+    <h4>${'Zaman çizelgesi'}</h4><div class="an-tl">${tl}<span>0'</span><span>45'</span><span>90'</span></div>
+    <h4>${'Çalışman gerekenler'}</h4>${weak.length?`<ul class="an-w">${weak.map(o=>`<li><b>${esc(o.nm)}</b>${o.law?`<small>${esc(o.law)}</small>`:''}</li>`).join('')}</ul>`:`<p class="muted">${'Hata yok. Kusursuz bir maç!'}</p>`}
+    <div class="an-top sm"><div><small>${'Pozisyon alma'}</small><b class="num">${r.posTotal?Math.round(r.posGood/r.posTotal*100)+'%':'—'}</b></div><div><small>${'En yüksek ısı'}</small><b class="num">${r.tempMax||0}</b></div><div><small>${'Kart'}</small><b class="num">${(r.cards||[]).length}</b></div></div>`;
+  return `<div class="an">${free}${pro?full:`<div class="an-lock"><div class="an-blur" aria-hidden="true">${full}</div><button class="an-cta" id="anPro" type="button">${v11g('crown','#f6c62b',26)}<b>${'Detaylı analiz Premium’a dahil'}</b><small>${'Pozisyon türüne göre döküm, zaman çizelgesi ve çalışman gereken kural maddeleri.'}</small><span class="btn primary">${'Premium’a bak'}</span></button></div>`}</div>`;
+}
+(function(){ const _r=reportUI; reportUI=function(r){ const out=_r.apply(this,arguments); try{ const tabs=document.querySelector('#overlay .rtabs'); if(tabs&&!tabs.querySelector('[data-rt="analiz"]')){
+    tabs.insertAdjacentHTML('beforeend',`<button data-rt="analiz">${'Analiz'}${isPremium()?'':` <span class="an-pr">${v11g('crown','#f6c62b',12)}</span>`}</button>`);
+    const b=tabs.querySelector('[data-rt="analiz"]'); b.onclick=()=>{ REP_TAB='analiz'; tabs.querySelectorAll('[data-rt]').forEach(x=>x.classList.toggle('on',x===b)); const el=$('#rtab'); el.innerHTML=v18Analysis(r); const p=$('#anPro'); if(p) p.onclick=()=>openPaywall('analiz'); }; } }catch(e){} return out; }; })();
+
+// ---------- tekrar hakkı: ücretsiz maç başına 3, reklamla +3, Premium sınırsız ----------
+const V18RP={id:null,n:0,x:0};
+(function(){ const _rm=replayModal; replayModal=function(d){ try{ if(!isPremium()&&!hourActive()&&adsOn()&&MONET){ const r=S&&S.lastReport; const id=r&&r.fx&&r.fx.id;
+    if(V18RP.id!==id){ V18RP.id=id; V18RP.n=0; V18RP.x=0; }
+    if(V18RP.n>=3+V18RP.x) return v18RpLimit(d);
+    V18RP.n++; const left=3+V18RP.x-V18RP.n; const out=_rm.apply(this,arguments); if(left<=1) setTimeout(()=>toast(left?'Bu maç için 1 ücretsiz tekrar hakkın kaldı':'Bu maçın ücretsiz tekrar hakları bitti'),400); return out; } }catch(e){}
+  return _rm.apply(this,arguments); }; })();
+function v18RpLimit(d){
+  openModal(head('Tekrar','Tekrar hakların bitti',`<button class="btn sm" id="rlX">${'Kapat'}</button>`)+`<div class="sh-body rl"><p>${'Ücretsiz oyuncular her maçta 3 pozisyonu tekrar izleyebilir.'}</p>
+    <div class="dopts"><button class="dopt v11-ad" id="rlAd"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${V11G.ad}</svg> ${'Kısa reklam izle, +3 tekrar'}</button><button class="dopt" id="rlPw">${v11g('crown','#f6c62b',16)} ${'Premium: sınırsız tekrar ve süper ağır çekim'}</button></div></div>`,true);
+  $('#rlX').onclick=()=>modalX();
+  $('#rlAd').onclick=()=>rewarded('tekrar3',()=>{ V18RP.x+=3; modalX(); replayModal(d); });
+  $('#rlPw').onclick=()=>{ modalX(); openPaywall('studyo'); };
+}
+
+// ---------- Premium: +%25 yetenek puanı ----------
+(function(){ const _g=spGive; spGive=function(n,why){ _g.apply(this,arguments); try{ if(n>0&&isPremium()){ const v=v12S(); v.spFr=(v.spFr||0)+n*.25; if(v.spFr>=1){ const k=Math.floor(v.spFr); v.spFr-=k; v.sp+=k; v.spTot=(v.spTot||0)+k; setTimeout(()=>toast(`Premium bonusu: +${k} YP`),900); } } }catch(e){} }; })();
+
+// ---------- satış anları: derbi ve zor maç ----------
+let V18_SKIP_AD=false;
+(function(){ const _a=afterReport; afterReport=function(){ try{ const rp=S&&S.lastReport; V18_SKIP_AD=false; if(rp&&!rp.auto&&!isPremium()&&!hasAll()){
+    if(rp.fx&&rp.fx.derby&&rp.rating>=8){ if(!OFF.ms.includes('derbiK')){ milestoneOffer('derbiK'); V18_SKIP_AD=true; } }
+    else if(rp.rating<7.3&&S.totals.matches>=4){ const k='refmania_kurtar'; const last=+lsGet(k)||0; if(Date.now()-last>5*DAY1&&!PENDING_OFFER){ lsSet(k,String(Date.now())); PENDING_OFFER='kurtar'; V18_SKIP_AD=true; } } } }catch(e){}
+  try{ rivalCheck(); }catch(e){}
+  return _a.apply(this,arguments); }; })();
+(function(){ const _v=v11AfterReport; v11AfterReport=function(){ if(V18_SKIP_AD){ V18_SKIP_AD=false; MATCH_N++; return; } return _v.apply(this,arguments); }; })();
+
+// ---------- kurul: video analiziyle savunma ----------
+(function(){ const _h=resolveHearing; resolveHearing=function(choice){ if(choice!=='video') return _h.apply(this,arguments);
+  if(!isPremium()){ openPaywall('kurulpro'); return; } const h=S.kurul.hearing; if(!h) return; let msg;
+  if(h.wrong){ S.kurul.trust=clamp(S.kurul.trust+1,0,100); msg='Kare kare analiz sundun. Kurul hatayı kabul etti ama pozisyonun zorluğunu anlayışla karşıladı; ceza verilmedi.'; kurulDecision(`${S.name}, ${h.match} maçındaki kararıyla ilgili detaylı video analizi sundu. Yaptırım uygulanmadı.`,'info'); }
+  else { S.kurul.trust=clamp(S.kurul.trust+9,0,100); S.rep=clamp(S.rep+2,0,100); msg='Video analizin kurulu ikna etti; kararın hakem seminerinde örnek pozisyon olarak gösterilecek.'; kurulDecision(`${h.match} maçındaki ${h.min} kararı örnek doğru karar olarak seminere alındı.`,'ok'); }
+  S.kurul.hearing=null; mail(kurulName(),'Toplantı sonucu',msg,'fed'); toast(msg); save(); render(); }; })();
+function v18HearInject(){ try{ const sv=document.querySelector('[data-hear="savun"]'); if(!sv||document.querySelector('[data-hear="video"]')) return;
+  sv.insertAdjacentHTML('afterend',`<button class="dopt v18-vid" data-hear="video">${v11g('crown','#f6c62b',16)} ${'Video analiziyle savun'} <small>${isPremium()?'Premium':'Premium’a dahil'}</small></button>`);
+  document.querySelector('[data-hear="video"]').onclick=()=>resolveHearing('video'); }catch(e){} }
+
+// ---------- Onur Listesi ve miras ----------
+const HOF_KEY='refmania_onur', MIRAS_KEY='refmania_miras';
+(function(){ const _e=endedHTML; endedHTML=function(){ let add=''; try{ if(!S.banned){ const v=V18();
+    if(!v.hof){ v.hof=1; const all=S.stats.all||[]; const rec={n:S.name,m:S.totals.matches,a:all.length?Math.round(avg(all)*100)/100:null,r:rankText(),s:(S.seasons||[]).length,t:(v.tr||[]).length,d:dayKey()};
+      const H=lsJ(HOF_KEY,{l:[]}); H.l=(H.l||[]).concat(rec).slice(-30); lsSet(HOF_KEY,JSON.stringify(H));
+      const yp=clamp(Math.floor(S.totals.matches/30),1,6)*(isPremium()?2:1), m=Math.min(600000,S.totals.matches*2500)*(isPremium()?2:1); lsSet(MIRAS_KEY,JSON.stringify({yp,m,from:S.name})); save(); }
+    const H=lsJ(HOF_KEY,{l:[]}); const L=(H.l||[]).slice().sort((a,b)=>(b.a||0)-(a.a||0)); const M0=lsJ(MIRAS_KEY,{});
+    add=`<section class="hof"><h3>${'Onur Listesi'}</h3><ol>${L.map(x=>`<li class="${x.n===S.name?'me':''}"><b>${esc(x.n)}</b><small>${esc(x.r)} · ${x.m} ${'maç'} · ${x.t} ${'kupa'}</small><span class="num">${x.a?f1(x.a):'—'}</span></li>`).join('')}</ol>
+      ${M0.yp?`<p class="hof-m">${`Miras: yeni kariyerin +${M0.yp} YP ve +${moneyShort(M0.m)} ile başlayacak.`}${isPremium()?'':` <small>${'Premium sahiplerinde miras 2 katı.'}</small>`}</p>`:''}</section>`; } }catch(e){}
+  const h=_e.apply(this,arguments); return add?h.replace('<div><button class="btn primary" id="bNewCareer">',add+'<div><button class="btn primary" id="bNewCareer">'):h; }; })();
+(function(){ const _n=newCareer; newCareer=function(){ const out=_n.apply(this,arguments); try{ const M0=lsJ(MIRAS_KEY,{}); if(M0.yp&&S){ lsSet(MIRAS_KEY,'{}'); S.money+=M0.m; tx('Miras: '+(M0.from||''),M0.m,'odul'); const v=v12S(); v.sp+=M0.yp; v.spTot=(v.spTot||0)+M0.yp; save(); setTimeout(()=>toast(`Miras bonusu: +${M0.yp} YP, +${moneyShort(M0.m)}`),2500); } }catch(e){} return out; }; })();
+
+// ---------- bildirimler: günlük ödül ve rakip ----------
+const V18_NIDS=[7104,7105];
+(function(){ const _s=rtSchedule; rtSchedule=function(force){ _s.apply(this,arguments); try{ const N=NV(); if(!N||!N.notify||!N.isNative||!S) return; if(S.settings.rem===false||S.settings.remAsked!=='yes') { N.notify.cancel(V18_NIDS); return; }
+  N.notify.perm(false).then(async ok=>{ if(!ok) return; await N.notify.cancel(V18_NIDS); const t=grToday(); const nd=t.claimed?(t.day%7)+1:t.day; const list=[];
+    const at=new Date(); at.setDate(at.getDate()+1); at.setHours(20,10+Math.floor(Math.random()*30),0,0);
+    list.push({id:7104,title:nd===7?'🏆 7. gün büyük ödülü hazır':`🎁 ${nd}. günün ödülü hazır`,body:nd===7?'Bugün gir, haftanın en büyük ödülünü al.':'Gir, ödülünü al; serini bozma.',at:at.getTime()});
+    const R=rivalInfo(); if(R&&R.myN){ list.push({id:7105,title:R.ahead?`${R.name} arayı kapatıyor`:`${R.name} klasmanda önünde`,body:R.ahead?'Rakibin bu hafta iki maç yönetti. Liderliğini koru!':'Bir iyi maçla onu geçebilirsin. Düdük sende.',at:rtAt(2,clamp(new Date().getHours(),11,21))}); }
+    N.notify.schedule(list); }); }catch(e){} }; })();
+
+// ---------- merkez: günlük ödül + rakip kartları ----------
+function v18Row(){
+  const t=grToday(); const R=rivalInfo();
+  return `<div class="t-modes v18row"><button class="md-b md-gr" id="md18g" type="button"><span class="md-ic">${v11g('gift','#ffd60a',26)}</span><span class="md-t"><b>${'Günlük ödül'}</b><small>${t.claimed?`Yarın: ${t.day%7+1}. gün`:`${t.day}. gün hazır`}</small></span>${t.claimed?'':`<span class="md-new">${'Al'}</span>`}</button>
+    <button class="md-b md-rv" id="md18r" type="button"><span class="md-ic">${v11g('trophy','#4fb0ff',24)}</span><span class="md-t"><b>${'Rakip hakem'}</b><small>${R?`${esc(R.name.split(' ').slice(-1)[0])} · ${R.ahead?'öndesin':'önünde'}`:'Kupa dolabı'}</small></span></button></div>`;
+}
+(function(){ const _r=render; render=function(){ const out=_r.apply(this,arguments); try{ if(S&&TAB==='merkez'&&S.phase!=='ended'){ const t=document.querySelector('.hub2 .tiles'); if(t&&!t.querySelector('.v18row')){ const anchor=t.querySelector('.md-prim')||t.querySelector('.t-modes'); if(anchor){ anchor.insertAdjacentHTML('beforebegin',v18Row()); $('#md18g').onclick=grOpen; $('#md18r').onclick=rivalOpen; } } grAuto(); }
+  if(S&&TAB==='kurul') v18HearInject(); }catch(e){} return out; }; })();
 </script>
