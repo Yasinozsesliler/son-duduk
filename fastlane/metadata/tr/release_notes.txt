@@ -1,1 +1,1 @@
-Yeni: Hakempedi! Oyunun içinde Vikipedi tarzı hakem ansiklopedisi: 17 Oyun Kuralı maddesi oynadıkça açılır, senin kendi hakem sayfan maçlarınla güncellenir, rakip hakemler, VAR, kurul ve Altın Düdük sayfaları. Ayrıca 7 günlük giriş ödülü, rakip hakem ve sezon ödülleri, avantaj kuralı ve maç analizi.
+Maçlar artık daha kısa ve akıcı: maç başına daha az ama daha önemli karar, daha hızlı oyun akışı ve ilk yarı uzatması otomatik. İlk maçın kısa bir başlangıç maçı. Hata düzeltmeleri.

@@ -4914,7 +4914,7 @@ function buildMatch(fx){
   m.minLabel=function(){ return this.phase==='pens'?'Pen.':(this.phase==='h1add'?'45+'+this.addMin:(this.phase==='h2add'||this.phase==='etb'||(this.phase==='ft'&&!this.et))?'90+'+this.addMin:this.min)+"'"; };
   m.stamina=clamp(55+S.attrs.kondisyon*.42+(S.energy-60)*.25,30,100);
   // incident schedule
-  const nMaj=easy()?ri(3,4):clamp(4+(lvl>=3?1:0)+(fx.imp>=4?1:0)+ri(0,1),4,7), nQ=easy()?2:ri(3,4);
+  const first=S&&S.totals&&S.totals.matches<1; const nMaj=first?2:easy()?ri(2,3):clamp(3+(lvl>=3?1:0)+(fx.imp>=4?1:0)+(chance(.3)?1:0),3,5), nQ=first?1:easy()?1:ri(1,2);
   const weights=[['penalti_temas',14],['elle_oynama',11],['hucum_elle_gol',5],['ofsayt_gol',13],['orta_saha_faul',20],['dogso',6],['dirsek',7],['top_disinda',4],['kaleci_engelleme',6],['gol_oncesi_faul',7],['geri_pas',lvl<=3?5:2],['yuksek_ayak',7],['korner_cekme',8],['kaleci_disari',4]];
   if(!fx.glt && lvl<=3) weights.push(['gol_cizgisi',6]);
   if(fx.role==='ar'){ weights.length=0; weights.push(['ofsayt_gol',10],['gol_cizgisi',3],['kaleci_disari',2]); }
@@ -4924,7 +4924,7 @@ function buildMatch(fx){
   for(let i=0;i<nMaj;i++){ let t; let g=0; do{ t=wpick(weights); }while((used[t]||0)>=2&&g++<20); used[t]=(used[t]||0)+1; m.schedule.push({min:minPick(),kind:'inc',type:t,side:chance(H.str/(H.str+A.str))?0:1}); }
   const qs=fx.role==='var'?[]:fx.role==='ar'?shuffle(QUICK.filter(q=>q.need==='ar')).slice(0,ri(2,3)):shuffle(QUICK.filter(q=>!q.need&&(!q.needBooked||ri(0,1)))).slice(0,nQ);
   qs.forEach(q=>m.schedule.push({min:minPick(),kind:'quick',q:q.id,side:chance(.5)?0:1}));
-  if(!fx.role&&fx.kind!=='acad'&&chance(.4)) m.schedule.push({min:minPick(),kind:'olay',o:pick(OLAY_IDS),side:ri(0,1)});
+  if(!fx.role&&fx.kind!=='acad'&&!first&&chance(.25)) m.schedule.push({min:minPick(),kind:'olay',o:pick(OLAY_IDS),side:ri(0,1)});
   m.schedule.sort((a,b)=>a.min-b.min);
   return m;
 }
@@ -4940,7 +4940,7 @@ function goal(side,p,note){
   M.temp=clamp(M.temp+3,0,100);
   if(!M.auto) haptic('medium');
   if(!M.auto){ const sc=$('#mScore'); if(sc){ sc.classList.remove('flash'); void sc.offsetWidth; sc.classList.add('flash'); } }
-  if(chance(.18)){ const q=QUICK.find(x=>x.id==='forma'); M.queue.push({kind:'quick',q:'forma',side,scorer:p}); }
+  if(chance(.08)){ const q=QUICK.find(x=>x.id==='forma'); M.queue.push({kind:'quick',q:'forma',side,scorer:p}); }
 }
 function giveCard(side,p,red,coach){
   const t=sideTeam(side);
@@ -4973,7 +4973,7 @@ function simulateMinute(){
   M.stamina=clamp(M.stamina-(.38-S.attrs.kondisyon/420),5,100);
   M.temp=clamp(M.temp+(M.fx.derby?.15:.05)-(S.attrs.iletisim/900),0,100);
   M.tempMax=Math.max(M.tempMax,M.temp); M.tempSum+=M.temp; M.tempN++;
-  if(M.temp>78 && M.min-M.mgmtAt>15 && chance(.12)){ M.mgmtAt=M.min; M.queue.push({kind:'mgmt',side:ri(0,1)}); }
+  if(M.temp>78 && M.min-M.mgmtAt>25 && chance(.06)){ M.mgmtAt=M.min; M.queue.push({kind:'mgmt',side:ri(0,1)}); }
 }
 function tick(){
   if(!M||M.modal||M.paused||M.done||((M.goalHold||M.cardHold||M.holdQ)&&!M.auto&&!M.skip)) return;
@@ -5255,7 +5255,7 @@ function runStoppage(half){
     feed(`Dördüncü hakem tabelayı kaldırdı: <b>+${n}</b> dakika.`,'dec');
     M.phase = half===1?'h1add':'h2add'; M.addMin=0;
   };
-  if(M.fx.role){ M.added[half]=rec; feed(`Dördüncü hakem tabelayı kaldırdı: <b>+${rec}</b> dakika.`,'dec'); M.phase=half===1?'h1add':'h2add'; M.addMin=0; return; }
+  if(M.fx.role||half===1){ M.added[half]=rec; feed(`Dördüncü hakem tabelayı kaldırdı: <b>+${rec}</b> dakika.`,'dec'); M.phase=half===1?'h1add':'h2add'; M.addMin=0; return; }
   if(M.auto){ resolve(chance(skillP())?rec:clamp(rec+pick([-2,-1,1,2]),1,12)); return; }
   M.modal=true; stoppageUI(half,rec,resolve);
 }
@@ -5269,7 +5269,7 @@ function runEtBreak(){
     M.phase='e1'; M.min=90; M.addMin=0; M.stamina=clamp(M.stamina-6,5,100);
     const W=[['penalti_temas',14],['orta_saha_faul',20],['dogso',8],['yuksek_ayak',8],['dirsek',6],['top_disinda',5],['korner_cekme',7],['elle_oynama',8]];
     if(chance(.8)) M.schedule.push({min:ri(93,118),kind:'inc',type:wpick(W),side:ri(0,1)});
-    if(chance(.6)){ const q=shuffle(QUICK.filter(q=>!q.need&&!q.needBooked))[0]; if(q) M.schedule.push({min:ri(94,117),kind:'quick',q:q.id,side:ri(0,1)}); }
+    if(chance(.35)){ const q=shuffle(QUICK.filter(q=>!q.need&&!q.needBooked))[0]; if(q) M.schedule.push({min:ri(94,117),kind:'quick',q:q.id,side:ri(0,1)}); }
     feed('Uzatmalar başladı.','sys'); if(!M.auto&&SC) sceneHalf(SC); whistle(); return ok?'dogru':'hata'; };
   if(M.auto){ resolve(chance(skillP())?'yazi':'ayni'); return; }
   M.modal=true; mgmtUI('Normal süre berabere bitti; 2×15 dakika uzatma oynanacak. Oyuncular sahada su içiyor, teknik direktörler talimat veriyor. Uzatmalara nasıl başlarsın?',opts,resolve,ex);
@@ -5366,7 +5366,7 @@ function skipVeil(on){ let v=document.querySelector('#skipVeil'); const cv=docum
   if(!on){ if(v) v.remove(); return; } if(!host) return;
   if(!v){ v=document.createElement('div'); v.id='skipVeil'; v.innerHTML=`<b>⏭</b><span>${'Pozisyona kadar hızlı geçiliyor'}</span><small class="num" id="skipMin"></small>`; host.appendChild(v); }
 }
-function setSpeed(x){ const sk=x===SKIP_SPD; if(M){ M.skip=sk; if(sk){ M.goalHold=M.cardHold=M.holdQ=false; if(SC){ SC.goal=null; SC.evQ=[]; } } } skipVeil(sk); S.settings.skipOn=sk; if(!sk) S.settings.speed=x; clearInterval(LOOP); LOOP=setInterval(tick, x===0?99999:sk?22:Math.round(620/x)); document.querySelectorAll('[data-speed]').forEach(b=>b.classList.toggle('on',+b.dataset.speed===x)); }
+function setSpeed(x){ const sk=x===SKIP_SPD; if(M){ M.skip=sk; if(sk){ M.goalHold=M.cardHold=M.holdQ=false; if(SC){ SC.goal=null; SC.evQ=[]; } } } skipVeil(sk); S.settings.skipOn=sk; if(!sk) S.settings.speed=x; clearInterval(LOOP); LOOP=setInterval(tick, x===0?99999:sk?22:Math.round(450/x)); document.querySelectorAll('[data-speed]').forEach(b=>b.classList.toggle('on',+b.dataset.speed===x)); }
 function finishMatch(){
   M.done=true; clearInterval(LOOP); if(!M.auto){ feed('Maç sona erdi. Son skor '+M.score[0]+'-'+M.score[1]+'.','sys'); whistle('end'); }
   const fx=M.fx; const rating=computeRating();
@@ -11677,7 +11677,7 @@ function rivalOpen(){
   return out; }; })();
 
 // ---------- avantaj kuralı: zamanlama ----------
-(function(){ const _oe=openEvent; openEvent=function(ev){ try{ if(ev&&ev.kind==='quick'&&M&&!M.auto&&!M.fx.role&&!M.advDone&&M.min>=8&&chance(.5)){ M.advDone=true; return runAdvantage(ev); } }catch(e){} return _oe.apply(this,arguments); }; })();
+(function(){ const _oe=openEvent; openEvent=function(ev){ try{ if(ev&&ev.kind==='quick'&&M&&!M.auto&&!M.fx.role&&!M.advDone&&M.min>=8&&S.totals.matches>=2&&chance(.5)){ M.advDone=true; return runAdvantage(ev); } }catch(e){} return _oe.apply(this,arguments); }; })();
 function runAdvantage(ev){
   const c=ctxFor(M,ev.side); const good=chance(.55); M.inline=true; let ph=0, recalled=false, redAt=0, t0=0, raf=0;
   const text=`${pl(c.dp)}, ${pl(c.ap)}'a arkadan faul yaptı ama top ${c.A.name} oyuncusunda kaldı, atak sürüyor.`;
