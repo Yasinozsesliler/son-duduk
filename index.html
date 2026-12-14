@@ -8156,7 +8156,7 @@ function goodOffer(reason){
 // En az 5 maç, 60 günde bir, yılda en fazla 3 (Apple da yılda 3 ile sınırlar).
 const REVIEW_KEY='refmania_puan';
 let RV=lsJ(REVIEW_KEY,{last:0,n:[]}), PENDING_REVIEW=false;
-function reviewMoment(){ try{ if(!S||S.totals.matches<3) return; const now=Date.now(); if(now-(RV.last||0)<60*DAY1) return; if((RV.n||[]).filter(t=>now-t<365*DAY1).length>=3) return; PENDING_REVIEW=true; }catch(e){} }
+function reviewMoment(){ try{ if(!S||S.totals.matches<3) return; const now=Date.now(); if(now-(RV.last||0)<30*DAY1) return; if((RV.n||[]).filter(t=>now-t<365*DAY1).length>=3) return; PENDING_REVIEW=true; }catch(e){} }
 function flushReview(){
   if(!PENDING_REVIEW||!S||TAB!=='merkez') return;
   PENDING_REVIEW=false; if(PENDING_OFFER) return;
@@ -11977,4 +11977,8 @@ setTimeout(()=>{ try{ TP(); T('app_open',{}); }catch(e){} },2500);
 (function(){ const prev=window.onRefmaniaUrl; const h=function(u){ try{ const m=String(u||'').toLowerCase(); const t=/altinduduk|rakip/.test(m)?'r':/hakempedi|wiki|refpedia/.test(m)?'w':null;
   if(t){ if(!S){ window.__pendingUrl=u; return; } setTimeout(()=>{ if(FIRST_W||document.querySelector('.tunnel')){ window.__pendingUrl=u; return; } const md=$('#modal'); if(md&&!md.hidden){ md.hidden=true; md.innerHTML=''; } TAB='merkez'; render(); if(t==='r') rivalOpen(); else hpOpen('home'); },400); return; } }catch(e){}
   return prev&&prev(u); }; window.onRefmaniaUrl=h; try{ rtUrl=h; }catch(e){} })();
+
+// V21: puan isteme anları — iyi geçen normal maç (8.3+), terfi, sezon ödülü; Apple yılda en fazla 3 kez gösterir
+(function(){ const _a=afterReport; afterReport=function(){ try{ const r=S&&S.lastReport; if(r&&!r.auto&&(r.rating||0)>=8.3&&S.totals.matches>=3) reviewMoment(); }catch(e){} return _a.apply(this,arguments); }; })();
+(function(){ const _s=seasonEnd; seasonEnd=function(){ const t0=S&&S.tier; const r=_s.apply(this,arguments); try{ if(S&&(S.tier>t0||(S.v18&&S.v18.tr&&S.v18.tr.some(x=>x.s===S.season-1||x.s===S.season)))) reviewMoment(); }catch(e){} return r; }; })();
 </script>
