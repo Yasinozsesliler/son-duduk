@@ -1,4 +1,7 @@
 <title>Refmania</title>
+<script>/* V22: Android WebView + Mali/PowerVR GPU sürücülerinde backdrop-filter (bulanık arka plan) glCopyTexSubImage2D içinde çöküyordu (Play Vitals: Samsung A32, Redmi Note 9). Android'de bulanıklık kapatılır. */
+(function(){try{if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('noblur');}catch(e){}})();</script>
+<style>html.noblur *,html.noblur *::before,html.noblur *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}</style>
 <meta name="claude:viewport-fit-sides" content="cover">
 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

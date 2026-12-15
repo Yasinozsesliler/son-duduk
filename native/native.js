@@ -129,7 +129,9 @@ const rcSync = () => (rcReady ? rcQuick(Purchases.syncPurchases()) : undefined);
 
 /* ---------- Uygulama içi satın alma (iOS: StoreKit 2, Android: Google Play Billing) ---------- */
 const INAPP = PURCHASE_TYPE.INAPP;
-const okTx = (t) => t && !t.revocationDate;
+/* Android: purchaseState "1" = ödendi, "0" = ödeme bekliyor (ör. operatör/havale) */
+const okTx = (t) => t && !t.revocationDate && (t.purchaseState === undefined || t.purchaseState === null || String(t.purchaseState) === "1");
+const isPend = (t) => t && t.purchaseState !== undefined && t.purchaseState !== null && String(t.purchaseState) === "0";
 N.iapOn = isIOS || platform === "android";
 N.iap = {
   async products(ids) {
@@ -147,6 +149,7 @@ N.iap = {
     if (!N.iapOn) return "error";
     try {
       const t = await NativePurchases.purchaseProduct({ productIdentifier: id, productType: INAPP, quantity: 1 });
+      if (isPend(t)) return "pending";
       if (okTx(t)) { await rcRecord(id); return "ok"; }
       return "error:tx";
     } catch (e) {
