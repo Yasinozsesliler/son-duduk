@@ -52,8 +52,8 @@ if cmd=='submit':
         time.sleep(20)
     subs=call('GET','/reviewSubmissions',params={'filter[app]':aid,'filter[state]':'READY_FOR_REVIEW'}).get('data',[])
     sid=subs[0]['id'] if subs else call('POST','/reviewSubmissions',{'data':{'type':'reviewSubmissions','attributes':{'platform':'IOS'},'relationships':{'app':{'data':{'type':'apps','id':aid}}}}})['data']['id']
-    items=call('GET',f'/reviewSubmissions/{sid}/items').get('data',[])
-    if not items:
+    items=call('GET',f'/reviewSubmissions/{sid}/items',params={'include':'appStoreVersion'}).get('data',[])
+    if not any((i.get('relationships',{}).get('appStoreVersion',{}).get('data') or {}).get('id')==vid for i in items):
         r=call('POST','/reviewSubmissionItems',{'data':{'type':'reviewSubmissionItems','relationships':{'reviewSubmission':{'data':{'type':'reviewSubmissions','id':sid}},'appStoreVersion':{'data':{'type':'appStoreVersions','id':vid}}}}})
         print('item',json.dumps(r)[:1500])
     # hazır uygulama içi etkinlikleri aynı incelemeye ekle
