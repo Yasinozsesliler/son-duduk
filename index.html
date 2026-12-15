@@ -2846,6 +2846,7 @@ body.sg #modal.incfx #bConfirm:disabled{background:linear-gradient(180deg,#5a647
 .mu-r{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.08);padding-top:6px;font-size:12px}.mu-r b{color:#f6c62b}
 /* ödeme ekranı ekleri */
 .pw-xs{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.pw-allpk{display:block;margin:14px auto 4px;font-size:14px}
 .pw-x2{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
 .pw-x2 div{display:flex;flex-direction:column;min-width:0}.pw-x2 small{color:var(--muted);font-size:12px}
 .pw-x2i{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06)}
@@ -8041,7 +8042,7 @@ function v11ReportExtras(r){
 // ---------- satın alma (StoreKit 2) ----------
 const PRICES={};
 const PRICE_FB={[SKU.prem]:'3,99 $',[SKU.tam]:'5,99 $',[SKU.deal]:'2,99 $',[SKU.up]:'2,99 $',[SKU.zaman]:'1,99 $'};
-const priceOf=id=>PRICES[id]||PRICE_FB[id];
+const priceOf=id=>PRICES[id]||((NV()&&NV().iapOn&&!iapDemo())?'…':PRICE_FB[id]); // V22: telefonda mağaza fiyatı gelmeden dolar yazılmaz
 const iapDemo=()=>!!window.SD_IAP_DEMO;
 let PRICES_LOADING=null;
 function loadPrices(){
@@ -11099,7 +11100,8 @@ function cmpTable(){ const R=[['Reklamsız maçlar',1,1],['Ödüller anında + 2
     const extras=[]; if(!hizOwned()) extras.push(xCard(SKU.hiz,'Kariyer Hızlandırıcı','+10 YP, +40 enerji, nitelikler +1,5, sezon kartı ×1,25',v11g('star','#ff7a59',22)));
     if(!varUnl()) extras.push(xCard(SKU.varoda,'VAR Odası Sınırsız','İstediğin kadar VAR vardiyası',v11g('vr','#4fb0ff',22)));
     if(!hasAll()) body.insertAdjacentHTML('beforeend',cmpTable());
-    if(extras.length){ const html=`<div class="pw-xs"><div class="eyebrow">Tek ürünler</div>${extras.join('')}</div>`; if(reason==='var'||reason==='hiz') body.insertAdjacentHTML('afterbegin',html); else body.insertAdjacentHTML('beforeend',html); }
+    if(extras.length&&(reason==='var'||reason==='hiz')){ const html=`<div class="pw-xs"><div class="eyebrow">Tek ürünler</div>${extras.join('')}</div>`; body.insertAdjacentHTML('afterbegin',html); }
+    else if(!hasAll()){ body.insertAdjacentHTML('beforeend',`<button class="linkbtn pw-allpk" type="button" id="pwAllPk">${'Diğer paketler'} →</button>`); const ap=body.querySelector('#pwAllPk'); if(ap) ap.onclick=()=>{ modalX(); packsShop(); }; }
     body.querySelectorAll('[data-xbuy]').forEach(b=>b.onclick=()=>buySku(b.dataset.xbuy));
   }catch(e){ console.warn(e); } }; })();
 // VAR odası düğmesi sınırsız paketi göstersin
@@ -11984,4 +11986,18 @@ setTimeout(()=>{ try{ TP(); T('app_open',{}); }catch(e){} },2500);
 // V21: puan isteme anları — iyi geçen normal maç (8.3+), terfi, sezon ödülü; Apple yılda en fazla 3 kez gösterir
 (function(){ const _a=afterReport; afterReport=function(){ try{ const r=S&&S.lastReport; if(r&&!r.auto&&(r.rating||0)>=8.3&&S.totals.matches>=3) reviewMoment(); }catch(e){} return _a.apply(this,arguments); }; })();
 (function(){ const _s=seasonEnd; seasonEnd=function(){ const t0=S&&S.tier; const r=_s.apply(this,arguments); try{ if(S&&(S.tier>t0||(S.v18&&S.v18.tr&&S.v18.tr.some(x=>x.s===S.season-1||x.s===S.season)))) reviewMoment(); }catch(e){} return r; }; })();
+
+// =========================================================
+//   V22: satış ekranı — teklifler 3. maçtan sonra; fiyat gelmeden satın alma yok; ödeme ekranında yalnızca Premium ve Tam Paket
+// =========================================================
+(function(){
+  const early=()=>!S||!S.totals||S.totals.matches<3;
+  const w=(name,fn)=>{ try{ const o=window[name]; if(typeof o!=='function') return; window[name]=fn(o); }catch(e){} };
+  // otomatik teklifler ilk 3 maçta çıkmaz; kilometre taşı/fırsat teklifleri 3. maçtan sonra merkeze dönünce gösterilir
+  w('openOffer',o=>function(reason,mode){ if(early()){ if(mode==='milestone'||mode==='force'||DEAL_KINDS.includes(reason)) PENDING_OFFER=PENDING_OFFER||reason; return false; } return o.apply(this,arguments); });
+  w('upsellDue',o=>function(){ return !early()&&o.apply(this,arguments); });
+  w('noteInterstitialShown',o=>function(){ if(!early()) return o.apply(this,arguments); const k=OFF.nudge; OFF.nudge=Date.now(); try{ return o.apply(this,arguments); } finally{ OFF.nudge=k; offSave(); } });
+  // mağaza fiyatı yüklenmediyse satın alma başlatılmaz (fiyatı görmeden ödeme sayfası açılmaz)
+  w('buySku',o=>async function(id){ const N=NV(); if(N&&N.iapOn&&!iapDemo()&&!PRICES[id]){ PRICES_TRY=0; PRICES_LOADING=null; loadPrices(); toast('Mağazaya bağlanılıyor, birkaç saniye sonra tekrar dene.'); try{ T('purchase_noprice',{sku:String(id||'')}); }catch(e){} return; } return o.apply(this,arguments); });
+})();
 </script>
