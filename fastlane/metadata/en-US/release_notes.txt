@@ -1,1 +1,1 @@
-Big update! Refpedia: a Wikipedia-style referee encyclopedia inside the game. 7-day login rewards, a rival referee every season and the Golden Whistle awards. The advantage rule, a match analysis tab and shorter, smoother matches. Pricing and purchase fixes, replay screen improvements and bug fixes.
+Simpler store screen: Premium and Full Pack on one screen, other packs in the Store. Prices now show in your local currency. Offers no longer interrupt your first matches. Bug fixes and performance improvements.

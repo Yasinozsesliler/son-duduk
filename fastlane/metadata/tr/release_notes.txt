@@ -1,1 +1,1 @@
-Büyük güncelleme! Hakempedi: oyunun içinde Vikipedi tarzı hakem ansiklopedisi. 7 günlük giriş ödülü, her sezon bir rakip hakem ve Altın Düdük ödülleri. Avantaj kuralı, maç analizi sekmesi ve daha kısa, akıcı maçlar. Fiyat ve satın alma düzeltmeleri, tekrar ekranı iyileştirmeleri ve hata düzeltmeleri.
+Mağaza ve paketler ekranı sadeleştirildi: Premium ve Tam Paket tek ekranda, diğer paketler Mağaza'da. Fiyatlar artık yerel para biriminle görünüyor. Teklifler ilk maçlarında araya girmiyor. Hata düzeltmeleri ve performans iyileştirmeleri.
