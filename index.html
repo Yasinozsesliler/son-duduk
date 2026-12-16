@@ -5635,7 +5635,10 @@ function r3Frame(left,up){ const u=up.clone().normalize(); const l=left.clone().
 const R3REST=(()=>{ let q=null; return ()=>{ if(!q){ const m=new THREE.Matrix4().makeBasis(new THREE.Vector3(1,0,0),new THREE.Vector3(0,0,1),new THREE.Vector3(0,-1,0)); q=new THREE.Quaternion().setFromRotationMatrix(m).invert(); } return q; }; })();
 const r3P=a=>new THREE.Vector3(a[0],a[1],a[2]);
 function r3Pose(H,a){
-  const J=a._J, B=H.B, sz=a.sz||1;
+  const B=H.B, sz=a.sz||1; let J=a._J;
+  // 2D çizimdeki öne eğilme bir "kaydırma" olduğu için gövde uzar (kayarak girişte boyun uzuyordu); 3D'de gövde boyunu sabitle
+  { const u=V3.sub(J.nk,J.hip), L=Math.hypot(u[0],u[1],u[2]), R0=.57*sz; if(L>1e-3&&Math.abs(L-R0)>.005){ const k=R0/L, d=[J.hip[0]+u[0]*k-J.nk[0],J.hip[1]+u[1]*k-J.nk[1],J.hip[2]+u[2]*k-J.nk[2]]; const Q={...J};
+      ['nk','hd','sL','sR','eL','eR','wL','wR','nL','nR','ch'].forEach(n=>{ if(J[n]) Q[n]=[J[n][0]+d[0],J[n][1]+d[1],J[n][2]+d[2]]; }); J=Q; } }
   for(const k in H.rest) B[k].quaternion.copy(H.rest[k]);
   H.wrap.scale.setScalar(sz); H.wrap.position.set(0,0,0); H.wrap.updateMatrixWorld(true);
   const hip=r3P(J.hip), hL=r3P(J.hL), hR=r3P(J.hR), nk=r3P(J.nk), hd=r3P(J.hd), sL=r3P(J.sL), sR=r3P(J.sR);
@@ -5906,9 +5909,9 @@ function matchBanner(kind,title,sub){
 // ---------- body poses & contact animation ----------
 // limb targets: {s: side (+left), f: forward, h: height} in metres, relative to the player's feet and facing
 const POSES={
- slide:{hipH:.3,lean:-.45,legR:{s:-.08,f:1.05,h:.12},legL:{s:.22,f:.05,h:.05},armL:{s:.45,f:-.35,h:.22},armR:{s:-.45,f:-.1,h:.45}},
- slideHigh:{hipH:.36,lean:-.5,legR:{s:-.08,f:1.05,h:.55},legL:{s:.12,f:.95,h:.45},armL:{s:.45,f:-.35,h:.3},armR:{s:-.45,f:-.3,h:.3}},
- slideArm:{hipH:.3,lean:-.45,legR:{s:-.08,f:1.0,h:.12},legL:{s:.22,f:.05,h:.05},armL:{s:.6,f:.05,h:.05},armR:{s:-.45,f:-.1,h:.45}},
+ slide:{hipH:.22,lean:-.45,legR:{s:-.08,f:1.05,h:.12},legL:{s:.22,f:.05,h:.05},armL:{s:.45,f:-.35,h:.22},armR:{s:-.45,f:-.1,h:.45}},
+ slideHigh:{hipH:.26,lean:-.5,legR:{s:-.08,f:1.05,h:.55},legL:{s:.12,f:.95,h:.45},armL:{s:.45,f:-.35,h:.3},armR:{s:-.45,f:-.3,h:.3}},
+ slideArm:{hipH:.22,lean:-.45,legR:{s:-.08,f:1.0,h:.12},legL:{s:.22,f:.05,h:.05},armL:{s:.6,f:.05,h:.05},armR:{s:-.45,f:-.1,h:.45}},
  tackle:{hipH:.8,lean:-.12,legR:{s:-.05,f:.85,h:.22},armL:{s:.48,f:-.2,h:1.05},armR:{s:-.45,f:.1,h:1.1}},
  tackleHigh:{hipH:.82,lean:-.2,legR:{s:-.05,f:.9,h:.58},armL:{s:.5,f:-.25,h:1.15},armR:{s:-.48,f:0,h:1.2}},
  trip:{hipH:.74,lean:.12,legR:{s:.18,f:.8,h:.12},armL:{s:.4,f:.2,h:.9},armR:{s:-.4,f:.1,h:.95}},
