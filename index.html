@@ -5513,35 +5513,37 @@ function r3Load(){
     const r=await fetch('3d/oyuncu.glb'); if(!r.ok) throw new Error('glb '+r.status); R3.glb=await r.arrayBuffer();
     const cv=document.createElement('canvas');
     const gl=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'high-performance'});
-    gl.setPixelRatio(1); gl.setClearColor(0x000000,0); gl.outputEncoding=THREE.sRGBEncoding;
+    gl.setPixelRatio(1); gl.setClearColor(0x000000,0); gl.outputEncoding=THREE.sRGBEncoding; gl.toneMapping=THREE.ACESFilmicToneMapping; gl.toneMappingExposure=1.18; gl.physicallyCorrectLights=false;
     R3.gl=gl; R3.scene=new THREE.Scene();
     cv.addEventListener('webglcontextlost',e=>{ e.preventDefault(); R3.lost=true; },false);
-    R3.scene.add(new THREE.HemisphereLight(0xe8eeff,0x2c4a2c,.85));
-    const dl=new THREE.DirectionalLight(0xffffff,.95); dl.position.set(-30,-40,60); R3.scene.add(dl);
-    const dl2=new THREE.DirectionalLight(0xbfd2ff,.35); dl2.position.set(40,60,30); R3.scene.add(dl2);
+    R3.scene.add(new THREE.HemisphereLight(0xdfe8ff,0x355f35,.72));
+    const dl=new THREE.DirectionalLight(0xfff4e6,1.15); dl.position.set(-30,-40,60); R3.scene.add(dl);   // ana projektör
+    const dl2=new THREE.DirectionalLight(0xbfd2ff,.45); dl2.position.set(40,60,35); R3.scene.add(dl2);    // karşı projektör
+    const dl3=new THREE.DirectionalLight(0xffffff,.25); dl3.position.set(60,-50,20); R3.scene.add(dl3);
     R3.cam=new THREE.PerspectiveCamera(30,1,.3,600); R3.cam.up.set(0,0,1);
     R3.loader=new THREE.GLTFLoader();
     for(let i=0;i<4;i++) R3.rigs.push(await r3Rig());   // ilk birkaçını önceden hazırla
     R3.ok=true;
   }catch(e){ R3.fail=true; console.warn('3D kapalı',e); } R3.busy=false; })();
 }
-function r3KitMat(C){
-  const m=new THREE.MeshStandardMaterial({roughness:.74,metalness:0,skinning:true});
+function r3KitMat(C,U){
+  const m=new THREE.MeshStandardMaterial({roughness:.8,metalness:0,skinning:true});
   m.onBeforeCompile=sh=>{
     ['Shirt','Shorts','Socks','Skin','Hair','Boots','Trim'].forEach(n=>sh.uniforms['c'+n]={value:C[n.toLowerCase()]});
+    sh.uniforms.tNum=U.tNum; sh.uniforms.uNum=U.uNum;
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vB;').replace('#include <begin_vertex>','#include <begin_vertex>\nvB=position;');
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vB;uniform vec3 cShirt,cShorts,cSocks,cSkin,cHair,cBoots,cTrim;').replace('#include <color_fragment>',`#include <color_fragment>
-    float y=vB.y,ax=abs(vB.x);vec3 c=cSkin;
-    if(y<0.085)c=cBoots;
-    else if(y<0.47)c=(y>0.43?cTrim:cSocks);
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vB;uniform vec3 cShirt,cShorts,cSocks,cSkin,cHair,cBoots,cTrim;uniform sampler2D tNum;uniform float uNum;float rg;').replace('#include <color_fragment>',`#include <color_fragment>
+    float y=vB.y,ax=abs(vB.x);vec3 c=cSkin;rg=0.0; // rg: 0 ten, 1 kumaş, 2 krampon, 3 saç
+    if(y<0.085){c=cBoots;rg=2.0;}
+    else if(y<0.47){c=(y>0.43?cTrim:cSocks);rg=1.0; c*=0.94+0.06*sin(vB.x*900.0+vB.z*900.0);}
     else if(y<0.70)c=cSkin;
-    else if(y<1.0&&ax<0.27)c=(y<0.74?cTrim*0.9:cShorts);
-    else if(y>1.47&&y<1.6&&ax<0.058+max(0.0,y-1.5)*0.6)c=cSkin;                // boyun
-    else if(y>1.45&&y<1.6&&ax<0.072+max(0.0,y-1.5)*0.6)c=cTrim;               // yuvarlak yaka bandı
-    else if(y<1.5&&ax<0.25)c=cShirt;
-    else if(y>1.22&&y<1.54&&ax<0.36)c=(ax>0.33?cTrim:cShirt);
-    else if(y>1.735)c=cHair;
-    // yüz: kaşlar, gözler, burun gölgesi, ağız (yalnız ön yüz)
+    else if(y<1.0&&ax<0.27){c=(y<0.74?cTrim*0.9:cShorts);rg=1.0;}
+    else if(y>1.47&&y<1.6&&ax<0.058+max(0.0,y-1.5)*0.6)c=cSkin;
+    else if(y>1.45&&y<1.6&&ax<0.072+max(0.0,y-1.5)*0.6){c=cTrim;rg=1.0;}
+    else if(y<1.5&&ax<0.25){c=cShirt;rg=1.0;}
+    else if(y>1.22&&y<1.54&&ax<0.36){c=(ax>0.33?cTrim:cShirt);rg=1.0;}
+    else if(y>1.735){c=cHair;rg=3.0;}
+    // yüz
     if(vB.z>0.11&&y>1.59&&y<1.735&&ax<0.07){
       vec2 e=vec2((ax-0.031)/0.0165,(y-1.699)/0.0085); float ed=dot(e,e);
       if(ed<1.0){ c=vec3(0.93,0.92,0.9); vec2 pu=vec2((ax-0.031)/0.0075,(y-1.6985)/0.0075); if(dot(pu,pu)<1.0)c=vec3(0.06,0.045,0.04); }
@@ -5549,17 +5551,37 @@ function r3KitMat(C){
       else if(y>1.615&&y<1.6255&&ax<0.021-abs(y-1.62)*0.9)c=cSkin*vec3(0.62,0.42,0.4);
       else if(y>1.636&&y<1.655&&ax<0.012)c=cSkin*0.86;
     }
-    diffuseColor.rgb=c;`);
+    // kumaş kıvrımları ve yumuşak gölgeler (koltuk altı, çene altı, kasık)
+    if(rg==1.0) c*=0.93+0.07*sin(vB.y*48.0+sin(vB.x*21.0)*2.0);
+    if(y>1.25&&y<1.42&&ax>0.15&&ax<0.24) c*=0.82;
+    if(y>1.52&&y<1.575&&vB.z>0.02&&ax<0.06) c*=0.84;
+    if(y>0.9&&y<1.0&&ax<0.06) c*=0.85;
+    if(rg==0.0) c*=vec3(1.03,0.99,0.97);
+    // sırt numarası
+    if(uNum>0.5&&vB.z<-0.01&&y>1.08&&y<1.4&&ax<0.13){ vec4 t=texture2D(tNum,vec2((0.13-vB.x)/0.26,(y-1.08)/0.32)); c=mix(c,t.rgb,t.a); }
+    diffuseColor.rgb=c;`).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+    roughnessFactor=rg==2.0?0.32:rg==1.0?0.86:rg==3.0?0.6:0.52;`).replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+    { float fr=pow(1.0-clamp(dot(normalize(vNormal),normalize(vViewPosition)),0.0,1.0),3.0); totalEmissiveRadiance+=diffuseColor.rgb*fr*0.35+vec3(0.55,0.62,0.75)*fr*0.12; }`);
   };
   return m;
 }
+// düz gölgeli (köşeli) modeli yumuşat: aynı konumdaki köşelerin normallerini ortala
+function r3Smooth(G){ const p=G.attributes.position, n=G.attributes.normal; if(!n) return; const acc={};
+  for(let i=0;i<p.count;i++){ const k=p.getX(i).toFixed(4)+','+p.getY(i).toFixed(4)+','+p.getZ(i).toFixed(4); const a=acc[k]||(acc[k]=[0,0,0]); a[0]+=n.getX(i); a[1]+=n.getY(i); a[2]+=n.getZ(i); }
+  for(let i=0;i<p.count;i++){ const a=acc[p.getX(i).toFixed(4)+','+p.getY(i).toFixed(4)+','+p.getZ(i).toFixed(4)]; const l=Math.hypot(a[0],a[1],a[2])||1; n.setXYZ(i,a[0]/l,a[1]/l,a[2]/l); } n.needsUpdate=true; }
+const R3NUM={};
+function r3NumTex(num,kit){ const nc=numInk(kit), key=num+'|'+nc.fill+'|'+nc.edge; if(R3NUM[key]) return R3NUM[key];
+  const cv=document.createElement('canvas'); cv.width=cv.height=128; const q=cv.getContext('2d'); q.font='800 96px Archivo,"Arial Narrow",sans-serif'; q.textAlign='center'; q.textBaseline='middle'; q.lineJoin='round';
+  q.save(); q.translate(64,66); q.scale(.82,1); q.lineWidth=8; q.strokeStyle=nc.edge; q.strokeText(String(num),0,0); q.fillStyle=nc.fill; q.fillText(String(num),0,0); q.restore();
+  const t=new THREE.CanvasTexture(cv); t.flipY=true; t.encoding=THREE.sRGBEncoding; t.anisotropy=4; R3NUM[key]=t; return t; }
 function r3Rig(){
   return new Promise((res,rej)=>R3.loader.parse(R3.glb.slice(0),'',g=>{
     const o=g.scene, wrap=new THREE.Group(); wrap.rotation.x=Math.PI/2; wrap.add(o);
     const C={shirt:new THREE.Color(),shorts:new THREE.Color(),socks:new THREE.Color(),skin:new THREE.Color(),hair:new THREE.Color(),boots:new THREE.Color(),trim:new THREE.Color()};
-    const B={}; o.traverse(m=>{ if(m.isSkinnedMesh){ m.material=r3KitMat(C); m.frustumCulled=false; } if(m.isBone) B[m.name.replace('mixamorig','')]=m; });
+    const U={tNum:{value:null},uNum:{value:0}};
+    const B={}; o.traverse(m=>{ if(m.isSkinnedMesh){ r3Smooth(m.geometry); m.material=r3KitMat(C,U); m.frustumCulled=false; } if(m.isBone) B[m.name.replace('mixamorig','')]=m; });
     const rest={}; for(const k in B) rest[k]=B[k].quaternion.clone();
-    const H={wrap,o,B,rest,C,key:''}; wrap.visible=false; R3.scene.add(wrap); res(H);
+    const H={wrap,o,B,rest,C,U,key:''}; wrap.visible=false; R3.scene.add(wrap); res(H);
   },rej));
 }
 const _v=[], _q=[];
@@ -5612,11 +5634,12 @@ function r3Pose(H,a){
   });
 }
 function r3Colors(H,a){
-  const k=a.kit||{}, C=H.C, key=(k.shirt||'')+(k.shorts||'')+(k.socks||'')+(a.skin||'')+(a.hair||'')+(a._boot||'')+(k.trim||'');
+  const k=a.kit||{}, C=H.C, key=(a.num==null?'':a.num)+(k.shirt||'')+(k.shorts||'')+(k.socks||'')+(a.skin||'')+(a.hair||'')+(a._boot||'')+(k.trim||'');
   if(H.key===key) return; H.key=key;
   C.shirt.set(k.shirt||'#888'); C.shorts.set(k.shorts||k.shirt||'#222'); C.socks.set(k.socks||k.shirt||'#222'); C.skin.set(a.skin||'#e0b08a'); C.hair.set(a.hair||'#1d1611'); C.boots.set(a._boot||'#16181c');
   const tr=k.trim||(lum(k.shirt||'#888')<.2?'#5d636d':shadeHex(k.shirt||'#888',.7)); C.trim.set(tr);
   ['shirt','shorts','socks','skin','hair','boots','trim'].forEach(n=>C[n].convertSRGBToLinear());
+  if(a.num!=null&&a.kit){ H.U.tNum.value=r3NumTex(a.num,a.kit); H.U.uNum.value=1; } else { H.U.uNum.value=0; }
 }
 // sahadaki tüm figürleri tek geçişte çiz, 2D tuvale bas
 function r3Draw(ctx,c,actors){
