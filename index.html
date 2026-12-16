@@ -5536,9 +5536,19 @@ function r3KitMat(C){
     else if(y<0.47)c=(y>0.43?cTrim:cSocks);
     else if(y<0.70)c=cSkin;
     else if(y<1.0&&ax<0.27)c=(y<0.74?cTrim*0.9:cShorts);
-    else if(y<1.47&&ax<0.25)c=(y>1.43?cTrim:cShirt);
-    else if(y>1.22&&y<1.56&&ax<0.36)c=(ax>0.33?cTrim:cShirt);
+    else if(y>1.47&&y<1.6&&ax<0.058+max(0.0,y-1.5)*0.6)c=cSkin;                // boyun
+    else if(y>1.45&&y<1.6&&ax<0.072+max(0.0,y-1.5)*0.6)c=cTrim;               // yuvarlak yaka bandı
+    else if(y<1.5&&ax<0.25)c=cShirt;
+    else if(y>1.22&&y<1.54&&ax<0.36)c=(ax>0.33?cTrim:cShirt);
     else if(y>1.735)c=cHair;
+    // yüz: kaşlar, gözler, burun gölgesi, ağız (yalnız ön yüz)
+    if(vB.z>0.11&&y>1.59&&y<1.735&&ax<0.07){
+      vec2 e=vec2((ax-0.031)/0.0165,(y-1.699)/0.0085); float ed=dot(e,e);
+      if(ed<1.0){ c=vec3(0.93,0.92,0.9); vec2 pu=vec2((ax-0.031)/0.0075,(y-1.6985)/0.0075); if(dot(pu,pu)<1.0)c=vec3(0.06,0.045,0.04); }
+      else if(y>1.709&&y<1.7185&&ax>0.012&&ax<0.052-(y-1.709)*1.2)c=cHair*0.75;
+      else if(y>1.615&&y<1.6255&&ax<0.021-abs(y-1.62)*0.9)c=cSkin*vec3(0.62,0.42,0.4);
+      else if(y>1.636&&y<1.655&&ax<0.012)c=cSkin*0.86;
+    }
     diffuseColor.rgb=c;`);
   };
   return m;
@@ -6246,6 +6256,7 @@ function drawFig(ctx,c,a,md){
   J.kL=ik(J.hL,J.fL,.45*sz,.45*sz,kb); J.kR=ik(J.hR,J.fR,.45*sz,.45*sz,kb); J.eL=ik(J.sL,J.wL,.3*sz,.27*sz,ebL); J.eR=ik(J.sR,J.wR,.3*sz,.27*sz,ebR);
   // hands continue the forearm line
   ['L','R'].forEach(k=>{ const e=J['e'+k], w=J['w'+k]; const d=V3.norm(V3.sub(w,e)); J['n'+k]=[w[0]+d[0]*.085*sz,w[1]+d[1]*.085*sz,w[2]+d[2]*.085*sz]; });
+  if(md==='pre'){ a._J=J; a._fx=fx; a._fy=fy; a._boot=a.bootCol||(a.num==null?((a.kit&&a.kit.boot)||'#16181c'):['#16181c','#f4f5f7','#ff6a2b','#22d1e6','#ff3d8b','#e8f53a','#3a6bff'][((a.num||0)*7+Math.round((a.sz||1)*100))%7]); } // 3D: eklemler kameraya çok yakın olsa da model çizilir
   const S2={}; for(const k in J){ const p=P(c,J[k]); if(!p) return; S2[k]=p; }
   const sc=c.F/S2.hip[2]; if(sc<1) return;
   // ---- volumetric render: lit capsules, elliptic-section torso, sphere head ----
@@ -6278,7 +6289,7 @@ function drawFig(ctx,c,a,md){
   if(a.flag){ const f0=P(c,at(1.95,.34,0)); if(f0){ ctx.fillStyle=a.flagUp?'#ffd84a':'#f2b81f'; ctx.fillRect(f0[0],f0[1]-(a.flagUp?.25*sc:0),.32*sc,.24*sc); } }
   if(a.label && sc>3){ const fs=11*c.dpr; ctx.font=`600 ${fs}px Archivo,sans-serif`; const w=ctx.measureText(a.label).width+fs*.9; const x=S2.hd[0]-w/2, y=S2.hd[1]-.25*sc-fs*1.9; ctx.fillStyle='rgba(8,13,20,.86)'; rrect(ctx,x,y,w,fs*1.55,fs*.4); ctx.fill(); ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(a.label,S2.hd[0],y+fs*.8); }
   };
-  if(md==='pre'){ a._J=J; a._boot=bootCol; a._fx=fx; a._fy=fy; return; }
+  if(md==='pre') return;
   if(md==='post'){ OVL(); return; }
   const boot=(s,dim)=>{ const A=J['f'+s], K=J['k'+s]; const sd=V3.norm(V3.sub(A,K)); // shin direction (knee -> ankle)
     const flat=clamp(1-Math.abs(sd[2])*1.15,0,1); // 0 when the shin is vertical, 1 when the leg is stretched out
