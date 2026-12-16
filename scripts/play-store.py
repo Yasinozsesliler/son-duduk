@@ -27,10 +27,10 @@ LOCALES = {
     'es-419': ('es-MX', 'es'),
 }
 SHORT = {  # en fazla 80 karakter
-    'tr': "Penaltı mı, değil mi? Düdük sende: VAR'lı futbol hakemi kariyer oyunu.",
-    'en': "Penalty or not? You hold the whistle in this football referee career game.",
-    'de': "Elfmeter oder nicht? Du hast die Pfeife: Fußball-Schiedsrichter-Karriere.",
-    'es': "¿Penalti o no? El silbato es tuyo: juego de carrera de árbitro de fútbol.",
+    'tr': "3D futbol hakemi ol! Penaltı mı, değil mi? Temas kamerası ve VAR'la karar ver.",
+    'en': "Be the 3D football referee! Penalty or not? Decide with the contact cam and VAR.",
+    'de': "Sei der 3D-Fußballschiri! Elfmeter oder nicht? Entscheide mit Kontakt-Cam & VAR.",
+    'es': "¡Sé el árbitro en 3D! ¿Penalti o no? Decide con la cámara de contacto y el VAR.",
 }
 # Marka adları Play kurallarına göre genel ifadeyle (Android'de de reklam var)
 FIX = [
@@ -76,6 +76,11 @@ def main():
         write(os.path.join(base, 'title.txt'), title)
         write(os.path.join(base, 'short_description.txt'), short)
         write(os.path.join(base, 'full_description.txt'), desc)
+        vc = os.environ.get('VERSION_CODE')
+        if vc:  # Play sürüm notu (en fazla 500 karakter), App Store notundan
+            rn = open(os.path.join(IOS, ios, 'release_notes.txt'), encoding='utf-8').read().strip()
+            assert len(rn) <= 500, (play, len(rn))
+            write(os.path.join(base, 'changelogs', f'{vc}.txt'), rn)
         img = os.path.join(base, 'images')
         png_rgb(icon, os.path.join(img, 'icon.png'), size=(512, 512))
         feat = os.path.join(FEAT, f'feature_{shot}.png')

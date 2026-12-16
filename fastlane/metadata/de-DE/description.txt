@@ -4,7 +4,14 @@ In Refmania leitest du das Spiel. Elfmeter oder nicht? Rot oder Gelb? Die Kurve 
 
 Du startest im Amateurfußball. Pfeifst du gut, bekommst du die großen Spiele, das FIFA-Abzeichen und vielleicht eines Tages ein WM-Finale. Pfeifst du schlecht, zitiert dich der Ausschuss vor, und im Fernsehen wird jede Szene zerlegt.
 
-Neu in diesem Update:
+Neu in diesem Update: Die Spieler sind jetzt in 3D!
+• Komplett neue 3D-Spieler: Gesichter, Rückennummern und ein realistischer Look im Flutlicht
+• Kontakt-Kamera: jede Berührung bodennah und in Zeitlupe
+• Realistische Stürze: Knie knicken ein, Spieler gehen zu Boden und halten sich das Bein. Foul oder Schwalbe? Du entscheidest
+• Klarere Zweikampf-Animationen: Grätsche, Beinstellen, Stoßen, Ellbogen
+• Ein neuer Spielball
+
+Außerdem:
 • Talentbaum: 20 Talente in Auge, Fitness, Autorität und Kommunikation
 • Zieh die Abseitslinie selbst, zentimetergenau
 • Pressekonferenzen und Mediendruck: jede Antwort hat ihren Preis

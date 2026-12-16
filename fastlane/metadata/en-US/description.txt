@@ -4,7 +4,14 @@ In Refmania you run the match. Penalty or not? Red or yellow? The crowd is screa
 
 You start in an amateur league. Referee well and you get the big games, the international badge, maybe one day a World Cup final. Referee badly and the committee calls you in while the TV pundits pick you apart.
 
-New in this update:
+New in this update: the players are now in 3D!
+• All-new 3D players: faces, shirt numbers and a realistic look under the floodlights
+• Contact camera: see the slightest touch low and in slow motion
+• Realistic falls: knees buckle, players hit the turf and clutch their leg. Foul or dive? You decide
+• Clearer challenge animations: slide tackles, trips, pushes and elbows
+• A new match ball
+
+Also:
 • Refpedia: a Wikipedia-style referee encyclopedia with 17 Laws articles and your own referee page
 • A rival referee every season, plus Golden, Silver and Bronze Whistle awards
 • The advantage rule: call play back in time if the attack breaks down

@@ -1,1 +1,1 @@
-football,offside,red,yellow,card,whistle,umpire,match,league,foul,career,rules,manager,linesman
+football,offside,red,yellow,card,whistle,umpire,match,league,penalty,career,rules,manager,dive

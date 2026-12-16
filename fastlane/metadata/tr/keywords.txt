@@ -1,1 +1,1 @@
-ofsayt,kart,düdük,maç,derbi,kariyer,kural,karar,taraftar,saha,gol,faul,kupa,menajer,pozisyon
+ofsayt,kart,düdük,maç,derbi,kariyer,kural,karar,taraftar,saha,gol,faul,kupa,menajer,pozisyon,oyun

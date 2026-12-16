@@ -4,7 +4,14 @@ Refmania'da maçı sen yönetiyorsun. Penaltı mı, değil mi? Kırmızı mı, s
 
 Amatör ligde başlıyorsun. İyi maç çıkarırsan büyük maçlara atanırsın, kokartı alırsın, bir gün Dünya Kupası finalini yönetirsin. Kötü maç çıkarırsan kurul seni çağırır, maç sonu programlarında adın konuşulur.
 
-Yeni güncellemede:
+Yeni güncellemede: oyuncular artık 3D!
+• Tamamen yeni 3D oyuncular: yüzler, sırt numaraları, stadyum ışığında gerçekçi görünüm
+• Temas kamerası: en ince dokunuşu yerden, ağır çekimde gör
+• Gerçekçi düşüşler: oyuncu dizleri çökerek yere kapanır, bacağını tutar. Faul mü, rol mü? Sen karar ver
+• Daha net müdahale animasyonları: kayarak giriş, çelme, itme, dirsek
+• Yeni maç topu
+
+Ayrıca:
 • Hakempedi: oyunun içinde Vikipedi tarzı hakem ansiklopedisi, 17 kural maddesi ve kendi hakem sayfan
 • Her sezon bir rakip hakem; sezon sonunda Altın, Gümüş ve Bronz Düdük
 • Avantaj kuralı: atak bozulursa faulü zamanında geri çağır

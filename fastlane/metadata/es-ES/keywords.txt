@@ -1,1 +1,1 @@
-fuera,tarjeta,roja,amarilla,silbato,liga,partido,deporte,falta,colegiado,soccer,3d,derbi,duelo
+fuera,tarjeta,roja,amarilla,silbato,liga,partido,deporte,colegiado,soccer,derbi,duelo,piscinazo

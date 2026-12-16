@@ -4,7 +4,14 @@ En Refmania diriges tú el partido. ¿Penalti o no? ¿Roja o amarilla? La grada 
 
 Empiezas en el fútbol amateur. Si arbitras bien, te llegan los partidos grandes, la escarapela internacional y quizá algún día una final del Mundial. Si arbitras mal, el comité te llama y en la tele analizan cada jugada.
 
-Novedades de esta actualización:
+Novedad: ¡los jugadores ya están en 3D!
+• Jugadores 3D totalmente nuevos: caras, dorsales y un aspecto realista bajo los focos
+• Cámara de contacto: el mínimo roce, a ras de suelo y a cámara lenta
+• Caídas realistas: las rodillas ceden, el jugador cae y se agarra la pierna. ¿Falta o piscinazo? Tú decides
+• Animaciones de entradas más claras: barridas, zancadillas, empujones y codazos
+• Un balón nuevo
+
+Además:
 • Refpedia: una enciclopedia arbitral estilo Wikipedia con 17 artículos de reglas y tu propia página
 • Un árbitro rival cada temporada y los Silbatos de Oro, Plata y Bronce
 • La ley de la ventaja: vuelve a pitar a tiempo si el ataque se pierde

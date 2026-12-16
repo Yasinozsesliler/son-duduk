@@ -40,6 +40,10 @@ on:
         description: "Derlemeyi Google Play'e yükle (kapalıysa yalnızca GitHub Releases'a koyar)"
         type: boolean
         default: true
+      rollout:
+        description: "Kademeli yayın oranı (örn. 0.25). Boş: herkese"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -127,14 +131,18 @@ jobs:
         run: |
           gem install fastlane --no-document >/dev/null
           pip install --quiet pillow
-          python3 scripts/play-store.py
+          VERSION_CODE="${{ env.VC }}" python3 scripts/play-store.py
           printf '%s' "$PLAY_JSON" > "$RUNNER_TEMP/play.json"
           ARGS=(--json_key "$RUNNER_TEMP/play.json" --package_name com.sonduduk.hakem
-                --metadata_path fastlane/play --skip_upload_changelogs true)
+                --metadata_path fastlane/play)
           if [ "${{ inputs.upload_build }}" = "true" ]; then
-            ARGS+=(--aab "$AAB" --track "${{ inputs.track }}" --release_status "${{ inputs.status }}")
+            if [ -n "${{ inputs.rollout }}" ] && [ "${{ inputs.status }}" = "completed" ]; then
+              ARGS+=(--aab "$AAB" --track "${{ inputs.track }}" --release_status inProgress --rollout "${{ inputs.rollout }}")
+            else
+              ARGS+=(--aab "$AAB" --track "${{ inputs.track }}" --release_status "${{ inputs.status }}")
+            fi
           else
-            ARGS+=(--skip_upload_aab true --skip_upload_apk true)
+            ARGS+=(--skip_upload_aab true --skip_upload_apk true --skip_upload_changelogs true)
           fi
           if [ "${{ inputs.listing }}" != "true" ]; then
             ARGS+=(--skip_upload_metadata true --skip_upload_images true --skip_upload_screenshots true)

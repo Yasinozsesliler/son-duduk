@@ -1,1 +1,1 @@
-Mağaza ve paketler ekranı sadeleştirildi: Premium ve Tam Paket tek ekranda, diğer paketler Mağaza'da. Fiyatlar artık yerel para biriminle görünüyor. Teklifler ilk maçlarında araya girmiyor. Hata düzeltmeleri ve performans iyileştirmeleri.
+Oyuncular artık 3D! Yüzler, sırt numaraları ve stadyum ışığıyla yepyeni görünüm. Yeni Temas kamerası en ince dokunuşu yerden ve ağır çekimde gösteriyor. Gerçekçi düşüş ve müdahale animasyonları, yeni maç topu. Eski görünümü istersen Ayarlar > Oyuncu görünümü > Klasik. Hata düzeltmeleri ve performans iyileştirmeleri.

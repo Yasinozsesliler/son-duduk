@@ -1,1 +1,1 @@
-soccer,umpire,offside,penalty,red,yellow,card,whistle,career,hakemlik,futbolcu,stadyum,yorumcu
+soccer,umpire,offside,penalty,red,yellow,card,whistle,career,match,league,dive,hakemlik,futbolcu
