@@ -4331,7 +4331,7 @@ function legStart(id){
 }
 function legCase(){
   const sc=LEG.sc; const {inc,ctxM}=legMake(sc,LEG.i); LEG.inc=inc; LEG.ctxM=ctxM; LEG.over=false; inc.sel={d:null,c:inc.steps[1]?null:undefined};
-  const keep=M; M=ctxM; curInc=inc; const cams=['yakin','tv','hakem','ust'];
+  const keep=M; M=ctxM; curInc=inc; const cams=['yakin','temas','tv','hakem','ust'];
   openModal(head(`${esc(sc.name)} · ${LEG.i+1}/${sc.inc.length}`,esc(inc.title),`<span class="num tm-l" id="tmrLab"></span><button class="btn sm" id="lgX">Kapat</button>`)+`<div class="timer" id="tmr"><i></i></div><div class="sh-body"><div class="inc"><div class="stack">${replayHTML(inc,cams)}<p class="story">${inc.story}</p></div>
     <div class="stack"><div class="eyebrow">Olgular</div><div class="facts">${factsHTML(inc,true)}</div><div class="decide" id="decide">${stepsHTML(inc)}</div><button class="btn primary" id="bLg" disabled>Kararı ver</button></div></div></div>`);
   bindReplay(inc,cams); bindSteps(inc,'bLg'); M=keep;
@@ -4343,7 +4343,7 @@ function legCase(){
 function legResult(ans,late){
   const sc=LEG.sc, inc=LEG.inc; const v=late&&!inc.sel.d?'hata':evaluate(inc,ans); const ok=['dogru','kabul'].includes(v);
   LEG.i++; if(ok) LEG.c++; const last=LEG.i>=sc.inc.length;
-  const keep=M; M=LEG.ctxM; inc.showOff=true; const cams=['yakin','tv','ters','ust'];
+  const keep=M; M=LEG.ctxM; inc.showOff=true; const cams=['yakin','temas','tv','ters','ust'];
   openModal(head(`${esc(sc.name)} · ${LEG.i}/${sc.inc.length}`,VLAB[v],`<button class="btn sm" id="lgX">Kapat</button>`)+`<div class="sh-body"><div class="inc"><div class="stack">${replayHTML(inc,cams)}</div><div class="stack">
     <div class="verdict v-${v}"><span class="vi">${VLAB[v]}</span><span class="muted">Senin kararın: ${inc.sel.d?esc(ansText(inc,ans)):'karar verilmedi'}</span></div>
     ${!ok?`<p><b>Doğrusu:</b> ${esc(ansText(inc,inc.correct))}</p>`:''}<p>${esc(inc.explain)}</p><details class="law"><summary>Kural metni</summary><p>${esc(inc.law)}</p></details>
@@ -4395,7 +4395,7 @@ function coachEnd(){
 }
 function acadCase(){
   const {inc,ctxM}=acadMakeCase(ACAD.coach?ACAD.types[ACAD.n%ACAD.types.length]:ACAD.exam?pick(ACAD_TOPICS.slice(1).map(x=>x[0])):acadPickType()); ACAD.inc=inc; ACAD.ctxM=ctxM; inc.sel={d:null,c:inc.steps[1]?null:undefined};
-  const keep=M; M=ctxM; curInc=inc; const cams=['yakin','tv','hakem','ust'];
+  const keep=M; M=ctxM; curInc=inc; const cams=['yakin','temas','tv','hakem','ust'];
   openModal(head(acadTitle(ACAD.n+1),esc(inc.title),`<button class="btn sm" id="acX">Kapat</button>`)+`<div class="sh-body"><div class="inc"><div class="stack">${replayHTML(inc,cams)}<p class="story">${inc.story}</p></div>
     <div class="stack"><div class="eyebrow">Olgular</div><div class="facts">${factsHTML(inc,true)}</div><div class="decide" id="decide">${stepsHTML(inc)}</div><button class="btn primary" id="bAc" disabled>Kararı ver</button></div></div></div>`);
   bindReplay(inc,cams); bindSteps(inc,'bAc'); M=keep;
@@ -4409,7 +4409,7 @@ function acadResult(inc,ans){
   if(A.week!==wk){ A.week=wk; A.gains=0; } let gain='';
   if(ok && !ACAD.exam && A.gains<5){ A.gains++; S.attrs.kural=clamp(S.attrs.kural+.3*(S.growth||1),0,99); gain='Kural bilgisi +0.3'; }
   ACAD.n++; if(ok) ACAD.c++;
-  const keep=M; M=ACAD.ctxM; const cams=['yakin','tv','hakem','ust']; inc.showOff=true;
+  const keep=M; M=ACAD.ctxM; const cams=['yakin','temas','tv','hakem','ust']; inc.showOff=true;
   const last=(ACAD.exam||ACAD.coach)&&ACAD.n>=5;
   openModal(head(acadTitle(ACAD.n),VLAB[v],`<button class="btn sm" id="acX">Kapat</button>`)+`<div class="sh-body"><div class="inc"><div class="stack">${replayHTML(inc,cams)}</div><div class="stack">
     <div class="verdict v-${v}"><span class="vi">${VLAB[v]}</span><span class="muted">Senin kararın: ${esc(ansText(inc,ans))}</span></div>${!ok?`<p><b>Doğrusu:</b> ${esc(ansText(inc,inc.correct))}</p>`:''}<p>${esc(inc.explain)}</p><details class="law" open><summary>İlgili kural</summary><p>${esc(inc.law)}</p></details>
@@ -5586,16 +5586,19 @@ function r3Pose(H,a){
   [['Spine',.35],['Spine1',.7],['Spine2',1]].forEach(([n,t])=>{ const b=B[n]; if(!b) return; const cur=new THREE.Quaternion(); b.getWorldQuaternion(cur);
     const want=qH.clone().slerp(qC,t); const restW=new THREE.Quaternion(); // dinlenme dünya dönüşü = want * (inv^-1 * cur'un çerçeve dışı kısmı)
     const curFrame=qH.clone(); const delta=want.clone().multiply(curFrame.invert()); r3SetWorldQ(b,delta.multiply(cur)); });
-  if(B.Neck&&B.Head) r3Aim(B.Neck,B.Head,hd.clone().sub(nk).normalize());
-  // kollar ve bacaklar
-  const L=(bn,cn,from,to)=>{ const b=B[bn], ch=B[cn]; if(b&&ch&&from&&to) r3Aim(b,ch,r3P(to).sub(r3P(from)).normalize()); };
-  ['L','R'].forEach(s=>{ const S2=s==='L'?'Left':'Right';
-    L(S2+'UpLeg',S2+'Leg',J['h'+s],J['k'+s]); L(S2+'Leg',S2+'Foot',J['k'+s],J['f'+s]);
-    L(S2+'Arm',S2+'ForeArm',J['s'+s],J['e'+s]); L(S2+'ForeArm',S2+'Hand',J['e'+s],J['w'+s]);
-    if(J['n'+s]) L(S2+'Hand',S2+'HandIndex1',J['w'+s],J['n'+s]);
+  // kollar ve bacaklar: eklemler oyunun hesapladığı noktalara birebir oturur (ince temaslar 3D'de de aynı yerde görünür)
+  const setW=(b,p)=>{ if(!b||!p) return; b.parent.updateMatrixWorld(true); b.position.copy(b.parent.worldToLocal(r3P(p))); b.updateMatrixWorld(true); };
+  const aimTo=(b,ch,from,to)=>{ if(b&&ch&&from&&to) r3Aim(b,ch,r3P(to).sub(r3P(from)).normalize()); };
+  if(B.Neck){ setW(B.Neck,J.nk); if(B.Head) r3Aim(B.Neck,B.Head,hd.clone().sub(nk).normalize()); }
+  ['L','R'].forEach(s=>{ const N=s==='L'?'Left':'Right';
+    const ul=B[N+'UpLeg'], lg=B[N+'Leg'], ft=B[N+'Foot'], tb=B[N+'ToeBase'];
+    setW(ul,J['h'+s]); aimTo(ul,lg,J['h'+s],J['k'+s]); setW(lg,J['k'+s]); aimTo(lg,ft,J['k'+s],J['f'+s]); setW(ft,J['f'+s]);
+    const am=B[N+'Arm'], fa=B[N+'ForeArm'], hn=B[N+'Hand'];
+    setW(am,J['s'+s]); aimTo(am,fa,J['s'+s],J['e'+s]); setW(fa,J['e'+s]); aimTo(fa,hn,J['e'+s],J['w'+s]); setW(hn,J['w'+s]);
+    if(J['n'+s]) aimTo(hn,B[N+'HandIndex1'],J['w'+s],J['n'+s]);
     // ayak: bakış yönünde, zemine paralel (bacak uzanınca bacak çizgisini izler)
-    const fb=B[S2+'Foot'], tb=B[S2+'ToeBase']; if(fb&&tb){ const fA=r3P(J['f'+s]), kA=r3P(J['k'+s]); const sd=fA.clone().sub(kA).normalize(); const flat=Math.max(0,Math.min(1,1-Math.abs(sd.z)*1.15));
-      const fw=new THREE.Vector3(a._fx,a._fy,0); const d=fw.multiplyScalar(1-flat).add(sd.clone().multiplyScalar(flat)); d.z=d.z*.6-.18*(1-flat); r3Aim(fb,tb,d.normalize()); }
+    if(ft&&tb){ const fA=r3P(J['f'+s]), kA=r3P(J['k'+s]); const sd=fA.clone().sub(kA).normalize(); const flat=Math.max(0,Math.min(1,1-Math.abs(sd.z)*1.15));
+      const fw=new THREE.Vector3(a._fx,a._fy,0); const d=fw.multiplyScalar(1-flat).add(sd.clone().multiplyScalar(flat)); d.z=d.z*.6-.18*(1-flat); r3Aim(ft,tb,d.normalize()); }
   });
 }
 function r3Colors(H,a){
@@ -6090,7 +6093,7 @@ function replayStart(cv,inc,mode,opt){
   const offX = inc.showOff && inc.dia.off!=null ? map(34,inc.dia.off)[0] : null;
   RP={cv,inc,cam:mode,slow:false,playing:true,t:0,actors,refA,mk,bkf,offX,last:performance.now(),map,obscure:!!opt.obscure};
   const loop=now=>{ if(!RP||RP.cv!==cv||!document.body.contains(cv)) return; const dt=Math.min(.05,(now-RP.last)/1000); RP.last=now;
-    if(RP.playing){ if(RP.hold>0){ RP.hold-=dt; } else { const dc=Math.abs(RP.t-CT); const z=RP.t>.5&&RP.t<.95?.17+.83*Math.min(1,dc/.16):1; const pt=RP.t; RP.t+=dt/(RP.slow?(RP.ultra?22:7.5):3.2)*z; if(!RP.froze&&pt<CT&&RP.t>=CT&&RP.inc.anim&&RP.inc.anim.contact!==false){ RP.t=CT; RP.froze=true; RP.hold=.9; } } } if(RP.t>1.3){ RP.t=0; RP.froze=false; RP.trail=[]; } replayDraw(); if(RP.scrubEl&&!RP.scrubbing) RP.scrubEl.value=RP.t; RP.raf=requestAnimationFrame(loop); };
+    if(RP.playing){ if(RP.hold>0){ RP.hold-=dt; } else { const dc=Math.abs(RP.t-CT); const z=RP.t>.5&&RP.t<.95?.17+.83*Math.min(1,dc/.16):1; const pt=RP.t; RP.t+=dt/(RP.slow?(RP.ultra?22:7.5):3.2)*z*(RP.cam==='temas'&&!RP.slow?.45:1); if(!RP.froze&&pt<CT&&RP.t>=CT&&RP.inc.anim&&RP.inc.anim.contact!==false){ RP.t=CT; RP.froze=true; RP.hold=RP.cam==='temas'?1.6:.9; } } } if(RP.t>1.3){ RP.t=0; RP.froze=false; RP.trail=[]; } replayDraw(); if(RP.scrubEl&&!RP.scrubbing) RP.scrubEl.value=RP.t; RP.raf=requestAnimationFrame(loop); };
   RP.raf=requestAnimationFrame(loop);
 }
 function replayStop(){ if(RP){ cancelAnimationFrame(RP.raf); RP=null; } }
@@ -6106,6 +6109,20 @@ function replayDraw0(){
   let cam;
   if(R.cam==='yakin'){ const off=R.actors.find(a=>a.t.role==='offender'), vic=R.actors.find(a=>a.t.role==='victim'); let px=0,py=-1; if(off&&vic&&Math.hypot(vic.x-off.x,vic.y-off.y)>.2){ const v=v2n(vic.x-off.x,vic.y-off.y); px=-v[1]; py=v[0]; if(py>0){px=-px;py=-py;} }
     if(off&&vic){ const cx=kf_<.5?(off.x+vic.x)/2:mx, cy=kf_<.5?(off.y+vic.y)/2:my; const zi=1+.25*Math.exp(-Math.pow((t-CT)/.06,2)); cam=camera([cx+px*6.4,cy+py*6.4,1.9],[cx,cy,.8],1.25*zi,W,H,dpr); } else { const fx=(b[0]+mx)/2, fy=(b[1]+my)/2; cam=camera([fx-7,fy-8,3.2],[fx+1.5,fy,.8],1.05,W,H,dpr); } }
+  else if(R.cam==='temas'){ // yerden, temas noktasına çok yakın: ince dokunuşlar için
+    const off=R.actors.find(a=>a.t.role==='offender'), vic=R.actors.find(a=>a.t.role==='victim');
+    let fp, px=0, py=-1;
+    if(off&&vic){ const v=Math.hypot(vic.x-off.x,vic.y-off.y)>.15?v2n(vic.x-off.x,vic.y-off.y):[1,0]; px=-v[1]; py=v[0]; if(py>0){px=-px;py=-py;}
+      fp=off.reach&&off.reach.k>.05?off.reach.p.slice():[(off.x+vic.x)/2,(off.y+vic.y)/2,.55];
+      if(!R.tf) R.tf=fp.slice(); for(let i=0;i<3;i++) R.tf[i]+=(fp[i]-R.tf[i])*.25; fp=R.tf; }
+    else fp=[b[0],b[1],Math.max(.5,b[2])];
+    // kamera, başka oyuncunun içinden geçmeyecek taraftan bakar (seçilen taraf tekrar boyunca sabit)
+    // kamera yeri temas anındaki noktaya göre bir kez seçilir (oyuncular kameraya doğru kaysa da sabit kalır)
+    if(!R.tcp){ const an=R.inc.anim||{}; if(off&&vic&&off._to&&vic._to&&Math.hypot(vic._to[0]-off._to[0],vic._to[1]-off._to[1])>.15){ const v=v2n(vic._to[0]-off._to[0],vic._to[1]-off._to[1]); px=-v[1]; py=v[0]; } const c0=off&&vic&&off._to&&vic._to?[(off._to[0]+vic._to[0])/2,(off._to[1]+vic._to[1])/2,clamp(an.hitZ!=null?an.hitZ:.6,.3,1.9)]:fp.slice();
+      const D=4.6, clr=sg=>Math.min(...R.actors.filter(a=>a!==off&&a!==vic).map(a=>Math.hypot(a.x-(c0[0]+px*D*sg),a.y-(c0[1]+py*D*sg))),99); const sg=clr(1)>=clr(-1)?1:-1;
+      R.tcp=[c0[0]+px*D*sg,c0[1]+py*D*sg,Math.max(.5,Math.min(1.5,c0[2]+.25))]; R.tz=c0[2]; }
+    const zi=1+.3*Math.exp(-Math.pow((t-CT)/.07,2));
+    cam=camera(R.tcp,[fp[0],fp[1],Math.max(.35,(fp[2]+R.tz)/2)],1.2*zi,W,H,dpr); }
   else if(R.cam==='hakem'){ const dx=mx-rf_.x, dy=my-rf_.y, l=Math.hypot(dx,dy)||1; cam=camera([rf_.x-dx/l*.6,rf_.y-dy/l*.6,1.75],[mx,my,.7],Math.min(1.5,.55+l/28),W,H,dpr); }
   else if(R.cam==='tv') cam=camera([mx-2.5,my-12,5.2],[mx,my,.6],1.4,W,H,dpr);
   else if(R.cam==='ters') cam=camera([mx+2.5,my+12,5],[mx,my,.6],1.4,W,H,dpr);
@@ -6144,7 +6161,7 @@ function replayFocus(ctx,cam,R,t,W,H,dpr){
   for(const a of [0,Math.PI/2,Math.PI,Math.PI*1.5]){ const c1=r*.3, c2=r*.38; ctx.strokeStyle=`rgba(242,194,48,${w})`; ctx.lineWidth=2*dpr; ctx.beginPath(); ctx.moveTo(sp[0]+Math.cos(a)*c1,sp[1]+Math.sin(a)*c1); ctx.lineTo(sp[0]+Math.cos(a)*c2,sp[1]+Math.sin(a)*c2); ctx.stroke(); }
 }
 function replayHTML(inc,cams,studio){
-  const names={yakin:'Yakın plan',hakem:'Hakem gözü',ust:'Taktik',tv:'Yayın',ters:'Ters açı',arka:'Kale arkası'};
+  const names={yakin:'Yakın plan',temas:'Temas',hakem:'Hakem gözü',ust:'Taktik',tv:'Yayın',ters:'Ters açı',arka:'Kale arkası'};
   return `<div class="replay"><canvas id="rcv" aria-label="Pozisyonun tekrar görüntüsü"></canvas><div class="rp-top"><span class="rp-live">TEKRAR</span><span id="rpT" class="rp-ph">Atak</span>${inc.vis!=null&&inc.vis<.55&&!inc.showOff?'<span class="rp-warn">Görüş kısıtlı</span>':''}<span class="rp-tap" id="rpTap">${'Büyütmek için dokun'}</span></div>
     <div class="rp-ctl"><div class="seg">${cams.map((c,i)=>`<button data-cam="${c}" class="${i===0?'on':''}">${names[c]}</button>`).join('')}</div><div class="seg"><button id="rpSlow">Yavaş</button><button id="rpPlay">Durdur</button></div></div></div>${studio?studioHTML():''}`;
 }
@@ -6371,7 +6388,7 @@ function sceneGoal(sc,side,p){
   let sp=p?mates.find(q=>q.num===p.no):null; if(!sp) sp=nearestTo(mates.filter(q=>q.role==='F'),gx,34)||mates[0]; if(p) sp.num=p.no;
   // gol türü: yakın bitiriş, kafa, dönen top, kontra, nadiren uzaktan; penaltı notuyla gelirse penaltı vuruşu
   const note=arguments[4]||'';
-  let kind=window.GOAL_KIND||(/penalt/i.test(note)?'pen':null)||wpick([['yakin',3],['kafa',2],['karambol',1.2],['kontra',1.5],['uzak',.35]]);
+  let kind=window.GOAL_KIND||(/penalt/i.test(note)?'pen':null)||wpick([['yakin','temas',3],['kafa',2],['karambol',1.2],['kontra',1.5],['uzak',.35]]);
   const side2=chance(.5)?1:-1, others=mates.filter(q=>q!==sp);
   const helper=kind==='kafa'?(nearestTo(others.filter(q=>q.role!=='F'),gx-d*14,34+side2*26)||others[0]):kind==='karambol'?(nearestTo(others.filter(q=>q.role==='F'||q.role==='M'),gx-d*16,34)||others[0]):null;
   if((kind==='kafa'||kind==='karambol')&&!helper) kind='yakin';
@@ -6492,14 +6509,14 @@ function incidentMain(inc){
   inc.sel={d:null,c:inc.steps[1]?(easy()?'yok':null):undefined}; inc.arAsked=false;
   const posNote = inc.posQ ? `<span class="chip ${inc.posQ==='best'?'g':inc.posQ==='ok'?'b':'a'}">${inc.posQ==='best'?'İdeal açı':inc.posQ==='ok'?'Uzak açı':'Kapalı açı'}</span>`:'';
   openModal(head(inc.minute+' · '+esc(sideTeam(inc.ai).name)+' atakta',esc(inc.title),posNote+`<span class="chip">Görüş %${Math.round(vis*100)}</span><span class="num tm-l" id="tmrLab"></span>`)+`<div class="timer" id="tmr"><i></i></div>
-    <div class="sh-body"><div class="inc"><div class="stack">${replayHTML(inc,['yakin','hakem','ust'])}<p class="story">${inc.story}</p>
+    <div class="sh-body"><div class="inc"><div class="stack">${replayHTML(inc,['yakin','temas','hakem','ust'])}<p class="story">${inc.story}</p>
       <div class="tools"><button class="btn sm" id="bLaw" ${M.lawUses<=0?'disabled':''}>Kural kitabı (${M.lawUses})</button><button class="btn sm" id="bAR">${inc.type==='ofsayt_gol'?'Yardımcıya sor':'Ekibine sor'}</button></div><div id="lawSlot"></div></div>
     <div class="stack"><div class="eyebrow">Gördüklerin</div><div class="facts" id="facts">${factsHTML(inc)}</div>
       <div class="decide" id="decide">${stepsHTML(inc)}</div>
       <button class="btn primary" id="bConfirm" disabled>Düdüğü çal</button></div></div></div>`);
   decoInc();
   if(easy()) easyIncidentUI(inc);
-  bindReplay(inc,['yakin','hakem','ust'],{obscure:true}); bindSteps(inc);
+  bindReplay(inc,['yakin','temas','hakem','ust'],{obscure:true}); bindSteps(inc);
   $('#bLaw').onclick=()=>{ if(M.lawUses<=0) return; M.lawUses--; $('#lawSlot').innerHTML=`<div class="lawbox">${esc(inc.law)}</div>`; $('#bLaw').disabled=true; $('#bLaw').textContent='Kural kitabı açık'; };
   $('#bAR').onclick=()=>{ if(inc.arAsked) return; inc.arAsked=true; $('#bAR').disabled=true;
     const ob=inc.facts.filter(f=>f.obs); let msg;
@@ -6557,7 +6574,7 @@ function varAnim(cb,kind){
   setTimeout(cb,1300);
 }
 function ofrUI(inc,ans,kind,done){
-  inc.sel={...ans}; inc.showOff=true; const AR=kind==='ar'; const cams=AR?['hakem','tv']:['yakin','tv','ters','arka','ust','hakem'];
+  inc.sel={...ans}; inc.showOff=true; const AR=kind==='ar'; const cams=AR?['hakem','tv']:['yakin','temas','tv','ters','arka','ust','hakem'];
   openModal((AR?head('Yardımcı hakem uyarısı','Yardımcı: "Hocam, emin misin?"',`<span class="chip a">${'Telsiz'}</span>`):head('Saha kenarı inceleme (OFR)',kind==='yanlis'?'VAR: "Bir bakmanı öneriyorum"':'VAR: "Olası açık ve net hata"',`<span class="chip b">5 kamera</span>`))+
     `<div class="sh-body"><p class="muted">İlk kararın: <b>${esc(ansText(inc,ans))}</b>. ${AR?'Yardımcı hakemin farklı bir açıdan gördü. Tekrara bir daha bak; son karar senin.':'VAR yalnızca öneride bulunur; son karar senin.'}</p>
     <div class="inc"><div class="monitor">${replayHTML(inc,cams)}</div>
@@ -6700,7 +6717,7 @@ function crowdReact(v,harmed){
   else if(v==='var') crowdNoise('clap',.15);
 }
 function feedbackUI(inc,fin,v,note){
-  inc.showOff=true; const cams=['yakin','tv','hakem','ters','ust'];
+  inc.showOff=true; const cams=['yakin','temas','tv','hakem','ters','ust'];
   openModal(head(inc.minute+' · '+esc(inc.title),'Karar değerlendirmesi','')+`<div class="sh-body">
     <div class="verdict v-${v}"><span class="vi">${VLAB[v]}</span><span class="muted">Senin kararın: ${esc(ansText(inc,fin))}</span></div>
     <div class="inc"><div class="stack">${replayHTML(inc,cams)}</div><div class="stack">
@@ -6856,7 +6873,7 @@ function renderSide(){
 function minNum(s){ const m=String(s).match(/(\d+)(?:\+(\d+))?/); return m? +m[1]+(m[2]?Math.min(5,+m[2])*.4:0) : 0; }
 const VCOL={dogru:'var(--green)',durdu:'var(--green)',kabul:'var(--blue)',kismen:'var(--amber)',var:'var(--amber)',hata:'var(--red)',israr:'var(--red)'};
 function replayModal(d){
-  const inc=d.inc; inc.showOff=true; const cams=['yakin','tv','ters','arka','hakem','ust'];
+  const inc=d.inc; inc.showOff=true; const cams=['yakin','temas','tv','ters','arka','hakem','ust'];
   openModal(head(esc(d.min)+' · Tekrar',esc(d.title),`<button class="btn sm" id="bRpClose">Kapat</button>`)+`<div class="sh-body"><div class="inc"><div class="stack">${replayHTML(inc,cams,true)}</div><div class="stack">
     <div class="verdict v-${d.v}"><span class="vi">${VLAB[d.v]}</span></div><p><b>Senin kararın:</b> ${esc(d.final||d.your)}</p>${d.v!=='dogru'&&d.v!=='durdu'?`<p><b>Doğrusu:</b> ${esc(d.correct)}</p>`:''}<p>${esc(d.explain)}</p><p class="muted" style="font-size:13px">${esc(d.law||'')}</p></div></div></div>`);
   bindReplay(inc,cams); $('#bRpClose').onclick=()=>{ replayStop(); const m=$('#modal'); m.hidden=true; m.innerHTML=''; };
@@ -7787,7 +7804,7 @@ function dailyStreakOffer(){
 }
 function dailyStart(practice,archK){
   const k=archK||dayKey(); DAILY=dailyMake(k,archK?false:practice); DAILY.arch=!!archK; const {inc,ctxM}=DAILY; inc.sel={d:null,c:inc.steps[1]?null:undefined};
-  const keep=M; M=ctxM; curInc=inc; const cams=['yakin','tv','hakem','ust'];
+  const keep=M; M=ctxM; curInc=inc; const cams=['yakin','temas','tv','hakem','ust'];
   const kicker=archK?`Arşiv · Günün pozisyonu #${DAILY.no}`:FIRST_W?'İlk düdüğün · Kariyerin başlıyor':practice?'Bonus pozisyon · seriye sayılmaz':`Günün pozisyonu #${DAILY.no}`;
   openModal(head(kicker,esc(inc.title),`<span class="num tm-l" id="tmrLab"></span><button class="btn sm" id="dyX">Kapat</button>`)+`<div class="timer" id="tmr"><i></i></div><div class="sh-body"><div class="inc"><div class="stack">${replayHTML(inc,cams)}<p class="story">${inc.story}</p></div>
     <div class="stack"><div class="eyebrow">Olgular</div><div class="facts">${factsHTML(inc,true)}</div><div class="decide" id="decide">${stepsHTML(inc)}</div><button class="btn primary" id="bDy" disabled>Kararı ver</button></div></div></div>`);
@@ -7816,7 +7833,7 @@ function dailyResult(ans,late){
 }
 function dailyResultUI(gain){
   const D=DAILY, inc=D.inc, {v,secs,ans}=D.res; const st=dailyState(); const ok=D.res.ok;
-  const keep=M; M=D.ctxM; inc.showOff=true; const cams=['yakin','tv','ters','ust'];
+  const keep=M; M=D.ctxM; inc.showOff=true; const cams=['yakin','temas','tv','ters','ust'];
   const bonusLeft=DAILY_BONUS_MAX-(st.bonus[D.k]||0);
   const doubleBtn=(!D.practice&&!D.arch&&S&&D.pay&&!(st.doubled||{})[D.k])?adBtn('bDyDouble','Ödülü ikiye katla'):'';
   const bonusBtn=(!D.arch&&bonusLeft>0)?adBtn('bDyBonus',`Bonus pozisyon (${bonusLeft} hak)`):'';
@@ -9848,7 +9865,7 @@ function vrJudge(interv,d){
   let v,pts; if(fieldOk){ v=interv?'gereksiz':'kontrol'; pts=interv?0:2; } else if(!interv){ v='kacti'; pts=0; } else if(okDec(inc,d)){ v='dogru'; pts=2; } else { v='kismen'; pts=1; }
   if(c.help&&pts===2) pts=1;
   VRS.res.push({v,pts}); haptic(pts===2?'success':pts?'light':'error'); if(interv) whistle();
-  inc.showOff=true; const cams=['yakin','tv','ters','ust']; const last=VRS.i>=VR_N-1;
+  inc.showOff=true; const cams=['yakin','temas','tv','ters','ust']; const last=VRS.i>=VR_N-1;
   const why=fieldOk?`Sahadaki karar (${labelOf(inc,'d',c.field)}) doğruydu. VAR yalnızca açık ve net hatada müdahale eder.`:`Sahadaki karar yanlıştı. Doğrusu: ${labelOf(inc,'d',inc.correct.d)}.`;
   openModal(head(`VAR odası · Olay ${VRS.i+1}/${VR_N}`,VR_V[v],`<span class="vr-pts num">+${pts}</span>`)+`<div class="sh-body"><div class="inc"><div class="stack">${replayHTML(inc,cams)}</div><div class="stack">
     <div class="verdict v-${pts===2?'dogru':pts?'kismen':'hata'}"><span class="vi">${VR_V[v]}</span><span class="muted">${c.help&&pts===1&&(v==='dogru'||v==='kontrol')?'Analiz desteğiyle · ':''}${interv?'Müdahale ettin: '+esc(labelOf(inc,'d',d)):'Kontrolü tamamladın'}</span></div>
