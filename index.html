@@ -5531,18 +5531,18 @@ function r3KitMat(C,U){
   m.onBeforeCompile=sh=>{
     ['Shirt','Shorts','Socks','Skin','Hair','Boots','Trim'].forEach(n=>sh.uniforms['c'+n]={value:C[n.toLowerCase()]});
     sh.uniforms.tNum=U.tNum; sh.uniforms.uNum=U.uNum;
-    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vB;').replace('#include <begin_vertex>','#include <begin_vertex>\nvB=position;');
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vB;').replace('#include <begin_vertex>','#include <begin_vertex>\nvB=position;{ float nw=smoothstep(1.47,1.53,position.y)*(1.0-smoothstep(1.6,1.64,position.y)); transformed.x*=1.0-0.24*nw; if(position.z<0.03) transformed.z+=(0.03-position.z)*0.45*nw;  transformed.y-=0.04*smoothstep(1.5,1.62,position.y); }');
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vB;uniform vec3 cShirt,cShorts,cSocks,cSkin,cHair,cBoots,cTrim;uniform sampler2D tNum;uniform float uNum;float rg;').replace('#include <color_fragment>',`#include <color_fragment>
     float y=vB.y,ax=abs(vB.x);vec3 c=cSkin;rg=0.0; // rg: 0 ten, 1 kumaş, 2 krampon, 3 saç
     if(y<0.085){c=cBoots;rg=2.0;}
     else if(y<0.47){c=(y>0.43?cTrim:cSocks);rg=1.0; c*=0.94+0.06*sin(vB.x*900.0+vB.z*900.0);}
     else if(y<0.70)c=cSkin;
     else if(y<1.0&&ax<0.27){c=(y<0.74?cTrim*0.9:cShorts);rg=1.0;}
-    else if(y>1.47&&y<1.6&&ax<0.058+max(0.0,y-1.5)*0.6)c=cSkin;
-    else if(y>1.45&&y<1.6&&ax<0.072+max(0.0,y-1.5)*0.6){c=cTrim;rg=1.0;}
+    else if(y>(vB.z<0.0?1.51:1.47)&&y<1.6&&ax<0.058+max(0.0,y-1.5)*0.6)c=cSkin;
+    else if(y>(vB.z<0.0?1.485:1.45)&&y<1.6&&ax<0.072+max(0.0,y-1.5)*0.6){c=cTrim;rg=1.0;}
     else if(y<1.5&&ax<0.25){c=cShirt;rg=1.0;}
     else if(y>1.22&&y<1.54&&ax<0.36){c=(ax>0.33?cTrim:cShirt);rg=1.0;}
-    else if(y>1.735){c=cHair;rg=3.0;}
+    if(y>mix(1.622,1.735,smoothstep(0.0,0.12,vB.z))){c=cHair;rg=3.0;}
     // yüz
     if(vB.z>0.11&&y>1.59&&y<1.735&&ax<0.07){
       vec2 e=vec2((ax-0.031)/0.0165,(y-1.699)/0.0085); float ed=dot(e,e);
@@ -5555,6 +5555,7 @@ function r3KitMat(C,U){
     if(rg==1.0) c*=0.93+0.07*sin(vB.y*48.0+sin(vB.x*21.0)*2.0);
     if(y>1.25&&y<1.42&&ax>0.15&&ax<0.24) c*=0.82;
     if(y>1.52&&y<1.575&&vB.z>0.02&&ax<0.06) c*=0.84;
+    if(rg==0.0&&y>1.49&&y<1.63&&ax<0.09) c*=0.8+0.2*smoothstep(1.49,1.55,1.63-y+1.49);
     if(y>0.9&&y<1.0&&ax<0.06) c*=0.85;
     if(rg==0.0) c*=vec3(1.03,0.99,0.97);
     // sırt numarası
