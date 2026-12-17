@@ -8415,11 +8415,12 @@ function goodOffer(reason){
 // En az 5 maç, 60 günde bir, yılda en fazla 3 (Apple da yılda 3 ile sınırlar).
 const REVIEW_KEY='refmania_puan';
 let RV=lsJ(REVIEW_KEY,{last:0,n:[]}), PENDING_REVIEW=false;
-function reviewMoment(){ try{ if(!S||S.totals.matches<3) return; const now=Date.now(); if(now-(RV.last||0)<30*DAY1) return; if((RV.n||[]).filter(t=>now-t<365*DAY1).length>=3) return; PENDING_REVIEW=true; }catch(e){} }
+function reviewMoment(){ try{ if(!S||S.totals.matches<2) return; const now=Date.now(); if(now-(RV.last||0)<30*DAY1) return; if((RV.n||[]).filter(t=>now-t<365*DAY1).length>=3) return; PENDING_REVIEW=true; }catch(e){} }
 function flushReview(){
   if(!PENDING_REVIEW||!S||TAB!=='merkez') return;
-  PENDING_REVIEW=false; if(PENDING_OFFER) return;
-  const N=NV(); if(!N||!N.review) return;
+  PENDING_REVIEW=false; // 1.24: bekleyen teklif varsa teklif bir sonraki merkeze dönüşe kalır, puan isteği önce gelir
+  const N=NV(); if(!N||!N.review) return; if(PENDING_OFFER){ const po=PENDING_OFFER; PENDING_OFFER=null; setTimeout(()=>{ PENDING_OFFER=PENDING_OFFER||po; },60000); }
+  try{ T('review_ask',{m:String(S.totals.matches)}); }catch(e){}
   const now=Date.now(); RV.last=now; RV.n=(RV.n||[]).filter(t=>now-t<365*DAY1).concat(now); lsSet(REVIEW_KEY,JSON.stringify(RV));
   setTimeout(()=>{ try{ N.review().catch(()=>{}); }catch(e){} },1200);
 }
@@ -12239,7 +12240,7 @@ setTimeout(()=>{ try{ TP(); T('app_open',{}); }catch(e){} },2500);
   return prev&&prev(u); }; window.onRefmaniaUrl=h; try{ rtUrl=h; }catch(e){} })();
 
 // V21: puan isteme anları — iyi geçen normal maç (8.3+), terfi, sezon ödülü; Apple yılda en fazla 3 kez gösterir
-(function(){ const _a=afterReport; afterReport=function(){ try{ const r=S&&S.lastReport; if(r&&!r.auto&&(r.rating||0)>=8.3&&S.totals.matches>=3) reviewMoment(); }catch(e){} return _a.apply(this,arguments); }; })();
+(function(){ const _a=afterReport; afterReport=function(){ try{ const r=S&&S.lastReport; if(r&&!r.auto&&(r.rating||0)>=7.8&&S.totals.matches>=2) reviewMoment(); }catch(e){} return _a.apply(this,arguments); }; })();
 (function(){ const _s=seasonEnd; seasonEnd=function(){ const t0=S&&S.tier; const r=_s.apply(this,arguments); try{ if(S&&(S.tier>t0||(S.v18&&S.v18.tr&&S.v18.tr.some(x=>x.s===S.season-1||x.s===S.season)))) reviewMoment(); }catch(e){} return r; }; })();
 
 // =========================================================
