@@ -1,1 +1,1 @@
-Players are now in 3D! Faces, shirt numbers and stadium lighting give the game a whole new look. The new contact camera shows the slightest touch low and in slow motion. Realistic falls and tackle animations, plus a new match ball. Prefer the old look? Settings > Player look > Classic. Bug fixes and performance improvements.
+Premium is now much more affordable! Fixed an issue where the purchase screen didn't open on some phones. Rewarded ads now load faster and more reliably. Bug fixes and performance improvements.
