@@ -7815,7 +7815,7 @@ const lc11 = s => (document.documentElement.lang==='de'?s:s.toLocaleLowerCase('t
 // Ürünler (hepsi tek seferlik, tüketilmeyen; bütün ülkelerde aynı fiyat — App Store'un otomatik kur karşılığı).
 // Reklamsızlık tek başına satılmaz: yalnızca Premium ve Tam Paket'in içinde.
 const SKU={
-  prem:'com.sonduduk.hakem.premium',   // Premium · 3,99 $ : reklamsız, ödüller anında, 250.000 ₺, 2 özel ekipman
+  prem:'com.sonduduk.hakem.premium',   // Premium · 1,99 $ / 99,99 ₺ (1.25'te 3,99 $'dan indirildi) : reklamsız, ödüller anında, 250.000 ₺, 2 özel ekipman
   tam:'com.sonduduk.hakem.tampaket',   // Tam Paket · 5,99 $ : Premium + Lüks Yaşam Koleksiyonu + Altın Hakem Formaları + 500.000 ₺ daha
   deal:'com.sonduduk.hakem.firsat',    // Tam Paket Fırsatı · 2,99 $ : yalnızca süreli pencerelerde (Hoş geldin 72 sa, ilk terfi 24 sa)
   up:'com.sonduduk.hakem.yukseltme',   // Tam Paket'e yükseltme · 2,99 $ : yalnızca Premium sahibine
@@ -8255,6 +8255,7 @@ async function rewarded(label,cb){
   AD_BUSY=true; toast('Reklam yükleniyor…');
   let ok=false; try{ ok=await NV().rewarded(); }catch(e){}
   AD_BUSY=false;
+  try{ const why=String((NV()&&NV().rwWhy)||''); if(!ok) T('ad_rewarded_fail',{why}); else if(why==='fallback') T('ad_rewarded_fallback',{}); }catch(e){}
   if(ok){ cb(); noteRewardedWatched(); } else toast('Reklam şu an yüklenemedi ya da yarıda kapandı. Biraz sonra tekrar dene.');
 }
 function adBtn(id,label,extra){
@@ -8295,14 +8296,14 @@ function v11ReportExtras(r){
 }
 // ---------- satın alma (StoreKit 2) ----------
 const PRICES={};
-const PRICE_FB={[SKU.prem]:'3,99 $',[SKU.tam]:'5,99 $',[SKU.deal]:'2,99 $',[SKU.up]:'2,99 $',[SKU.zaman]:'1,99 $'};
+const PRICE_FB={[SKU.prem]:'1,99 $',[SKU.tam]:'5,99 $',[SKU.deal]:'2,99 $',[SKU.up]:'2,99 $',[SKU.zaman]:'1,99 $'};
 const priceOf=id=>PRICES[id]||((NV()&&NV().iapOn&&!iapDemo())?'…':PRICE_FB[id]); // V22: telefonda mağaza fiyatı gelmeden dolar yazılmaz
 const iapDemo=()=>!!window.SD_IAP_DEMO;
 let PRICES_LOADING=null;
 function loadPrices(){
   const N=NV(); if(!N||!N.iapOn) return Promise.resolve();
   if(PRICES_LOADING) return PRICES_LOADING;
-  PRICES_LOADING=N.iap.products(ALL_SKUS).then(ps=>{ (ps||[]).forEach(p=>{ const id=p.identifier||p.productIdentifier||p.id; const pr=p.priceString||p.localizedPrice||p.displayPrice; if(id&&pr) PRICES[id]=pr; }); document.querySelectorAll('[data-price]').forEach(el=>{ if(PRICES[el.dataset.price]) el.textContent=PRICES[el.dataset.price]; }); if(!Object.keys(PRICES).length) pricesRetry(); else { PRICES_TRY=0; try{ if(document.querySelector('.hub2')&&!($('#modal')&&!$('#modal').hidden)) render(); }catch(e){} } }).catch(()=>{ PRICES_LOADING=null; pricesRetry(); });
+  PRICES_LOADING=N.iap.products(ALL_SKUS).then(ps=>{ (ps||[]).forEach(p=>{ const id=p.identifier||p.productIdentifier||p.id; const pr=p.priceString||p.localizedPrice||p.displayPrice; if(id&&pr) PRICES[id]=pr; }); document.querySelectorAll('[data-price]').forEach(el=>{ if(PRICES[el.dataset.price]) el.textContent=PRICES[el.dataset.price]; }); if(!Object.keys(PRICES).length){ try{ if(!window.__plf){ window.__plf=1; T('price_load_fail',{why:String(N.priceWhy||'empty')}); } }catch(e){} pricesRetry(); } else { PRICES_TRY=0; try{ if(document.querySelector('.hub2')&&!($('#modal')&&!$('#modal').hidden)) render(); }catch(e){} } }).catch(()=>{ PRICES_LOADING=null; pricesRetry(); });
   return PRICES_LOADING;
 }
 let PRICES_TRY=0;
@@ -11479,10 +11480,10 @@ function incDock(){ try{
 // =========================================================
 //   V14: Hoş geldin %20 (ilk 48 saat) · ödeme ekranında sabit satın alma çubuğu · sade paket ekranı · nazik hatırlatmalar
 // =========================================================
-SKU.premhg='com.sonduduk.hakem.premium_hg'; // Premium Hoş Geldin · 3,19 $ : yalnızca ilk 48 saat
+SKU.premhg='com.sonduduk.hakem.premium_hg'; // Premium Hoş Geldin · 1,59 $ / 79,99 ₺ (%20) : yalnızca ilk 48 saat
 SKU.tamhg='com.sonduduk.hakem.tam_hg';      // Tam Paket Hoş Geldin · 4,79 $ : yalnızca ilk 48 saat
 ALL_SKUS.push(SKU.premhg,SKU.tamhg);
-Object.assign(PRICE_FB,{[SKU.premhg]:'3,19 $',[SKU.tamhg]:'4,79 $'});
+Object.assign(PRICE_FB,{[SKU.premhg]:'1,59 $',[SKU.tamhg]:'4,79 $'});
 (function(){ const _e=expandOwned; expandOwned=function(o){ if(o.has(SKU.tamhg)) o.add(SKU.tam); if(o.has(SKU.premhg)) o.add(SKU.prem); return _e(o); }; OWNED=expandOwned(OWNED); })();
 (function(){ const _t=skuThanks; skuThanks=function(id){ return id===SKU.premhg?_t(SKU.prem):id===SKU.tamhg?_t(SKU.tam):_t(id); }; })();
 
@@ -12252,7 +12253,8 @@ setTimeout(()=>{ try{ TP(); T('app_open',{}); }catch(e){} },2500);
   w('upsellDue',o=>function(){ return !early()&&o.apply(this,arguments); });
   w('noteInterstitialShown',o=>function(){ if(!early()) return o.apply(this,arguments); const k=OFF.nudge; OFF.nudge=Date.now(); try{ return o.apply(this,arguments); } finally{ OFF.nudge=k; offSave(); } });
   // mağaza fiyatı yüklenmediyse satın alma başlatılmaz (fiyatı görmeden ödeme sayfası açılmaz)
-  w('buySku',o=>async function(id){ const N=NV(); if(N&&N.iapOn&&!iapDemo()&&!PRICES[id]){ PRICES_TRY=0; PRICES_LOADING=null; loadPrices(); toast('Mağazaya bağlanılıyor, birkaç saniye sonra tekrar dene.'); try{ T('purchase_noprice',{sku:String(id||'')}); }catch(e){} return; } return o.apply(this,arguments); });
+  // 1.25: fiyat yüklenmemişse oyuncuyu geri çevirmek yerine fiyatı yeniden dener, yine gelmezse satın almayı doğrudan başlatır (mağaza ürünü kendisi sorgular)
+  w('buySku',o=>async function(id){ const N=NV(); if(N&&N.iapOn&&!iapDemo()&&!PRICES[id]){ try{ T('purchase_noprice',{sku:String(id||''),why:String(N.priceWhy||'')}); }catch(e){} toast('Mağazaya bağlanılıyor…'); PRICES_TRY=0; PRICES_LOADING=null; try{ await Promise.race([loadPrices(),new Promise(r=>setTimeout(r,5000))]); }catch(e){} } return o.apply(this,arguments); });
 })();
 
 try{ setTimeout(r3Load,400); }catch(e){}

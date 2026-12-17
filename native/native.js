@@ -72,24 +72,52 @@ async function initAds() {
   } catch (e) { return false; }
 }
 N.privacyOptions = async () => { try { await AdMob.showPrivacyOptionsForm(); } catch (e) {} };
-N.rewarded = async () => {
-  if (!isNative) return false;
-  if (!adsReady) adsReady = initAds();
-  if (!(await adsReady) || !canAds) return false;
-  try { await AdMob.prepareRewardVideoAd({ adId: AD.rewardedId, isTesting: AD.testing }); } catch (e) { return false; }
+/* 1.25: ödüllü reklam önceden yüklenir (istendiği anda yüklemek çoğu kez boş dönüyordu: 49 istekten 16'sı).
+   Yüklenemezse bir kez daha denenir, yine olmazsa geçiş reklamı gösterilir ve ödül yine verilir. */
+let rwLoad = null;
+N.rwWhy = "";
+const withTimeout = (p, ms) => Promise.race([p, new Promise((r) => setTimeout(() => r(false), ms))]);
+function preloadRewarded() {
+  if (!isNative || !AD.rewardedId) return Promise.resolve(false);
+  rwLoad = AdMob.prepareRewardVideoAd({ adId: AD.rewardedId, isTesting: AD.testing })
+    .then(() => true)
+    .catch((e) => { N.rwWhy = "load:" + String((e && (e.code || e.message)) || e).slice(0, 50); rwLoad = null; return false; });
+  return rwLoad;
+}
+N.preloadAds = async () => { if (!adsReady) adsReady = initAds(); if ((await adsReady) && canAds && !rwLoad) preloadRewarded(); };
+function showLoadedRewarded() {
   return new Promise((resolve) => {
     let got = false, done = false;
     const fin = (v) => { if (done) return; done = true; hs.forEach((h) => h.then((x) => x.remove())); resolve(v); };
     const hs = [
       AdMob.addListener("onRewardedVideoAdReward", () => { got = true; }),
       AdMob.addListener("onRewardedVideoAdDismissed", () => setTimeout(() => fin(got), 300)),
-      AdMob.addListener("onRewardedVideoAdFailedToShow", () => fin(false)),
+      AdMob.addListener("onRewardedVideoAdFailedToShow", () => { N.rwWhy = "show"; fin(false); }),
     ];
-    AdMob.showRewardVideoAd().then(() => { got = true; }).catch(() => fin(false));
+    AdMob.showRewardVideoAd().then(() => { got = true; }).catch(() => { N.rwWhy = "show"; fin(false); });
   });
+}
+N.rewarded = async () => {
+  N.rwWhy = "";
+  if (!isNative) return false;
+  if (!adsReady) adsReady = initAds();
+  if (!(await adsReady)) { N.rwWhy = "init"; return false; }
+  if (!canAds) { N.rwWhy = "consent"; return false; }
+  let ok = rwLoad ? await withTimeout(rwLoad, 8000) : false;
+  if (!ok) { ok = await withTimeout(preloadRewarded(), 8000); }
+  if (!ok) { await new Promise((r) => setTimeout(r, 1200)); ok = await withTimeout(preloadRewarded(), 8000); }
+  let res = false;
+  if (ok) { rwLoad = null; res = await showLoadedRewarded(); }
+  else if (AD.interstitialId) { // yedek: geçiş reklamı izlendiyse ödül verilir
+    res = await N.interstitial(true);
+    N.rwWhy = res ? "fallback" : (N.rwWhy || "nofill");
+  }
+  setTimeout(() => preloadRewarded(), 1500); // sıradakini hazırla
+  return res;
 };
-N.interstitial = async () => {
+N.interstitial = async (strict) => {
   if (!isNative || !AD.interstitialId) return false;
+  let shown = true;
   try {
     if (!adsReady) adsReady = initAds();
     if (!(await adsReady) || !canAds) return false;
@@ -99,12 +127,12 @@ N.interstitial = async () => {
       const fin = () => { if (done) return; done = true; hs.forEach((h) => h.then((x) => x.remove())); resolve(); };
       const hs = [
         AdMob.addListener("interstitialAdDismissed", fin),
-        AdMob.addListener("interstitialAdFailedToShow", fin),
+        AdMob.addListener("interstitialAdFailedToShow", () => { shown = false; fin(); }),
       ];
-      AdMob.showInterstitial().catch(fin);
+      AdMob.showInterstitial().catch(() => { shown = false; fin(); });
       setTimeout(fin, 90000);
     });
-    return true;
+    return strict ? shown : true;
   } catch (e) { return false; }
 };
 
@@ -134,10 +162,18 @@ const okTx = (t) => t && !t.revocationDate && (t.purchaseState === undefined || 
 const isPend = (t) => t && t.purchaseState !== undefined && t.purchaseState !== null && String(t.purchaseState) === "0";
 N.iapOn = isIOS || platform === "android";
 N.iap = {
+  /* 1.25: toplu sorgu boş/hatalı dönerse ürünler tek tek sorgulanır; bozuk tek bir ürün diğerlerini engellemez */
   async products(ids) {
     if (!N.iapOn) return [];
-    const r = await NativePurchases.getProducts({ productIdentifiers: ids, productType: INAPP });
-    return r.products || [];
+    N.priceWhy = "";
+    try {
+      const r = await NativePurchases.getProducts({ productIdentifiers: ids, productType: INAPP });
+      if (r.products && r.products.length) return r.products;
+      N.priceWhy = "empty";
+    } catch (e) { N.priceWhy = "all:" + String((e && (e.code || e.message)) || e).slice(0, 50); }
+    const one = await Promise.all(ids.map((id) => NativePurchases.getProducts({ productIdentifiers: [id], productType: INAPP })
+      .then((r) => (r.products || [])[0]).catch((e) => { N.priceWhy = N.priceWhy || ("one:" + String((e && (e.code || e.message)) || e).slice(0, 50)); return null; })));
+    return one.filter(Boolean);
   },
   async owned() {
     if (!N.iapOn) return [];
@@ -153,7 +189,7 @@ N.iap = {
       if (okTx(t)) { await rcRecord(id); return "ok"; }
       return "error:tx";
     } catch (e) {
-      const m = String((e && (e.message || e.code)) || e).toLowerCase();
+      const m = (String((e && e.message) || "") + " " + String((e && e.code) || "") + " " + String(e || "")).toLowerCase();
       if (m.includes("cancel")) return "cancel";
       if (m.includes("pending") || m.includes("deferred")) return "pending";
       return "error:" + String((e && (e.code || e.message)) || "?").slice(0, 60);
@@ -172,7 +208,7 @@ if (N.iapOn) {
     if (okTx(t)) rcRecord(t.productIdentifier);
   }).catch(() => {});
 }
-if (isNative && AD.enabled) setTimeout(() => { adsReady = adsReady || initAds(); }, 5000);
+if (isNative && AD.enabled) setTimeout(() => { adsReady = adsReady || initAds(); N.preloadAds(); }, 5000);
 
 /* ---------- Puan isteme (iOS: StoreKit, Android: Play In-App Review) ----------
    Yerel eklenti: ios/App/App/InAppReviewPlugin.swift, android/.../InAppReviewPlugin.java.
