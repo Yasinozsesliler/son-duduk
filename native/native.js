@@ -5,7 +5,7 @@ import { Preferences } from "@capacitor/preferences";
 import { Device } from "@capacitor/device";
 import { AdMob, AdmobConsentStatus } from "@capacitor-community/admob";
 import { NativePurchases, PURCHASE_TYPE } from "@capgo/native-purchases";
-import { Purchases, PURCHASES_ARE_COMPLETED_BY_TYPE, STOREKIT_VERSION } from "@revenuecat/purchases-capacitor";
+import { Purchases, PURCHASES_ARE_COMPLETED_BY_TYPE, STOREKIT_VERSION, PRODUCT_CATEGORY } from "@revenuecat/purchases-capacitor";
 import { LocalNotifications } from "@capacitor/local-notifications";
 import { App } from "@capacitor/app";
 import { FirebaseAnalytics } from "@capacitor-firebase/analytics";
@@ -143,11 +143,38 @@ const RC_KEY_IOS = "appl_eBgQhOtRwbFcSZVutLEBAEogEuR"; // açık SDK anahtarı (
 let rcReady = false;
 const rcQuick = (p) => Promise.race([p, new Promise((r) => setTimeout(r, 4000))]).catch(() => undefined);
 const RC_KEY_ANDROID = "goog_slydLRurgiOzwLNqCEtqhIQJfBR"; // açık SDK anahtarı (gizli değildir)
-if (isIOS || platform === "android") {
+/* 1.27: Android'de RevenueCat kendi satın almasını da tamamlayabilir (YOL'daki gibi yedek yol). Play'e asıl bağlantı
+   (@capgo/native-purchases) ulaşamazsa (NETWORK_ERROR, fiyat gelmiyor vb.) aynı ürün RevenueCat'in Play bağlantısıyla alınır.
+   Ürünler RevenueCat'te "Non-consumable" tanımlı (21 Ara 2026); tanım değişirse RevenueCat ürünü tüketir, oyuncu hakkını kaybeder.
+   iOS'ta RevenueCat yalnızca gözlemci kalır. */
+if (isIOS) {
   Purchases.configure({
-    apiKey: isIOS ? RC_KEY_IOS : RC_KEY_ANDROID,
+    apiKey: RC_KEY_IOS,
     purchasesAreCompletedBy: { type: PURCHASES_ARE_COMPLETED_BY_TYPE.MY_APP, storeKitVersion: STOREKIT_VERSION.STOREKIT_2 },
   }).then(() => { rcReady = true; }).catch(() => {});
+} else if (platform === "android") {
+  Purchases.configure({ apiKey: RC_KEY_ANDROID }).then(() => { rcReady = true; }).catch(() => {});
+}
+const rcWait = async (ms) => { const t0 = Date.now(); while (!rcReady && Date.now() - t0 < ms) await new Promise((r) => setTimeout(r, 150)); return rcReady; };
+/* Android yedek: ürün bilgisi ve fiyatlar RevenueCat üzerinden */
+async function rcProducts(ids) {
+  if (platform !== "android" || !(await rcWait(4000))) return [];
+  try { const r = await Purchases.getProducts({ productIdentifiers: ids, type: PRODUCT_CATEGORY.NON_SUBSCRIPTION }); return r.products || []; }
+  catch (e) { return []; }
+}
+/* Android yedek satın alma: "ok" | "cancel" | "error:rc:..." */
+async function rcBuy(id) {
+  if (platform !== "android" || !(await rcWait(5000))) return "error:rc:notready";
+  try {
+    const [p] = await rcProducts([id]);
+    if (!p) return "error:rc:noproduct";
+    const r = await Purchases.purchaseStoreProduct({ product: p });
+    const ci = r && r.customerInfo;
+    return (r && r.productIdentifier === id) || (ci && (ci.allPurchasedProductIdentifiers || []).includes(id)) ? "ok" : "error:rc:tx";
+  } catch (e) {
+    if (e && (e.userCancelled || String(e.code) === "1")) return "cancel";
+    return "error:rc:" + String((e && (e.code || e.message)) || "?").slice(0, 40);
+  }
 }
 /* iOS: tek işlemi bildirir. Android: Google Play'deki satın almaları RevenueCat'e eşitler. */
 const rcRecord = (id) => (!rcReady ? undefined
@@ -173,16 +200,25 @@ N.iap = {
     } catch (e) { N.priceWhy = "all:" + String((e && (e.code || e.message)) || e).slice(0, 50); }
     const one = await Promise.all(ids.map((id) => NativePurchases.getProducts({ productIdentifiers: [id], productType: INAPP })
       .then((r) => (r.products || [])[0]).catch((e) => { N.priceWhy = N.priceWhy || ("one:" + String((e && (e.code || e.message)) || e).slice(0, 50)); return null; })));
-    return one.filter(Boolean);
+    const got = one.filter(Boolean);
+    if (got.length || platform !== "android") return got;
+    const rc = await rcProducts(ids); // Android: asıl bağlantı fiyat getiremediyse RevenueCat'ten
+    if (rc.length) N.priceWhy = (N.priceWhy || "") + "|rc";
+    return rc;
   },
   async owned() {
     if (!N.iapOn) return [];
-    const r = await NativePurchases.getPurchases({ productType: INAPP, onlyCurrentEntitlements: true });
-    return (r.purchases || []).filter(okTx).map((p) => p.productIdentifier);
+    let ids = [];
+    try { const r = await NativePurchases.getPurchases({ productType: INAPP, onlyCurrentEntitlements: true }); ids = (r.purchases || []).filter(okTx).map((p) => p.productIdentifier); } catch (e) {}
+    if (platform === "android" && rcReady) { // yedek yoldan alınanlar ve Play'e ulaşılamayan cihazlar
+      try { const ci = await rcQuick(Purchases.getCustomerInfo()); const all = (ci && ci.customerInfo && ci.customerInfo.allPurchasedProductIdentifiers) || []; all.forEach((x) => { if (!ids.includes(x)) ids.push(x); }); } catch (e) {}
+    }
+    return ids;
   },
   /* "ok" | "cancel" | "pending" | "error" */
   async buy(id) {
     if (!N.iapOn) return "error";
+    N.lastBuyPath = "";
     try {
       const t = await NativePurchases.purchaseProduct({ productIdentifier: id, productType: INAPP, quantity: 1 });
       if (isPend(t)) return "pending";
@@ -192,7 +228,14 @@ N.iap = {
       const m = (String((e && e.message) || "") + " " + String((e && e.code) || "") + " " + String(e || "")).toLowerCase();
       if (m.includes("cancel")) return "cancel";
       if (m.includes("pending") || m.includes("deferred")) return "pending";
-      return "error:" + String((e && (e.code || e.message)) || "?").slice(0, 60);
+      const err = "error:" + String((e && (e.code || e.message)) || "?").slice(0, 60);
+      if (m.includes("already") && m.includes("own")) return "ok"; // zaten sahip: hakkı aç
+      if (platform === "android" && !m.includes("developer_error")) { // yedek yol (YOL'daki gibi)
+        const r = await rcBuy(id);
+        N.lastBuyPath = "rc:" + r + "|" + err;
+        return r === "ok" || r === "cancel" ? r : err + "|" + r;
+      }
+      return err;
     }
   },
   async restore() {
@@ -271,7 +314,7 @@ N.screen = (name) => {
     const t0 = Date.now();
     let r;
     try { r = await _buy(id); } catch (e) { r = "error:" + String((e && (e.code || e.message)) || "throw").slice(0, 60); }
-    N.track("purchase_result", { sku: String(id), res: String(r).slice(0, 90), ok: r === "ok" ? 1 : 0, secs: Math.round((Date.now() - t0) / 1000), platform });
+    N.track("purchase_result", { sku: String(id), res: String(r).slice(0, 90), ok: r === "ok" ? 1 : 0, via: String(N.lastBuyPath || "").slice(0, 90), secs: Math.round((Date.now() - t0) / 1000), platform });
     return r;
   };
 })();
