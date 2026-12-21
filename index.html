@@ -1,7 +1,18 @@
 <title>Refmania</title>
 <script>/* V22: Android WebView + Mali/PowerVR GPU sürücülerinde backdrop-filter (bulanık arka plan) glCopyTexSubImage2D içinde çöküyordu (Play Vitals: Samsung A32, Redmi Note 9). Android'de bulanıklık kapatılır. */
 (function(){try{if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('noblur');}catch(e){}})();</script>
-<style>html.noblur *,html.noblur *::before,html.noblur *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}</style>
+<style>html.noblur *,html.noblur *::before,html.noblur *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* 1.28: kariyer sigortası ve Premium öncelikli vitrin */
+.sig-box{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;margin:12px 0 0;padding:12px;border-radius:14px;background:linear-gradient(180deg,rgba(61,220,132,.14),rgba(61,220,132,.04));border:1px solid rgba(61,220,132,.5)}
+.sig-box b{display:block;font-size:15px}.sig-box small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
+.sig-box .btn{white-space:nowrap}
+@media (max-width:420px){.sig-box{grid-template-columns:34px minmax(0,1fr)}.sig-box .btn{grid-column:1/-1}}
+.pw-grid.prem-first .pw-prem{background:linear-gradient(180deg,rgba(242,194,48,.13),rgba(242,194,48,.03) 55%),var(--bg2);border:1.5px solid rgba(242,194,48,.6);box-shadow:0 18px 40px -22px rgba(242,194,48,.45);margin-top:8px}
+.pw-grid.prem-first .pw-tam{background:var(--bg2);border:1px solid rgba(61,220,132,.45);box-shadow:none;margin-top:8px}
+.pw.pw2 .pw-grid.prem-first .pw-prem .pw-buy{background:linear-gradient(180deg,#fff1b8 0%,#f3d26e 40%,#d6a637 75%,#b98a24 100%)!important;color:#1d1405!important}
+.pw.pw2 .pw-grid.prem-first .pw-tam .pw-buy{background:linear-gradient(180deg,#ffffff,#d9dee7)!important;color:#0d1b3d!important}
+.pw-ribbon.pw-rib-val{background:linear-gradient(90deg,#3ddc84,#1fa75c);color:#062113}
+</style>
 <meta name="claude:viewport-fit-sides" content="cover">
 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -8320,7 +8331,7 @@ async function buySku(id){
   const res=await N.iap.buy(id);
   if(res==='ok'){ grantSku(id); haptic('success'); toast(skuThanks(id)); afterGrant(); }
   else if(res==='pending') toast('Satın alma onay bekliyor.');
-  else if(String(res).startsWith('error')){ const code=String(res).slice(6); toast(code?`Satın alma tamamlanamadı (${code}). Daha sonra tekrar dene.`:'Satın alma tamamlanamadı. Daha sonra tekrar dene.'); }
+  else if(String(res).startsWith('error')){ const code=String(res).slice(6); toast(code?`Satın alma tamamlanamadı (${code.split('|')[0]}). Daha sonra tekrar dene.`:'Satın alma tamamlanamadı. Daha sonra tekrar dene.'); }
 }
 const buyPremium=()=>buySku(SKU.prem);
 async function restorePremium(){
@@ -12257,6 +12268,84 @@ setTimeout(()=>{ try{ TP(); T('app_open',{}); }catch(e){} },2500);
   // 1.25: fiyat yüklenmemişse oyuncuyu geri çevirmek yerine fiyatı yeniden dener, yine gelmezse satın almayı doğrudan başlatır (mağaza ürünü kendisi sorgular)
   w('buySku',o=>async function(id){ const N=NV(); if(N&&N.iapOn&&!iapDemo()&&!PRICES[id]){ try{ T('purchase_noprice',{sku:String(id||''),why:String(N.priceWhy||'')}); }catch(e){} toast('Mağazaya bağlanılıyor…'); PRICES_TRY=0; PRICES_LOADING=null; try{ await Promise.race([loadPrices(),new Promise(r=>setTimeout(r,5000))]); }catch(e){} } return o.apply(this,arguments); });
 })();
+
+
+// =====================================================
+//   1.28: doğru anda teklif · Premium kariyer sigortası · paket vitrini · daha sık puan isteme
+// =====================================================
+V11G.shield='<path fill-rule="evenodd" d="M12 2l8 3v6c0 5.2-3.4 9.5-8 11-4.6-1.5-8-5.8-8-11V5l8-3zm-1.1 13.6l5.7-5.7-1.4-1.4-4.3 4.3-2.1-2.1-1.4 1.4z"/>';
+PERKS_PREM.unshift(['shield','Kariyer sigortası','Her sezon 2 kötü maçı sicilinden sil, klasman düşüşüne kurulda itiraz et.']);
+Object.assign(PW_HEAD,{
+  sicil:['Kariyer sigortası','Premium ile bu maçı sicilinden sil: sezon ortalaman korunur, kaybettiğin itibar geri gelir.'],
+  kurtar:['Zor bir maçtı','Premium’un kariyer sigortası bu maçı sezon ortalamandan siler, kaybettiğin itibarı geri verir.'],
+  terfiyakin:['Terfiye çok yakınsın!','Sezon ortalaman terfi çizgisinin hemen altında. Premium ile kötü maçlarını sicilinden sil, terfiyi kaçırma.'],
+  dusme:['Klasman tehlikede','Sezon ortalaman düşme çizgisine yaklaştı. Premium ile kötü maçlarını sicilinden sil, gerekirse kurula itiraz et.'],
+  derbiK:['Derbiyi tertemiz yönettin!','Büyük maçların hakemi oldun. Premium ile reklamsız oyna, ödüllerini anında al.']
+});
+const SIG_N=2, SIG_REASONS=['sicil','kurtar','terfiyakin','dusme','itiraz','kurulpro'];
+let SIG_WANT=null;
+function sigLeft(){ if(!S) return 0; if(!S.sig||S.sig.s!==S.season) S.sig={s:S.season,n:0}; return Math.max(0,SIG_N-S.sig.n); }
+function sigEligible(r){ try{ return !!(r&&S&&!r.auto&&!r.sigDone&&r.fx&&(r.fx.kind==='dom'||r.fx.kind==='cup')&&(r.rating||0)<7.8&&S.lastReport===r); }catch(e){ return false; } }
+function sigApply(r){
+  if(!sigEligible(r)||!isPremium()||sigLeft()<=0) return false;
+  const d=S.stats.dom, i=d.lastIndexOf(r.rating); if(i<0) return false;
+  d.splice(i,1); r.sigDone=true; S.sig.n++;
+  if((r.repD||0)<0) S.rep=clamp(S.rep-r.repD,0,100);
+  save(); haptic('success'); toast('Maç sicilinden silindi. Sezon ortalaman: '+avg(d).toFixed(2));
+  try{ T('sig_use',{m:String(S.totals.matches)}); }catch(e){}
+  return true;
+}
+function sigBox(r){ try{
+  if(!sigEligible(r)||document.querySelector('.sig-box')) return;
+  const prem=isPremium(), left=sigLeft(); if(prem&&left<=0) return;
+  const rw=document.querySelector('.rewards'); if(!rw) return;
+  const old=document.querySelector('.rw-prem'); if(old) old.remove();
+  const note=prem?'Bu sezon kalan hakkın: '+left:'Premium hakemlere özel. Her sezon 2 hak.';
+  rw.insertAdjacentHTML('afterend',`<div class="sig-box">${v11g('shield','#3ddc84',30)}<div><b>Kariyer sigortası</b><small>Bu maçı sicilinden sil: sezon ortalaman korunur, kaybettiğin itibar geri gelir. ${note}</small></div><button class="btn sm primary" id="bSig">${prem?'Sicilden sil':'👑 Premium ile sil'}</button></div>`);
+  try{ T('sig_view',{prem:prem?1:0}); }catch(e){}
+  $('#bSig').onclick=()=>{ if(!isPremium()){ SIG_WANT=r; openPaywall('sicil'); return; } if(sigApply(r)){ const b=document.querySelector('.sig-box'); if(b) b.remove(); } };
+}catch(e){} }
+(function(){
+  const w=(name,fn)=>{ try{ const o=window[name]; if(typeof o!=='function') return; window[name]=fn(o); }catch(e){} };
+  // rapor ekranı: kötü maçta kariyer sigortası kutusu
+  w('v11ReportExtras',o=>function(r){ const x=o.apply(this,arguments); sigBox(r); return x; });
+  // paket alındıktan sonra: sigorta için geldiyse maçı hemen sil, sonra mutlu anda puan iste
+  w('afterGrant',o=>function(){ const x=o.apply(this,arguments); try{ const r=SIG_WANT||(S&&S.lastReport); SIG_WANT=null; if(isPremium()&&sigEligible(r)&&LAST_PW&&SIG_REASONS.includes(LAST_PW)) setTimeout(()=>sigApply(r),600); }catch(e){} try{ reviewMoment(); }catch(e){} return x; });
+  // doğru anlar: terfi yarışı / düşme hattı (sezonda bir kez), harika maç (8,6+; en fazla 3 günde bir)
+  w('finishMatch',o=>function(){ const m=M; const x=o.apply(this,arguments); try{
+    const r=S&&S.lastReport; if(!m||m.auto||!r||r.auto||isPremium()||hasAll()) return x;
+    if(r.rating>=8.6&&r.rating<9) goodOffer('harika');
+    const d=S.stats.dom, a=avg(d); S.sigOff=S.sigOff||{};
+    if(home()&&d.length>=6&&S.week>=16&&!PENDING_OFFER){
+      if(S.tier<4&&a>=7.95&&a<8.35&&S.sigOff.t!==S.season){ S.sigOff.t=S.season; PENDING_OFFER='terfiyakin'; }
+      else if(S.tier>0&&a>=7.5&&a<7.95&&S.sigOff.d!==S.season){ S.sigOff.d=S.season; PENDING_OFFER='dusme'; }
+    }
+  }catch(e){} return x; });
+  // puan isteme: 2. maçtan sonra, 7 günde bir (Apple ve Google kendi sınırlarını ayrıca uygular)
+  w('reviewMoment',()=>function(){ try{ if(!S||S.totals.matches<2) return; const now=Date.now(); if(now-(RV.last||0)<7*DAY1) return; if((RV.n||[]).filter(t=>now-t<365*DAY1).length>=12) return; PENDING_REVIEW=true; }catch(e){} });
+  w('afterReport',o=>function(){ try{ const r=S&&S.lastReport; if(r&&!r.auto&&(r.rating||0)>=7.5) reviewMoment(); }catch(e){} return o.apply(this,arguments); });
+  // vitrin: Premium öne, kariyer sigortası en üstte
+  w('openPaywall',o=>function(reason){ LAST_PW=reason||'shop'; const x=o.apply(this,arguments); try{ pwArrange(LAST_PW); }catch(e){ console.warn('pw128',e); } return x; });
+})();
+var LAST_PW=null;
+function pwArrange(reason){
+  const pw=document.querySelector('#modal .pw'); if(!pw||hasAll()||isPremium()) return;
+  const grid=pw.querySelector('.pw-grid'), prem=pw.querySelector('.pw-prem'), tam=pw.querySelector('.pw-tam'); if(!grid||!prem||!tam) return;
+  const career=SIG_REASONS.includes(reason);
+  let hg=false; try{ hg=hgActive(); }catch(e){}
+  const lead=career||(!currentDeal()&&!hg&&!DEAL_KINDS.includes(reason));
+  // vitrin kutucukları: kariyer sigortası ilk sırada
+  const show=pw.querySelector('.pw-show');
+  if(show&&!show.querySelector('.pw-sh-sig')) show.insertAdjacentHTML('afterbegin',`<figure class="pw-sh pw-sh-sig"><img src="scenes/sari.jpg" alt="" loading="lazy"><figcaption><b>Kariyer sigortası</b><small>Kötü maçlar sicilinden silinir, terfi yolun açık kalır</small></figcaption></figure>`);
+  if(!lead) return;
+  grid.classList.add('prem-first'); grid.insertBefore(prem,tam);
+  const rb=tam.querySelector('.pw-ribbon'); if(rb){ rb.textContent='En iyi değer'; rb.classList.add('pw-rib-val'); }
+  if(!prem.querySelector('.pw-ribbon')) prem.insertAdjacentHTML('afterbegin',`<span class="pw-ribbon">${career?'Kariyerini koru':'En çok tercih edilen'}</span>`);
+  const pb=prem.querySelector('.pw-buy'); if(pb) pb.classList.add('primary');
+  const tb=tam.querySelector('.pw-buy'); if(tb) tb.classList.remove('primary');
+  const cta=pw.querySelector('.pw-cta'); if(cta){ const c=[...cta.children]; c.forEach(b=>{ const isP=b.dataset.sku===(pb&&pb.dataset.sku); b.classList.toggle('pri',isP); b.classList.toggle('sec',!isP); }); }
+  pw.querySelector('.pw-body').scrollTop=0;
+}
 
 try{ setTimeout(r3Load,400); }catch(e){}
 </script>
