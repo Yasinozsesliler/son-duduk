@@ -21,9 +21,9 @@ window.KB_IAP={
 try{NP.addListener('transactionUpdated',function(t){if(ok(t)&&window.KB_IAP_UPDATE)window.KB_IAP_UPDATE(t.productIdentifier)})}catch(e){}
 })();
 // Reklamlar (AdMob + GDPR onay formu + iOS takip izni). Kimlikler: aşağıdaki KB_AD.
-// Gerçek kimlikler gelene kadar Google'ın test reklamları gösterilir (testing: true). Bkz. KURULUM.md "Reklamlar".
+// AdMob (yasinozsesliler2231): uygulama ca-app-pub-6387108639379747~5661184776, ödüllü khanborn_odullu, geçiş khanborn_gecis.
 (function(){var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;
-var KB_AD={testing:true,rewardedId:'ca-app-pub-3940256099942544/1712485313',interstitialId:'ca-app-pub-3940256099942544/4411468910'};
+var KB_AD={testing:false,rewardedId:'ca-app-pub-6387108639379747/8462432929',interstitialId:'ca-app-pub-6387108639379747/2396727180'};
 var AM=(C.Plugins&&C.Plugins.AdMob)||(C.registerPlugin&&C.registerPlugin('AdMob'));if(!AM)return;
 var hazir=null,izin=true,rwYuk=null;
 function bas(){return AM.initialize({initializeForTesting:KB_AD.testing}).then(function(){

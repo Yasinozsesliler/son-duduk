@@ -58,12 +58,10 @@ silip yeniden yükleyen oyuncunun paketleri geri gelir.
 
 ## Reklamlar (AdMob)
 
-Şimdilik Google'ın **test reklamları** gösterilir. Gerçek reklam için:
-
-1. AdMob → Uygulamalar → **Uygulama ekle** → iOS → Khanborn (App Store'da yoksa "listelenmemiş" seç).
-2. İki reklam birimi aç: **Ödüllü** (adı `khanborn_odullu`) ve **Geçiş** (adı `khanborn_gecis`).
-3. Üç kimliği Claude'a gönder: uygulama kimliği (`ca-app-pub-…~…`), ödüllü ve geçiş birimi (`ca-app-pub-…/…`).
-   Claude `ios/App/App/Info.plist` (GADApplicationIdentifier) ve `public/native.js` (KB_AD) içine yazar, `testing` kapanır.
+AdMob hesabı: yasinozsesliler2231. Uygulama `ca-app-pub-6387108639379747~5661184776`,
+ödüllü birim `khanborn_odullu` (`…/8462432929`), geçiş birimi `khanborn_gecis` (`…/2396727180`).
+Uygulama App Store'a çıkınca AdMob'da Khanborn → Uygulama ayarları → **Mağaza ekle** ile App Store kaydına bağlanmalı.
+Kendi reklamlarına tıklama (hesap kapanabilir).
 
 Oyundaki kurallar:
 - **Ödüllü (oyuncu seçer):** akın sonu 2 kat altın, ikinci şans, ambarı 2 kat toplama, günlük sandık, günlük ödülü 2 katına çıkarma,
