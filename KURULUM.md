@@ -26,7 +26,33 @@ Depo → **Actions → iOS release (TestFlight / App Store) → Run workflow**, 
 
 ## App Store'a çıkmadan önce
 
-- Satın almalar ve reklamlar şimdilik deneme ekranı: TestFlight'ta herkes Premium'u bedava alabilir.
-  Yayından önce RevenueCat ve AdMob bağlanacak (oyundaki `odeme()` ve `reklam()` noktaları hazır).
+- Reklamlar şimdilik deneme ekranı. Yayından önce AdMob bağlanacak (oyundaki `reklam()` noktası hazır).
 - Kayıt şimdilik WebView'in kendi deposunda. Yayından önce Preferences eklentisine taşınacak.
 - Mağaza metinleri, ekran görüntüleri, gizlilik sayfası.
+
+## Satın almalar (StoreKit 2)
+
+Oyundaki her satın alma App Store'dan gerçek ürün olarak alınır (`@capgo/native-purchases`, Refmania'daki eklenti).
+Hepsi bir kere alınan (non-consumable) ürün, 21 tane:
+
+| Ürün | Kimlik | ABD | Türkiye |
+|---|---|---|---|
+| Premium (7 görünüm paketi dahil) | `com.ozsstudio.khanborn.premium` | 7,99 $ | 249,99 ₺ |
+| Kurucu Paketi | `…kurucu` | 2,99 $ | 79,99 ₺ |
+| Gök Börü, Altın Otağ, Gölge Kam, Valhalla, Firavun, Olimpos, Şogun paketleri | `…gok`, `…altinp`, `…golgep`, `…kuzey`, `…nil`, `…olimp`, `…dogu` | 2,99 $ | 89,99 ₺ |
+| Tulpar Paketi | `…binekp` | 3,99 $ | 119,99 ₺ |
+| Alp kostümleri, hepsi | `…alpset` | 9,99 $ | 299,99 ₺ |
+| 10 tek alp kostümü | `…s_alp`, `…s_okcu`, `…s_asena`, `…s_kam`, `…s_bamsi`, `…s_tomris`, `…s_bryn`, `…s_akhi`, `…s_kaede`, `…s_medj` | 1,99 $ | 49,99 ₺ |
+
+Diğer ülkelerde App Store ABD fiyatının kur karşılığını kullanır. Fiyatlar oyunda App Store'dan gelir (oyuncunun para birimiyle).
+
+**Ürünleri App Store Connect'te açmak:** uygulama App Store Connect'te oluşturulduktan sonra
+Depo → **Actions → Uygulama içi ürünler → Run workflow → hepsi**. Script 21 ürünü Türkçe ve İngilizce ad, açıklama,
+fiyat, bütün ülkeler, inceleme notu ve inceleme ekran görüntüsüyle (`store/iap_review.png`) oluşturur. Tekrar çalıştırmak güvenlidir.
+Ürünler ilk sürümle birlikte incelemeye gider: sürüm hazır olunca aynı workflow'u **submit** ve sürüm numarasıyla çalıştır.
+
+Ön koşul: App Store Connect → İş (Business) altında **Ücretli Uygulamalar sözleşmesi** imzalı, banka ve vergi bilgileri tamam olmalı (Refmania için yapıldıysa hazırdır).
+
+**Test:** ürünler App Store Connect'te "Gönderime hazır" olunca TestFlight'ta satın almalar sandbox'ta ücretsiz denenebilir.
+Oyunda Mağaza ve Ayarlar'da "Satın alımları geri yükle" düğmesi var. Oyun açılışta da sahip olunan ürünleri sessizce kontrol eder,
+silip yeniden yükleyen oyuncunun paketleri geri gelir.

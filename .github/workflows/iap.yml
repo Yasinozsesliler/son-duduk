@@ -1,0 +1,38 @@
+name: Uygulama içi ürünler (App Store Connect)
+on:
+  workflow_dispatch:
+    inputs:
+      islem:
+        description: "hepsi = 21 ürünü oluştur/güncelle, metin = sadece ad ve açıklamalar, submit = ürünleri sürümle incelemeye ekle"
+        required: true
+        default: hepsi
+        type: choice
+        options: [hepsi, metin, submit]
+      surum:
+        description: "submit için sürüm (ör. 1.0) ve isteğe bağlı build numarası, boşlukla"
+        required: false
+        default: "1.0"
+jobs:
+  iap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyjwt cryptography requests
+      - name: App Store Connect anahtarı
+        env: { ASC_KEY_P8_BASE64: "${{ secrets.ASC_KEY_P8_BASE64 }}" }
+        run: echo "$ASC_KEY_P8_BASE64" | base64 -d > "$RUNNER_TEMP/asc.p8"
+      - name: Ürünler
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_PATH: ${{ runner.temp }}/asc.p8
+          ISLEM: ${{ inputs.islem }}
+          SURUM: ${{ inputs.surum }}
+        run: |
+          case "$ISLEM" in
+            hepsi) python3 scripts/asc_iap.py ;;
+            metin) python3 scripts/asc_iap.py metin ;;
+            submit) python3 scripts/asc_iap.py submit $SURUM ;;
+          esac
