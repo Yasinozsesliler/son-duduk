@@ -1,2 +1,2 @@
 1.0
-# build 2: gerçek AdMob kimlikleri
+# build 3: güvenli alan, dil, gizlilik bağlantıları, Kurucu Paketi görünür

@@ -1,3 +1,7 @@
+// Dil: ilk açılışta cihaz diline göre (Türkçe değilse İngilizce), sonra oyuncunun Ayarlar'daki seçimi.
+(function(){var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;try{
+var l=localStorage.getItem('kb_lang');if(!l){var d=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase();l=d.indexOf('tr')===0?'tr':'en';localStorage.setItem('kb_lang',l)}
+var en=/en\.html$/.test(location.pathname);if(l==='en'&&!en)location.replace('en.html');else if(l==='tr'&&en)location.replace('index.html');}catch(e){}})();
 // Yerel köprü: açılış ekranı, durum çubuğu, Android geri tuşu. Tarayıcıda zararsız.
 (function(){var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var P=C.Plugins||{};
 document.documentElement.classList.add('native');
