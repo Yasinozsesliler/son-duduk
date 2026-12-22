@@ -12,8 +12,12 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install pyjwt cryptography requests
       - name: App Store Connect anahtarı
-        env: { ASC_KEY_P8_BASE64: "${{ secrets.ASC_KEY_P8_BASE64 }}" }
-        run: echo "$ASC_KEY_P8_BASE64" | base64 -d > "$RUNNER_TEMP/asc.p8"
+        env: { P8_RAW: "${{ secrets.ASC_KEY_P8_BASE64 }}" }
+        run: |
+          KEYFILE="$RUNNER_TEMP/asc.p8"
+          if printf '%s' "$P8_RAW" | grep -q "BEGIN PRIVATE KEY"; then printf '%s\n' "$P8_RAW" | tr -d '\r' > "$KEYFILE"
+          else printf '%s' "$P8_RAW" | tr -d ' \r\n\t' | base64 --decode > "$KEYFILE" 2>/dev/null || true; fi
+          openssl pkey -in "$KEYFILE" -noout && echo "anahtar tamam"
       - name: Ürünler
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
