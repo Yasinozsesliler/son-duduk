@@ -28,6 +28,7 @@ jobs:
           echo "islem=$ISLEM surum=$SURUM build=$BUILD"
           case "$ISLEM" in
             kontrol) python3 scripts/asc_kontrol.py ;;
+            testflight) python3 scripts/testflight-internal.py ;;
             hepsi) python3 scripts/asc_iap.py ;;
             metin) python3 scripts/asc_iap.py metin ;;
             submit) python3 scripts/asc_iap.py submit $SURUM $BUILD ;;
