@@ -1,2 +1,2 @@
-1.0
-# build 3: güvenli alan, dil, gizlilik bağlantıları, Kurucu Paketi görünür
+1.1
+# 1.1: Sefer Pass, boynuz keseleri, hoş geldin teklifi, Premium statüsü, teklif anları

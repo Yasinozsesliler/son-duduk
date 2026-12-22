@@ -16,7 +16,7 @@ def all_pages(path,params=None):
     return out
 
 REVIEW_SHOT=os.path.join(os.path.dirname(__file__),'..','store','iap_review.png')
-NOTE=('All products are one-time non-consumable purchases. Open the Shop (Mağaza) from the Home screen or the gold coin. '
+NOTE=('Horn Pouches are consumable (horns are the in-game premium currency, first purchase of each pouch gives double). Campaign Pass Season 1 is non-consumable and unlocks the paid reward row in Daily (Günlük). The Welcome offer is a discounted Premium shown only for the first 48 hours after install. All other products are one-time non-consumable purchases. Open the Shop (Mağaza) from the Home screen or the gold coin. '
       'Premium skips rewarded ads (rewards are given instantly), lets the storehouse hold 12 hours of income, unlocks the hero Gökbey and includes all seven cosmetic packs. '
       'Cosmetic packs change only looks (outfit, fire, sword trail, wolf or yurt). The Founder Pack adds the hero Asena, two Epic items, 100 horns and 5000 gold. '
       'Restore Purchases is in the Shop and in Settings.')
@@ -42,6 +42,11 @@ PRODUCTS=[
  {'pid':'com.ozsstudio.khanborn.s_kam','ref':'Raven Kam Costume','usd':'1.99','try':'49.99','loc':{'tr':('Kuzgun Kam Kostümü', 'Özel alp kostümü, alpin yoksa o da gelir'),'en-US':('Raven Kam Costume', 'Special hero costume, hero included')}},
  {'pid':'com.ozsstudio.khanborn.s_bamsi','ref':'Grey Stallion Costume','usd':'1.99','try':'49.99','loc':{'tr':('Boz Aygır Kostümü', 'Özel alp kostümü, alpin yoksa o da gelir'),'en-US':('Grey Stallion Costume', 'Special hero costume, hero included')}},
  {'pid':'com.ozsstudio.khanborn.s_tomris','ref':'Golden Tomris Costume','usd':'1.99','try':'49.99','loc':{'tr':('Altın Tomris Kostümü', 'Özel alp kostümü, alpin yoksa o da gelir'),'en-US':('Golden Tomris Costume', 'Special hero costume, hero included')}},
+ {'pid':'com.ozsstudio.khanborn.premium_hg','ref':'Premium Welcome Offer','usd':'5.99','try':'199.99','loc':{'tr':('Premium · Hoş geldin', 'Premium ile aynı, ilk 48 saate özel fiyat'),'en-US':('Premium · Welcome', 'Same as Premium, first 48 hours price')}},
+ {'pid':'com.ozsstudio.khanborn.pass_s1','ref':'Campaign Pass Season 1','usd':'4.99','try':'149.99','loc':{'tr':('Sefer Pass · Sezon 1', '30 kademelik altın ödül yolunu açar'),'en-US':('Campaign Pass · Season 1', 'Unlocks the 30-tier gold reward track')}},
+ {'pid':'com.ozsstudio.khanborn.boynuz1','ref':'Horn Pouch Small','typ':'CONSUMABLE','usd':'0.99','try':'29.99','loc':{'tr':('Küçük Boynuz Kesesi', '100 boynuz, ilk alımda 200'),'en-US':('Small Horn Pouch', '100 horns, 200 on first buy')}},
+ {'pid':'com.ozsstudio.khanborn.boynuz2','ref':'Horn Pouch Medium','typ':'CONSUMABLE','usd':'2.99','try':'89.99','loc':{'tr':('Orta Boynuz Kesesi', '350 boynuz, ilk alımda 700'),'en-US':('Medium Horn Pouch', '350 horns, 700 on first buy')}},
+ {'pid':'com.ozsstudio.khanborn.boynuz3','ref':'Horn Pouch Large','typ':'CONSUMABLE','usd':'6.99','try':'199.99','loc':{'tr':('Büyük Boynuz Kesesi', '1000 boynuz, ilk alımda 2000'),'en-US':('Large Horn Pouch', '1000 horns, 2000 on first buy')}},
 ]
 
 app=call('GET','/v1/apps',params={'filter[bundleId]':'com.ozsstudio.khanborn'})['data'][0]; aid=app['id']
@@ -52,7 +57,7 @@ print('territories',len(territories),'existing',list(existing))
 def ensure(p):
     iap=existing.get(p['pid'])
     if not iap:
-        r=call('POST','/v2/inAppPurchases',{'data':{'type':'inAppPurchases','attributes':{'name':p['ref'],'productId':p['pid'],'inAppPurchaseType':'NON_CONSUMABLE','reviewNote':NOTE,'familySharable':False},'relationships':{'app':{'data':{'type':'apps','id':aid}}}}})
+        r=call('POST','/v2/inAppPurchases',{'data':{'type':'inAppPurchases','attributes':{'name':p['ref'],'productId':p['pid'],'inAppPurchaseType':p.get('typ','NON_CONSUMABLE'),'reviewNote':NOTE,'familySharable':False},'relationships':{'app':{'data':{'type':'apps','id':aid}}}}})
         iap=r.get('data')
         if not iap: return
         print('created',p['pid'],iap['id'])
