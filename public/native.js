@@ -20,3 +20,28 @@ window.KB_IAP={
 };
 try{NP.addListener('transactionUpdated',function(t){if(ok(t)&&window.KB_IAP_UPDATE)window.KB_IAP_UPDATE(t.productIdentifier)})}catch(e){}
 })();
+// Reklamlar (AdMob + GDPR onay formu + iOS takip izni). Kimlikler: aşağıdaki KB_AD.
+// Gerçek kimlikler gelene kadar Google'ın test reklamları gösterilir (testing: true). Bkz. KURULUM.md "Reklamlar".
+(function(){var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;
+var KB_AD={testing:true,rewardedId:'ca-app-pub-3940256099942544/1712485313',interstitialId:'ca-app-pub-3940256099942544/4411468910'};
+var AM=(C.Plugins&&C.Plugins.AdMob)||(C.registerPlugin&&C.registerPlugin('AdMob'));if(!AM)return;
+var hazir=null,izin=true,rwYuk=null;
+function bas(){return AM.initialize({initializeForTesting:KB_AD.testing}).then(function(){
+  return AM.requestConsentInfo().then(function(i){if(i.isConsentFormAvailable&&i.status==='REQUIRED')return AM.showConsentForm().then(function(r){izin=r.canRequestAds!==false});izin=i.canRequestAds!==false}).catch(function(){})
+ }).then(function(){return AM.trackingAuthorizationStatus().then(function(t){if(t.status==='notDetermined')return AM.requestTrackingAuthorization()}).catch(function(){})}).then(function(){return true}).catch(function(){return false})}
+function sure(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(function(){r(false)},ms)})])}
+function yukle(){rwYuk=AM.prepareRewardVideoAd({adId:KB_AD.rewardedId,isTesting:KB_AD.testing}).then(function(){return true}).catch(function(){rwYuk=null;return false});return rwYuk}
+function hazirla(){if(!hazir)hazir=bas();return hazir.then(function(ok){return ok&&izin})}
+function izlet(){return new Promise(function(res){var got=false,bitti=false,hs=[];function fin(v){if(bitti)return;bitti=true;hs.forEach(function(h){h.then(function(x){x.remove()})});res(v)}
+ hs.push(AM.addListener('onRewardedVideoAdReward',function(){got=true}));hs.push(AM.addListener('onRewardedVideoAdDismissed',function(){setTimeout(function(){fin(got)},300)}));hs.push(AM.addListener('onRewardedVideoAdFailedToShow',function(){fin(false)}));
+ AM.showRewardVideoAd().then(function(){got=true}).catch(function(){fin(false)})})}
+function gecis(){return hazirla().then(function(ok){if(!ok)return false;return AM.prepareInterstitial({adId:KB_AD.interstitialId,isTesting:KB_AD.testing}).then(function(){return new Promise(function(res){var bitti=false,hs=[];function fin(v){if(bitti)return;bitti=true;hs.forEach(function(h){h.then(function(x){x.remove()})});res(v)}
+ hs.push(AM.addListener('interstitialAdDismissed',function(){fin(true)}));hs.push(AM.addListener('interstitialAdFailedToShow',function(){fin(false)}));AM.showInterstitial().catch(function(){fin(false)});setTimeout(function(){fin(false)},90000)})}).catch(function(){return false})})}
+window.KB_ADS={
+ rewarded:function(){return hazirla().then(function(ok){if(!ok)return false;var p=rwYuk?sure(rwYuk,8000):Promise.resolve(false);
+  return p.then(function(v){return v||sure(yukle(),8000)}).then(function(v){if(v){rwYuk=null;return izlet()}return gecis()}).then(function(r){setTimeout(yukle,1500);return r})})},
+ interstitial:gecis,
+ gizlilik:function(){return AM.showPrivacyOptionsForm().catch(function(){})}
+};
+setTimeout(function(){hazirla().then(function(ok){if(ok&&!rwYuk)yukle()})},4000);
+})();

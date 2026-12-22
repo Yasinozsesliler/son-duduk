@@ -9,6 +9,7 @@
     "assets": "npx @capacitor/assets generate --ios --iconBackgroundColor '#12121f' --splashBackgroundColor '#12121f' --splashBackgroundColorDark '#12121f'"
   },
   "dependencies": {
+    "@capacitor-community/admob": "^8.5.1",
     "@capacitor/android": "^8.7.1",
     "@capacitor/app": "^8.1.3",
     "@capacitor/core": "^8.7.1",

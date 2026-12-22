@@ -26,7 +26,6 @@ Depo → **Actions → iOS release (TestFlight / App Store) → Run workflow**, 
 
 ## App Store'a çıkmadan önce
 
-- Reklamlar şimdilik deneme ekranı. Yayından önce AdMob bağlanacak (oyundaki `reklam()` noktası hazır).
 - Kayıt şimdilik WebView'in kendi deposunda. Yayından önce Preferences eklentisine taşınacak.
 - Mağaza metinleri, ekran görüntüleri, gizlilik sayfası.
 
@@ -56,3 +55,23 @@ fiyat, bütün ülkeler, inceleme notu ve inceleme ekran görüntüsüyle (`stor
 **Test:** ürünler App Store Connect'te "Gönderime hazır" olunca TestFlight'ta satın almalar sandbox'ta ücretsiz denenebilir.
 Oyunda Mağaza ve Ayarlar'da "Satın alımları geri yükle" düğmesi var. Oyun açılışta da sahip olunan ürünleri sessizce kontrol eder,
 silip yeniden yükleyen oyuncunun paketleri geri gelir.
+
+## Reklamlar (AdMob)
+
+Şimdilik Google'ın **test reklamları** gösterilir. Gerçek reklam için:
+
+1. AdMob → Uygulamalar → **Uygulama ekle** → iOS → Khanborn (App Store'da yoksa "listelenmemiş" seç).
+2. İki reklam birimi aç: **Ödüllü** (adı `khanborn_odullu`) ve **Geçiş** (adı `khanborn_gecis`).
+3. Üç kimliği Claude'a gönder: uygulama kimliği (`ca-app-pub-…~…`), ödüllü ve geçiş birimi (`ca-app-pub-…/…`).
+   Claude `ios/App/App/Info.plist` (GADApplicationIdentifier) ve `public/native.js` (KB_AD) içine yazar, `testing` kapanır.
+
+Oyundaki kurallar:
+- **Ödüllü (oyuncu seçer):** akın sonu 2 kat altın, ikinci şans, ambarı 2 kat toplama, günlük sandık, günlük ödülü 2 katına çıkarma,
+  eksik altının yarısı (günde 3 kez), haftalık boss hakkı, alp deneme, demirci şansı ve efsun taşları, binek yemi, kule ve arena hakları, Talan'da ayağa kalkma.
+- **Geçiş (zorla):** yalnızca kazanılan akından sonra Oba'ya dönerken ve Talan bitip ana menüye dönerken.
+  İlk 5 akında yok, en az 3 akında bir (Talan'da 2 seferde bir), aralarında en az 3 dakika, son 2 dakikada ödüllü izlendiyse yok, kayıptan sonra yok.
+- Premium'da ödüller reklamsız gelir. **Herhangi bir şey satın alan oyuncu hiç geçiş reklamı görmez.**
+- İlk açılışta Avrupa için GDPR onay formu ve iOS'ta takip izni sorulur.
+
+App Store Connect → **Uygulama Gizliliği**: reklam olduğu için "Veri toplanıyor" seçilmeli
+(Kimlik bilgileri: Cihaz kimliği · Kullanım verileri: Reklam verileri · Amaç: Üçüncü taraf reklamcılık). Refmania'daki cevapların aynısı.
