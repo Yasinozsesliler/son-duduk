@@ -2,7 +2,7 @@
 SUBTITLE={'tr':'Efsane avcısı aksiyon RPG','en-US':'Mythic monster slayer RPG'}
 PROMO={'tr':"Altı mitolojinin canavarları kapıya dayandı. Kılıcını çek, alplerini topla, obanı büyüt ve Yeraltı'na kadar uzanan 120 toprağı fethet.",
  'en-US':"Monsters from six mythologies are at the gates. Draw your blade, gather your heroes, grow your camp and conquer 120 lands all the way to the Underworld."}
-KEYWORDS={'tr':'rpg,aksiyon,mitoloji,türk,boss,kılıç,kahraman,fetih,oba,viking,mısır,yunan,samuray,canavar,çevrimdışı',
+KEYWORDS={'tr':'rpg,aksiyon,mitoloji,türk,boss,kılıç,kahraman,fetih,oba,viking,mısır,yunan,samuray,canavar,offline',
  'en-US':'rpg,action,mythology,boss,sword,hero,slayer,norse,viking,egypt,greek,samurai,monster,offline,idle'}
 DESC={'tr':"""Efsanelerin kapıları açıldı. Hepsini kapatmak sana düştü.
 

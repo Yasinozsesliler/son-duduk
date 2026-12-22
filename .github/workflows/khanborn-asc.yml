@@ -31,6 +31,7 @@ jobs:
             testflight) python3 scripts/testflight-internal.py ;;
             meta) python3 scripts/asc_meta.py meta ;;
             durum) python3 scripts/asc_meta.py durum ;;
+            gonder) python3 scripts/asc_iap.py submit $SURUM $BUILD && python3 scripts/asc_meta.py submit ;;
             hepsi) python3 scripts/asc_iap.py ;;
             metin) python3 scripts/asc_iap.py metin ;;
             submit) python3 scripts/asc_iap.py submit $SURUM $BUILD ;;

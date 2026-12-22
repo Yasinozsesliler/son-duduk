@@ -27,7 +27,7 @@ if cmd=='meta':
         print('appinfo',loc,'ok' if r.get('data') else 'err')
     ar=call('GET',f'/v1/appInfos/{iid}/ageRatingDeclaration')['data'];keys=set(ar['attributes']);print('age keys',sorted(keys))
     want={'alcoholTobaccoOrDrugUseOrReferences':'NONE','contests':'NONE','gamblingSimulated':'NONE','horrorOrFearThemes':'INFREQUENT_OR_MILD','matureOrSuggestiveThemes':'NONE','medicalOrTreatmentInformation':'NONE','profanityOrCrudeHumor':'NONE','sexualContentGraphicAndNudity':'NONE','sexualContentOrNudity':'NONE','violenceCartoonOrFantasy':'FREQUENT_OR_INTENSE','violenceRealistic':'NONE','violenceRealisticProlongedGraphicOrSadistic':'NONE','gunsOrOtherWeapons':'NONE',
-      'gambling':False,'unrestrictedWebAccess':False,'lootBox':False,'advertising':True,'ageAssurance':False,'healthOrWellnessTopics':False,'messagingAndChat':False,'parentalControls':False,'userGeneratedContent':False,'kidsAgeBand':None}
+      'gambling':False,'socialMedia':False,'sharedLocation':False,'datingAndRelationships':False,'unrestrictedWebAccess':False,'lootBox':False,'advertising':True,'ageAssurance':False,'healthOrWellnessTopics':False,'messagingAndChat':False,'parentalControls':False,'userGeneratedContent':False,'kidsAgeBand':None}
     at={k:v for k,v in want.items() if k in keys}
     r=call('PATCH',f"/v1/ageRatingDeclarations/{ar['id']}",{'data':{'type':'ageRatingDeclarations','id':ar['id'],'attributes':at}});print('age','ok' if r.get('data') else 'err',json.dumps(r.get('data',{}).get('attributes',{}))[:600])
     r=call('PATCH',f'/v1/appStoreVersions/{vid}',{'data':{'type':'appStoreVersions','id':vid,'attributes':{'copyright':'2026 OZS Studio','releaseType':'AFTER_APPROVAL'}}});print('version attrs','ok' if r.get('data') else 'err')
@@ -56,6 +56,7 @@ if cmd=='meta':
         kind='APP_IPHONE_67'
         sid=sets[kind]['id'] if kind in sets else call('POST','/v1/appScreenshotSets',{'data':{'type':'appScreenshotSets','attributes':{'screenshotDisplayType':kind},'relationships':{'appStoreVersionLocalization':{'data':{'type':'appStoreVersionLocalizations','id':L['id']}}}}})['data']['id']
         old=call('GET',f'/v1/appScreenshotSets/{sid}/appScreenshots',params={'limit':50})['data']
+        if len(old)==len(glob.glob(f'store/screenshots/{src}/iphone_*.png')) and all((x['attributes'].get('assetDeliveryState') or {}).get('state')=='COMPLETE' for x in old):print('screenshots already ok',loc);continue
         for sh in old:call('DELETE',f"/v1/appScreenshots/{sh['id']}")
         for f in sorted(glob.glob(f'store/screenshots/{src}/iphone_*.png')):
             data=open(f,'rb').read();fn=os.path.basename(f)
@@ -69,6 +70,12 @@ if cmd=='meta':
         for s in call('GET',f"/v1/appStoreVersionLocalizations/{L['id']}/appScreenshotSets")['data']:
             sts=[(sh['attributes'].get('assetDeliveryState') or {}).get('state') for sh in call('GET',f"/v1/appScreenshotSets/{s['id']}/appScreenshots",params={'limit':50})['data']]
             print('final',L['attributes']['locale'],s['attributes']['screenshotDisplayType'],{k:sts.count(k) for k in set(sts)})
+if cmd=='submit':
+    subs=call('GET','/v1/reviewSubmissions',params={'filter[app]':aid,'filter[state]':'READY_FOR_REVIEW'}).get('data',[])
+    if not subs:print('taslak gönderim yok');sys.exit(1)
+    sid=subs[0]['id'];print('items',json.dumps(call('GET',f'/v1/reviewSubmissions/{sid}/items').get('data',[]))[:600])
+    r=call('PATCH',f'/v1/reviewSubmissions/{sid}',{'data':{'type':'reviewSubmissions','id':sid,'attributes':{'submitted':True}}})
+    print('GÖNDERİLDİ',json.dumps(r.get('data',{}).get('attributes',{})))
 if cmd=='durum':
     for L in call('GET',f'/v1/appStoreVersions/{vid}/appStoreVersionLocalizations')['data']:print('loc',L['attributes']['locale'],len(L['attributes'].get('description') or ''))
     print('build',call('GET',f'/v1/appStoreVersions/{vid}/build').get('data'))
