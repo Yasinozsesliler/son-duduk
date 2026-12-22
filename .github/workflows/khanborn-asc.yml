@@ -1,17 +1,8 @@
-name: Uygulama içi ürünler (App Store Connect)
+name: Khanborn App Store Connect
 on:
-  workflow_dispatch:
-    inputs:
-      islem:
-        description: "hepsi = 21 ürünü oluştur/güncelle, metin = sadece ad ve açıklamalar, submit = ürünleri sürümle incelemeye ekle"
-        required: true
-        default: hepsi
-        type: choice
-        options: [hepsi, metin, submit]
-      surum:
-        description: "submit için sürüm (ör. 1.0) ve isteğe bağlı build numarası, boşlukla"
-        required: false
-        default: "1.0"
+  push:
+    branches: [khanborn]
+    paths: ['.github/asc.txt']
 jobs:
   iap:
     runs-on: ubuntu-latest
@@ -28,11 +19,12 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_PATH: ${{ runner.temp }}/asc.p8
-          ISLEM: ${{ inputs.islem }}
-          SURUM: ${{ inputs.surum }}
         run: |
+          read ISLEM SURUM BUILD < .github/asc.txt
+          echo "islem=$ISLEM surum=$SURUM build=$BUILD"
           case "$ISLEM" in
+            kontrol) python3 scripts/asc_kontrol.py ;;
             hepsi) python3 scripts/asc_iap.py ;;
             metin) python3 scripts/asc_iap.py metin ;;
-            submit) python3 scripts/asc_iap.py submit $SURUM ;;
+            submit) python3 scripts/asc_iap.py submit $SURUM $BUILD ;;
           esac
