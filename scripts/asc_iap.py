@@ -93,6 +93,9 @@ def ensure(p):
     print('availability','ok' if r.get('data') else 'err')
     # inceleme ekran görüntüsü
     cur=call('GET',f'/v2/inAppPurchases/{iid}/appStoreReviewScreenshot').get('data')
+    if cur and (cur['attributes'].get('assetDeliveryState') or {}).get('state')!='COMPLETE':
+        print('review screenshot state',(cur['attributes'].get('assetDeliveryState') or {}).get('state'),'-> yeniden yükleniyor')
+        call('DELETE',f"/v1/inAppPurchaseAppStoreReviewScreenshots/{cur['id']}"); cur=None
     if not cur and os.path.exists(REVIEW_SHOT):
         data=open(REVIEW_SHOT,'rb').read()
         r=call('POST','/v1/inAppPurchaseAppStoreReviewScreenshots',{'data':{'type':'inAppPurchaseAppStoreReviewScreenshots','attributes':{'fileName':'iap_review.png','fileSize':len(data)},'relationships':{'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':iid}}}}})
@@ -103,8 +106,9 @@ def ensure(p):
                 requests.request(op['method'],op['url'],headers={h['name']:h['value'] for h in op['requestHeaders']},data=part)
             call('PATCH',f"/v1/inAppPurchaseAppStoreReviewScreenshots/{sh['id']}",{'data':{'type':'inAppPurchaseAppStoreReviewScreenshots','id':sh['id'],'attributes':{'uploaded':True,'sourceFileChecksum':hashlib.md5(data).hexdigest()}}})
             print('review screenshot uploaded')
-    st=call('GET',f'/v2/inAppPurchases/{iid}').get('data',{}).get('attributes',{}).get('state')
-    print('STATE',p['pid'],st)
+    time.sleep(20); st=call('GET',f'/v2/inAppPurchases/{iid}').get('data',{}).get('attributes',{}).get('state')
+    sh=call('GET',f'/v2/inAppPurchases/{iid}/appStoreReviewScreenshot').get('data')
+    print('STATE',p['pid'],st,'screenshot',sh and (sh['attributes'].get('assetDeliveryState') or {}).get('state'))
 
 def texts(p):
     # yalnızca metinler: ürün adı, açıklama ve inceleme notu (fiyat ve ülkelere dokunmaz)

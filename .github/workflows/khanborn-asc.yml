@@ -33,6 +33,7 @@ jobs:
             durum) python3 scripts/asc_meta.py durum ;;
             gonder) python3 scripts/asc_iap.py submit $SURUM $BUILD && python3 scripts/asc_meta.py submit ;;
             hepsi) python3 scripts/asc_iap.py ;;
+            yeni) python3 scripts/asc_iap.py yeni $SURUM ;;
             metin) python3 scripts/asc_iap.py metin ;;
             submit) python3 scripts/asc_iap.py submit $SURUM $BUILD ;;
           esac
