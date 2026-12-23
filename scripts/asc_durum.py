@@ -29,3 +29,13 @@ if len(sys.argv)>1 and sys.argv[1]=='taslakbosalt':
         for it in call('GET',f"/v1/reviewSubmissions/{s['id']}/items")['data']:
             r=requests.delete(B+f"/v1/reviewSubmissionItems/{it['id']}",headers={'Authorization':'Bearer '+tok()});print('KALDIR',it['id'][:10],r.status_code,r.text[:300])
     for x in call('GET',f'/v1/apps/{aid}/appStoreVersions',params={'limit':3})['data']:print('sürüm sonra',x['attributes']['versionString'],x['attributes']['appStoreState'])
+if len(sys.argv)>1 and sys.argv[1]=='ekran':
+    for x in call('GET',f'/v1/apps/{aid}/appStoreVersions',params={'limit':3})['data']:
+        print('== sürüm',x['attributes']['versionString'],x['attributes']['appStoreState'])
+        for l in call('GET',f"/v1/appStoreVersions/{x['id']}/appStoreVersionLocalizations")['data']:
+            for ss in call('GET',f"/v1/appStoreVersionLocalizations/{l['id']}/appScreenshotSets")['data']:
+                sh=call('GET',f"/v1/appScreenshotSets/{ss['id']}/appScreenshots").get('data',[])
+                print('  ',l['attributes']['locale'],ss['attributes']['screenshotDisplayType'],len(sh),[ (s['attributes'].get('fileName'),(s['attributes'].get('assetDeliveryState') or {}).get('state')) for s in sh][:7])
+    for il in call('GET',f'/v1/apps/{aid}/appInfos')['data']:
+        print('appInfo',il['attributes'].get('appStoreState') or il['attributes'].get('state'))
+        for l in call('GET',f"/v1/appInfos/{il['id']}/appInfoLocalizations")['data']:print('  ',l['attributes']['locale'],l['attributes'].get('name'),'|',l['attributes'].get('subtitle'))
