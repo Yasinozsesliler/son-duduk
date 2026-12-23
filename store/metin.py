@@ -119,24 +119,20 @@ Y MÁS
 • Recompensas diarias, jefe semanal y Bestiario.
 
 El juego es gratis y se juega sin conexión. Incluye anuncios con recompensa opcionales y compras dentro de la app. El juego está en inglés y turco."""
-NEWS_ES="""¡Nuevo: Pase de Campaña! Una ruta de 30 niveles de recompensas cada mes.
-Bolsas de cuernos, con el doble en tu primera compra.
-Efectos de sonido y música reales; temas distintos para menús, incursiones y jefes.
-Nuevos efectos: chispas de golpe crítico, explosiones y humo.
-Personajes más vivos, nuevos iconos y texturas pintadas en cada reino."""
+NEWS_ES="""¡Festival de Año Nuevo! Hasta el 10 de enero: regalos diarios, el jefe Escarcha Negra y copos de nieve para gastar en la tienda del festival.
+Nuevos cosméticos de invierno: abrigo del Padre Escarcha, Fuego de nieve y Rastro de nieve.
+Guardado en la nube: copia tu progreso y recupéralo en otro teléfono con tu código.
+Vibración en golpes críticos, daño y jefes; notificaciones de almacén lleno y recompensa diaria (puedes desactivarlas).
+Saqueo más vivo: monstruos que aparecen, se tambalean, retroceden al ser golpeados y salen volando al morir."""
 
-NEWS={'tr':"""Yeni: Sefer Pass! Her ay 30 kademelik ödül yolu; akınlarla ilerle, ödülleri topla.
-Boynuz keseleri ve ilk alıma özel iki kat boynuz.
-Gerçek ses efektleri ve müzik: kılıç vuruşları, boss kükremesi, at kişnemesi; menü, akın ve boss için ayrı ezgiler.
-Yeni efektler: kritik vuruş kıvılcımları, patlamalar, ölüm dumanı.
-Karakterler canlandı: vurulunca geriye yaslanma, saldırıda atılma, savrulan düşmanlar.
-Yeni ikonlar: eşyalar, silahlar, yetenek ağacı, güçler, ödüller, lig rozetleri ve rütbe armaları.
-Diyarlara boyalı zemin dokuları ve pek çok iyileştirme.""",
-'en-US':"""New: Campaign Pass! A 30-tier reward track every month; raid to progress and claim rewards.
-Horn pouches, with double horns on your first purchase.
-Real sound effects and music: sword hits, boss roars, horse neighs; separate themes for menus, raids and bosses.
-New effects: critical-hit sparks, explosions, death smoke.
-Livelier characters: recoil on hit, attack lunges, enemies flung away.
-New icons for gear, weapons, the skill tree, powers, rewards, league badges and rank crests.
-Painted ground textures for every realm, plus many improvements."""}
+NEWS={'tr':"""Yılbaşı Şenliği başladı! 10 Ocak'a kadar her gün Ayaz Ata'dan hediye, Kara Ayaz boss'u ve şenlik dükkânında harcayacağın kar taneleri.
+Yeni kış görünümleri: Ayaz Ata kürkü, Kar ateşi ve Kar izi.
+Bulut kayıt: ilerlemeni yedekle, telefon değiştirince kayıt kodunla geri yükle.
+Kritik vuruş, hasar ve boss anlarında titreşim; ambar dolunca ve günlük ödül hazır olunca bildirim (Ayarlar'dan kapatılabilir).
+Talan canlandı: canavarlar yerden çıkıyor, sallanıyor, vurulunca geri itiliyor, ölünce savruluyor.""",
+'en-US':"""The New Year Festival is here! Until January 10: daily gifts from Frost Father, the Black Frost boss, and snowflakes to spend in the festival shop.
+New winter looks: Frost Father coat, Snow fire and Snow trail.
+Cloud save: back up your progress and restore it on a new phone with your save code.
+Vibration on critical hits, damage and bosses; notifications when your storehouse is full or your daily reward is ready (can be turned off in Settings).
+Livelier Plunder: monsters rise from the ground, sway, get knocked back on hit and go flying when they fall."""}
 NEWS['en-GB']=NEWS['en-US'];NEWS['es-MX']=NEWS_ES

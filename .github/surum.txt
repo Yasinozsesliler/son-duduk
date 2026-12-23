@@ -1,2 +1,1 @@
-1.1
-# 1.1: RevenueCat + Firebase
+1.2
