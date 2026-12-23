@@ -12,7 +12,7 @@ def call(m,p,body=None,params=None):
     if r.status_code>=400:print('HTTP',r.status_code,m,p,r.text[:700])
     return r.json() if r.text else {}
 aid=call('GET','/v1/apps',params={'filter[bundleId]':'com.ozsstudio.khanborn'})['data'][0]['id']
-V=[x for x in call('GET',f'/v1/apps/{aid}/appStoreVersions',params={'limit':10})['data'] if x['attributes']['appStoreState'] in('PREPARE_FOR_SUBMISSION','DEVELOPER_REJECTED','REJECTED','METADATA_REJECTED')][0];vid=V['id'];print('version',V['attributes']['versionString'],V['attributes']['appStoreState'])
+V=[x for x in call('GET',f'/v1/apps/{aid}/appStoreVersions',params={'limit':10})['data'] if x['attributes']['appStoreState'] in('PREPARE_FOR_SUBMISSION','READY_FOR_REVIEW','DEVELOPER_REJECTED','REJECTED','METADATA_REJECTED')][0];vid=V['id'];print('version',V['attributes']['versionString'],V['attributes']['appStoreState'])
 PRIV='https://ozsstudio.vercel.app/khanborn/privacy.html';SUP='https://ozsstudio.vercel.app/khanborn/support.html'
 cmd=sys.argv[1] if len(sys.argv)>1 else 'meta'
 if cmd=='meta':
