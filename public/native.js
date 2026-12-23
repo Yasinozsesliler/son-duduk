@@ -62,3 +62,18 @@ window.KB_ADS={
 };
 setTimeout(function(){hazirla().then(function(ok){if(ok&&!rwYuk)yukle()})},4000);
 })();
+// Titreşim (window.KB_TIT: 0 hafif, 1 orta, 2 ağır, 3 başarı) ve yerel bildirimler (window.KB_BILDIR)
+(function(){var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;
+var gp=function(n){return(C.Plugins&&C.Plugins[n])||(C.registerPlugin&&C.registerPlugin(n))};
+var HP=gp('Haptics'),son=0;
+window.KB_TIT=function(k){var n=Date.now();if(k<2&&n-son<110)return;son=n;try{if(k===3)HP.notification({type:'SUCCESS'}).catch(function(){});else HP.impact({style:k===2?'HEAVY':k===1?'MEDIUM':'LIGHT'}).catch(function(){})}catch(e){}};
+var LN=gp('LocalNotifications');if(!LN)return;
+var IDS=[1,2,3,4];
+window.KB_BILDIR={
+ izin:function(){try{return LN.requestPermissions().catch(function(){})}catch(e){}},
+ planla:function(L){try{LN.cancel({notifications:IDS.map(function(i){return{id:i}})}).catch(function(){}).then(function(){
+   if(!L||!L.length)return;return LN.checkPermissions().then(function(p){if(!p||p.display!=='granted')return;
+    return LN.schedule({notifications:L.map(function(q){return{id:q.id,title:q.b,body:q.m,schedule:{at:new Date(q.t),allowWhileIdle:true}}})})})}).catch(function(){})}catch(e){}}
+};
+try{LN.addListener('localNotificationActionPerformed',function(a){try{window.KB_LOG&&window.KB_LOG('bildirim_ac',{id:String(a&&a.notification&&a.notification.id)})}catch(e){}})}catch(e){}
+})();

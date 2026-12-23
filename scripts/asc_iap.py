@@ -16,7 +16,7 @@ def all_pages(path,params=None):
     return out
 
 REVIEW_SHOT=os.path.join(os.path.dirname(__file__),'..','store','iap_review.png')
-NOTE=('Horn Pouches are consumable (horns are the in-game premium currency, first purchase of each pouch gives double). Campaign Pass Season 1 is non-consumable and unlocks the paid reward row in Daily (Günlük). The Welcome offer is a discounted Premium shown only for the first 48 hours after install. All other products are one-time non-consumable purchases. Open the Shop (Mağaza) from the Home screen or the gold coin. '
+NOTE=('Horn Pouches are consumable (horns are the in-game premium currency, first purchase of each pouch gives double). Campaign Pass Season 1 is non-consumable and unlocks the paid reward row in Daily (Günlük). The Welcome offer is a discounted Premium shown only for the first 48 hours after install. The New Year Pack (ev_yil) is non-consumable: Home > New Year Festival button (blue) > New Year Pack, available until 10 January 2027. All other products are one-time non-consumable purchases. Open the Shop (Mağaza) from the Home screen or the gold coin. '
       'Premium skips rewarded ads (rewards are given instantly), lets the storehouse hold 12 hours of income, unlocks the hero Gökbey and includes all seven cosmetic packs. '
       'Cosmetic packs change only looks (outfit, fire, sword trail, wolf or yurt). The Founder Pack adds the hero Asena, two Epic items, 100 horns and 5000 gold. '
       'Restore Purchases is in the Shop and in Settings.')
@@ -47,6 +47,7 @@ PRODUCTS=[
  {'pid':'com.ozsstudio.khanborn.boynuz1','ref':'Horn Pouch Small','typ':'CONSUMABLE','usd':'0.99','try':'29.99','loc':{'tr':('Küçük Boynuz Kesesi', '100 boynuz, ilk alımda 200'),'en-US':('Small Horn Pouch', '100 horns, 200 on first buy')}},
  {'pid':'com.ozsstudio.khanborn.boynuz2','ref':'Horn Pouch Medium','typ':'CONSUMABLE','usd':'2.99','try':'89.99','loc':{'tr':('Orta Boynuz Kesesi', '350 boynuz, ilk alımda 700'),'en-US':('Medium Horn Pouch', '350 horns, 700 on first buy')}},
  {'pid':'com.ozsstudio.khanborn.boynuz3','ref':'Horn Pouch Large','typ':'CONSUMABLE','usd':'6.99','try':'199.99','loc':{'tr':('Büyük Boynuz Kesesi', '1000 boynuz, ilk alımda 2000'),'en-US':('Large Horn Pouch', '1000 horns, 2000 on first buy')}},
+ {'pid':'com.ozsstudio.khanborn.ev_yil','ref':'New Year Pack 2027','usd':'2.99','try':'99.99','loc':{'tr':('Yılbaşı Paketi', 'Ayaz Ata kürkü, Kar ateşi, Kar izi ve hediyeler'),'en-US':('New Year Pack', 'Frost Father coat, Snow fire, Snow trail, gifts')}},
 ]
 
 app=call('GET','/v1/apps',params={'filter[bundleId]':'com.ozsstudio.khanborn'})['data'][0]; aid=app['id']
