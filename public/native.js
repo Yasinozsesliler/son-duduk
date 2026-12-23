@@ -9,20 +9,33 @@ window.addEventListener('load',function(){setTimeout(function(){try{P.SplashScre
 try{P.App&&P.App.addListener('backButton',function(){var b=document.getElementById('quit');if(b&&b.offsetParent)return b.click();var h=document.getElementById('cE');if(h&&h.offsetParent)return h.click();P.App.minimizeApp&&P.App.minimizeApp()})}catch(e){}
 try{P.App&&P.App.addListener('appStateChange',function(s){if(!s.isActive&&window.__kaydet)window.__kaydet()})}catch(e){}
 })();
-// Uygulama içi satın alma (StoreKit 2): @capgo/native-purchases. Hepsi tüketilmeyen (non-consumable) ürün.
+// Uygulama içi satın alma: RevenueCat (makbuz doğrulama, geri yükleme, gelir takibi). Kimlikler aynı: com.ozsstudio.khanborn.*
+// Boynuz keseleri tüketilir; diğer hepsi kalıcı (RevenueCat panelinde de öyle tanımlı).
 (function(){var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;
-var NP=(C.Plugins&&C.Plugins.NativePurchases)||(C.registerPlugin&&C.registerPlugin('NativePurchases'));if(!NP)return;
-var T='inapp',ok=function(t){return t&&!t.revocationDate&&(t.purchaseState==null||String(t.purchaseState)==='1')},bek=function(t){return t&&t.purchaseState!=null&&String(t.purchaseState)==='0'};
-var hata=function(e){return String((e&&(e.code||e.message))||e||'?').slice(0,60)};
+var RC=(C.Plugins&&C.Plugins.Purchases)||(C.registerPlugin&&C.registerPlugin('Purchases'));if(!RC)return;
+var AND=C.getPlatform&&C.getPlatform()==='android';
+var hazir=RC.configure({apiKey:AND?'goog_ROGWBWKnJpjDSrIfrjcsXShdizJ':'appl_mTMyoXXfDxSjKipJwWEOpXHubee'}).then(function(){
+  try{if(!localStorage.getItem('kb_rc_sync')){return RC.syncPurchases().catch(function(){}).then(function(){localStorage.setItem('kb_rc_sync','1')})}}catch(e){}}).catch(function(){});
+var tuk=function(id){return /\.boynuz\d$/.test(id)};
+var sahip=function(ci){var o={};((ci&&ci.nonSubscriptionTransactions)||[]).forEach(function(t){var id=t.productIdentifier||t.productId;if(id&&!tuk(id))o[id]=1});((ci&&ci.allPurchasedProductIdentifiers)||[]).forEach(function(id){if(!tuk(id))o[id]=1});return Object.keys(o)};
+var urunler={};var hata=function(e){return String((e&&(e.code||e.message))||e||'?').slice(0,60)};
 window.KB_IAP={
- products:function(ids){return NP.getProducts({productIdentifiers:ids,productType:T}).then(function(r){return r.products||[]}).catch(function(){
-  return Promise.all(ids.map(function(id){return NP.getProducts({productIdentifiers:[id],productType:T}).then(function(r){return(r.products||[])[0]}).catch(function(){return null})})).then(function(a){return a.filter(Boolean)})})},
- owned:function(){return NP.getPurchases({productType:T,onlyCurrentEntitlements:true}).then(function(r){return(r.purchases||[]).filter(ok).map(function(p){return p.productIdentifier})}).catch(function(){return[]})},
- buy:function(id){return NP.purchaseProduct({productIdentifier:id,productType:T,quantity:1,isConsumable:/\.boynuz\d$/.test(id)}).then(function(t){return bek(t)?'pending':ok(t)?'ok':'error:tx'}).catch(function(e){var m=(String(e&&e.message)+' '+String(e&&e.code)+' '+String(e)).toLowerCase();
-  if(m.indexOf('cancel')>=0)return'cancel';if(m.indexOf('pending')>=0||m.indexOf('deferred')>=0)return'pending';if(m.indexOf('already')>=0&&m.indexOf('own')>=0)return'ok';return'error:'+hata(e)})},
- restore:function(){var me=this;return NP.restorePurchases().catch(function(){}).then(function(){return me.owned()})}
+ products:function(ids){return hazir.then(function(){return RC.getProducts({productIdentifiers:ids,type:'NON_SUBSCRIPTION'})}).then(function(r){var a=(r&&r.products)||[];a.forEach(function(p){urunler[p.identifier]=p});return a}).catch(function(){return[]})},
+ owned:function(){return hazir.then(function(){return RC.getCustomerInfo()}).then(function(r){return sahip(r&&r.customerInfo)}).catch(function(){return[]})},
+ buy:function(id){return hazir.then(function(){var p=urunler[id];return p?p:RC.getProducts({productIdentifiers:[id],type:'NON_SUBSCRIPTION'}).then(function(r){return((r&&r.products)||[])[0]})}).then(function(p){if(!p)return'error:urun-yok';
+   return RC.purchaseStoreProduct({product:p}).then(function(){return'ok'}).catch(function(e){var c=String(e&&e.code),m=(String(e&&e.message)+' '+String(e)).toLowerCase();
+    if(e&&e.userCancelled||c==='1'||m.indexOf('cancel')>=0)return'cancel';if(c==='20'||m.indexOf('pending')>=0||m.indexOf('deferred')>=0)return'pending';if(c==='6'||m.indexOf('already')>=0)return'ok';return'error:'+hata(e)})})},
+ restore:function(){return hazir.then(function(){return RC.restorePurchases()}).then(function(r){return sahip(r&&r.customerInfo)}).catch(function(){return window.KB_IAP.owned()})}
 };
-try{NP.addListener('transactionUpdated',function(t){if(ok(t)&&window.KB_IAP_UPDATE)window.KB_IAP_UPDATE(t.productIdentifier)})}catch(e){}
+hazir.then(function(){try{RC.addCustomerInfoUpdateListener(function(ci){if(window.KB_IAP_UPDATE)sahip(ci).forEach(function(id){window.KB_IAP_UPDATE(id)})})}catch(e){}});
+})();
+// Firebase: Analytics olayları (window.KB_LOG) ve Crashlytics (çökme raporları, otomatik).
+(function(){var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;
+var FA=(C.Plugins&&C.Plugins.FirebaseAnalytics)||(C.registerPlugin&&C.registerPlugin('FirebaseAnalytics'));
+var FC=(C.Plugins&&C.Plugins.FirebaseCrashlytics)||(C.registerPlugin&&C.registerPlugin('FirebaseCrashlytics'));
+window.KB_LOG=function(ad,p){try{FA&&FA.logEvent({name:ad,params:p||{}}).catch(function(){})}catch(e){}};
+window.addEventListener('error',function(e){try{FC&&FC.log({message:'js: '+String(e.message).slice(0,200)+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno}).catch(function(){})}catch(x){}});
+window.addEventListener('unhandledrejection',function(e){try{FC&&FC.log({message:'promise: '+String(e.reason&&e.reason.message||e.reason).slice(0,200)}).catch(function(){})}catch(x){}});
 })();
 // Reklamlar (AdMob + GDPR onay formu + iOS takip izni). Kimlikler: aşağıdaki KB_AD.
 // AdMob (yasinozsesliler2231): uygulama ca-app-pub-6387108639379747~5661184776, ödüllü khanborn_odullu, geçiş khanborn_gecis.

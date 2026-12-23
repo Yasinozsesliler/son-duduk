@@ -1,2 +1,2 @@
 1.1
-# 1.1 son: ses, müzik, efektler, karakter canlılığı (macos-15)
+# 1.1: RevenueCat + Firebase
