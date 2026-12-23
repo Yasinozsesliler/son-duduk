@@ -36,7 +36,7 @@ jobs:
             yeni) python3 scripts/asc_iap.py yeni $(head -1 .github/asc.txt | cut -d" " -f2-) ;;
             iapekle) python3 scripts/asc_iap.py submit $SURUM ;;
             metin) python3 scripts/asc_iap.py metin ;;
-            durum2) python3 scripts/asc_durum.py ;;
+            durum2) python3 scripts/asc_durum.py $SURUM ;;
             surumac) python3 scripts/asc_surum.py $SURUM ;;
             submit) python3 scripts/asc_iap.py submit $SURUM $BUILD ;;
           esac

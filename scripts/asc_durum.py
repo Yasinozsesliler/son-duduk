@@ -19,3 +19,8 @@ for s in call('GET','/v1/reviewSubmissions',params={'filter[app]':aid,'limit':6}
 for p in ['premium_hg','pass_s1','boynuz1','boynuz2','boynuz3']:
     r=call('GET',f'/v1/apps/{aid}/inAppPurchasesV2',params={'filter[productId]':'com.ozsstudio.khanborn.'+p}).get('data',[])
     print('ürün',p,r and r[0]['attributes'].get('state'))
+if len(sys.argv)>1 and sys.argv[1]=='boynuz':
+    for p in ['boynuz1','boynuz2','boynuz3']:
+        iid=call('GET',f'/v1/apps/{aid}/inAppPurchasesV2',params={'filter[productId]':'com.ozsstudio.khanborn.'+p})['data'][0]['id']
+        r=requests.post(B+'/v1/inAppPurchaseSubmissions',headers={'Authorization':'Bearer '+tok(),'Content-Type':'application/json'},json={'data':{'type':'inAppPurchaseSubmissions','relationships':{'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':iid}}}}})
+        print('BOYNUZ',p,r.status_code,r.text[:1500])
