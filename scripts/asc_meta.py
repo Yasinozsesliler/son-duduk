@@ -16,13 +16,13 @@ V=[x for x in call('GET',f'/v1/apps/{aid}/appStoreVersions',params={'limit':10})
 PRIV='https://ozsstudio.vercel.app/khanborn/privacy.html';SUP='https://ozsstudio.vercel.app/khanborn/support.html'
 cmd=sys.argv[1] if len(sys.argv)>1 else 'meta'
 if cmd=='meta':
-    call('PATCH',f'/v1/apps/{aid}',{'data':{'type':'apps','id':aid,'attributes':{'contentRightsDeclaration':'DOES_NOT_USE_THIRD_PARTY_CONTENT'}}});print('content rights ok')
+    call('PATCH',f'/v1/apps/{aid}',{'data':{'type':'apps','id':aid,'attributes':{'contentRightsDeclaration':'USES_THIRD_PARTY_CONTENT'}}});print('content rights ok')
     info=[i for i in call('GET',f'/v1/apps/{aid}/appInfos')['data'] if (i['attributes'].get('appStoreState') or i['attributes'].get('state')) not in('READY_FOR_SALE','READY_FOR_DISTRIBUTION')][0];iid=info['id']
     r=call('PATCH',f'/v1/appInfos/{iid}',{'data':{'type':'appInfos','id':iid,'relationships':{'primaryCategory':{'data':{'type':'appCategories','id':'GAMES'}},'primarySubcategoryOne':{'data':{'type':'appCategories','id':'GAMES_ROLE_PLAYING'}},'primarySubcategoryTwo':{'data':{'type':'appCategories','id':'GAMES_ACTION'}}}}});print('category','ok' if r.get('data') else 'err')
     have={l['attributes']['locale']:l for l in call('GET',f'/v1/appInfos/{iid}/appInfoLocalizations')['data']}
-    for loc in('tr','en-US'):
-        at={'name':'Khanborn','subtitle':M.SUBTITLE[loc],'privacyPolicyUrl':PRIV}
-        if loc in have:r=call('PATCH',f"/v1/appInfoLocalizations/{have[loc]['id']}",{'data':{'type':'appInfoLocalizations','id':have[loc]['id'],'attributes':{k:v for k,v in at.items() if k!='name'}}})
+    for loc in M.LOCS:
+        at={'name':M.NAME[loc],'subtitle':M.SUBTITLE[loc],'privacyPolicyUrl':PRIV}
+        if loc in have:r=call('PATCH',f"/v1/appInfoLocalizations/{have[loc]['id']}",{'data':{'type':'appInfoLocalizations','id':have[loc]['id'],'attributes':at}})
         else:r=call('POST','/v1/appInfoLocalizations',{'data':{'type':'appInfoLocalizations','attributes':{'locale':loc,**at},'relationships':{'appInfo':{'data':{'type':'appInfos','id':iid}}}}})
         print('appinfo',loc,'ok' if r.get('data') else 'err')
     ar=call('GET',f'/v1/appInfos/{iid}/ageRatingDeclaration')['data'];keys=set(ar['attributes']);print('age keys',sorted(keys))
@@ -32,8 +32,8 @@ if cmd=='meta':
     r=call('PATCH',f"/v1/ageRatingDeclarations/{ar['id']}",{'data':{'type':'ageRatingDeclarations','id':ar['id'],'attributes':at}});print('age','ok' if r.get('data') else 'err',json.dumps(r.get('data',{}).get('attributes',{}))[:600])
     r=call('PATCH',f'/v1/appStoreVersions/{vid}',{'data':{'type':'appStoreVersions','id':vid,'attributes':{'copyright':'2026 OZS Studio','releaseType':'AFTER_APPROVAL'}}});print('version attrs','ok' if r.get('data') else 'err')
     have={l['attributes']['locale']:l for l in call('GET',f'/v1/appStoreVersions/{vid}/appStoreVersionLocalizations')['data']}
-    for loc in('tr','en-US'):
-        at={'description':M.DESC[loc],'keywords':M.KEYWORDS[loc],'promotionalText':M.PROMO[loc],'supportUrl':SUP,'marketingUrl':'https://ozsstudio.vercel.app/'}
+    for loc in M.LOCS:
+        at={'description':M.DESC[loc],'keywords':M.KEYWORDS[loc],'promotionalText':M.PROMO[loc],'supportUrl':SUP,'marketingUrl':'https://ozsstudio.vercel.app/','whatsNew':M.NEWS[loc]}
         if loc in have:r=call('PATCH',f"/v1/appStoreVersionLocalizations/{have[loc]['id']}",{'data':{'type':'appStoreVersionLocalizations','id':have[loc]['id'],'attributes':at}})
         else:r=call('POST','/v1/appStoreVersionLocalizations',{'data':{'type':'appStoreVersionLocalizations','attributes':{'locale':loc,**at},'relationships':{'appStoreVersion':{'data':{'type':'appStoreVersions','id':vid}}}}})
         print('version loc',loc,'ok' if r.get('data') else 'err')
@@ -48,7 +48,7 @@ if cmd=='meta':
     else:r=call('POST','/v1/appStoreReviewDetails',{'data':{'type':'appStoreReviewDetails','attributes':at,'relationships':{'appStoreVersion':{'data':{'type':'appStoreVersions','id':vid}}}}})
     print('review detail','ok' if r.get('data') else 'err',c['contactFirstName'],c['contactEmail'])
     # ekran görüntüleri
-    SRC={'tr':'tr','en-US':'en'}
+    SRC={'tr':'tr','en-US':'en','en-GB':'en','es-MX':'en'}
     for L in call('GET',f'/v1/appStoreVersions/{vid}/appStoreVersionLocalizations')['data']:
         loc=L['attributes']['locale'];src=SRC.get(loc)
         if not src:continue
@@ -56,7 +56,8 @@ if cmd=='meta':
         kind='APP_IPHONE_67'
         sid=sets[kind]['id'] if kind in sets else call('POST','/v1/appScreenshotSets',{'data':{'type':'appScreenshotSets','attributes':{'screenshotDisplayType':kind},'relationships':{'appStoreVersionLocalization':{'data':{'type':'appStoreVersionLocalizations','id':L['id']}}}}})['data']['id']
         old=call('GET',f'/v1/appScreenshotSets/{sid}/appScreenshots',params={'limit':50})['data']
-        if len(old)==len(glob.glob(f'store/screenshots/{src}/iphone_*.png')) and all((x['attributes'].get('assetDeliveryState') or {}).get('state')=='COMPLETE' for x in old):print('screenshots already ok',loc);continue
+        want=[hashlib.md5(open(f,'rb').read()).hexdigest() for f in sorted(glob.glob(f'store/screenshots/{src}/iphone_*.png'))]
+        if [x['attributes'].get('sourceFileChecksum') for x in old]==want and all((x['attributes'].get('assetDeliveryState') or {}).get('state')=='COMPLETE' for x in old):print('screenshots already ok',loc);continue
         for sh in old:call('DELETE',f"/v1/appScreenshots/{sh['id']}")
         for f in sorted(glob.glob(f'store/screenshots/{src}/iphone_*.png')):
             data=open(f,'rb').read();fn=os.path.basename(f)

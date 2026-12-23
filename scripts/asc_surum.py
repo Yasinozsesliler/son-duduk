@@ -11,20 +11,7 @@ def call(m,p,body=None,params=None):
         time.sleep(5)
     if r.status_code>=400:print('HTTP',r.status_code,m,p,r.text[:700])
     return r.json() if r.text else {}
-NEW={'tr':"""Yeni: Sefer Pass! Her ay 30 kademelik ödül yolu; akınlarla ilerle, ödülleri topla.
-Boynuz keseleri ve ilk alıma özel iki kat boynuz.
-Gerçek ses efektleri ve müzik: kılıç vuruşları, boss kükremesi, at kişnemesi; menü, akın ve boss için ayrı ezgiler.
-Yeni efektler: kritik vuruş kıvılcımları, patlamalar, ölüm dumanı.
-Karakterler canlandı: vurulunca geriye yaslanma, saldırıda atılma, savrulan düşmanlar.
-Yeni ikonlar: eşyalar, silahlar, yetenek ağacı, güçler, ödüller, lig rozetleri ve rütbe armaları.
-Diyarlara boyalı zemin dokuları ve pek çok iyileştirme.""",
-'en-US':"""New: Campaign Pass! A 30-tier reward track every month; raid to progress and claim rewards.
-Horn pouches, with double horns on your first purchase.
-Real sound effects and music: sword hits, boss roars, horse neighs; separate themes for menus, raids and bosses.
-New effects: critical-hit sparks, explosions, death smoke.
-Livelier characters: recoil on hit, attack lunges, enemies flung away.
-New icons for gear, weapons, the skill tree, powers, rewards, league badges and rank crests.
-Painted ground textures for every realm, plus many improvements."""}
+NEW=M.NEWS
 ver=sys.argv[1]
 aid=call('GET','/v1/apps',params={'filter[bundleId]':'com.ozsstudio.khanborn'})['data'][0]['id']
 vs=call('GET',f'/v1/apps/{aid}/appStoreVersions',params={'limit':20})['data']
@@ -36,7 +23,8 @@ call('PATCH',f'/v1/appStoreVersions/{vid}',{'data':{'type':'appStoreVersions','i
 time.sleep(5)
 have={l['attributes']['locale']:l for l in call('GET',f'/v1/appStoreVersions/{vid}/appStoreVersionLocalizations')['data']}
 print('diller',list(have))
-for loc,t in NEW.items():
+for loc in M.LOCS:
+    t=NEW[loc]
     at={'whatsNew':t}
     if loc not in have: at.update({'description':M.DESC[loc],'keywords':M.KEYWORDS[loc],'promotionalText':M.PROMO[loc],'supportUrl':'https://ozsstudio.vercel.app/khanborn/support.html'})
     r=call('PATCH',f"/v1/appStoreVersionLocalizations/{have[loc]['id']}",{'data':{'type':'appStoreVersionLocalizations','id':have[loc]['id'],'attributes':at}}) if loc in have else call('POST','/v1/appStoreVersionLocalizations',{'data':{'type':'appStoreVersionLocalizations','attributes':{'locale':loc,**at},'relationships':{'appStoreVersion':{'data':{'type':'appStoreVersions','id':vid}}}}})

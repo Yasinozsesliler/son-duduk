@@ -1,10 +1,19 @@
-# Khanborn App Store metinleri (tr ve en-US). asc_meta.py bunu okur.
-SUBTITLE={'tr':'Efsane avcısı aksiyon RPG','en-US':'Mythic monster slayer RPG'}
-PROMO={'tr':"Altı mitolojinin canavarları kapıya dayandı. Kılıcını çek, alplerini topla, obanı büyüt ve Yeraltı'na kadar uzanan 120 toprağı fethet.",
- 'en-US':"Monsters from six mythologies are at the gates. Draw your blade, gather your heroes, grow your camp and conquer 120 lands all the way to the Underworld."}
-KEYWORDS={'tr':'rpg,aksiyon,mitoloji,türk,boss,kılıç,kahraman,fetih,oba,viking,mısır,yunan,samuray,canavar,offline',
- 'en-US':'rpg,action,mythology,boss,sword,hero,slayer,norse,viking,egypt,greek,samurai,monster,offline,idle'}
+# Khanborn App Store metinleri. asc_meta.py bunu okur.
+# Türkiye mağazası tr + en-GB anahtar kelimelerini, ABD mağazası en-US + es-MX anahtar kelimelerini birlikte tarar.
+LOCS=['tr','en-US','en-GB','es-MX']
+NAME={'tr':'Khanborn: Türk Mitolojisi RPG','en-US':'Khanborn: Mythology Action RPG','en-GB':'Khanborn: Mythology Action RPG','es-MX':'Khanborn: RPG de Mitología'}
+SUBTITLE={'tr':'İnternetsiz Aksiyon Oyunu','en-US':'Offline Monster Slayer Game','en-GB':'Offline Monster Slayer Game','es-MX':'Acción y monstruos offline'}
+PROMO={'tr':"Yeni: Sefer Pass, gerçek sesler ve müzik, yeni efektler! Altı mitolojinin canavarları kapıda. Kılıcını çek, obanı büyüt ve 120 toprağı fethet.",
+ 'en-US':"New: Campaign Pass, real sound and music, fresh effects! Monsters from six mythologies are at the gates. Draw your blade and conquer 120 lands.",
+ 'es-MX':"¡Nuevo: Pase de Campaña, sonido y música reales, nuevos efectos! Monstruos de seis mitologías están a las puertas. Desenvaina y conquista 120 tierras."}
+PROMO['en-GB']=PROMO['en-US']
+KEYWORDS={'tr':'canavar,savaş,kılıç,boss,kahraman,dede,korkut,tepegöz,bozkurt,göktürk,efsane,okçu,viking,yunan,mısır',
+ 'en-GB':'ejderha,samuray,ortaçağ,zindan,oba,atlı,kurt,alp,destan,avcı,çevrimdışı,roguelike,survivor,oyun',
+ 'en-US':'sword,boss,hero,norse,viking,greek,egypt,samurai,survivor,roguelike,dungeon,warrior,hack,slash',
+ 'es-MX':'odin,thor,zeus,anubis,medusa,dragon,demon,titan,gods,nomad,archer,berserker,loot,brawler,arpg,turkic'}
 DESC={'tr':"""Efsanelerin kapıları açıldı. Hepsini kapatmak sana düştü.
+
+YENİ: Her ay Sefer Pass, gerçek ses efektleri ve müzik, kritik vuruş ve patlama efektleri, canlanan karakterler.
 
 Khanborn, kendi kahramanını sürükleyip canavarları biçtiğin dikey ekran bir aksiyon RPG. Bozkırdan başlayıp Kuzey'in buzlarına, Nil'in kumlarına, Olimpos'un tapınaklarına, Doğu Adaları'na ve en sonunda Yeraltı'na uzanan bir fetih seferine çık.
 
@@ -15,7 +24,7 @@ KENDİ KAHRAMANINLA SAVAŞ
 
 120 TOPRAK, 6 DİYAR, 20 BOSS
 • Tepegöz, Fenrir, Medusa, Yamata no Orochi ve daha nicesi seni bekliyor.
-• Her diyarın kendi canavarları, müziği, kostümleri ve renkleri var.
+• Her diyarın kendi canavarları, kostümleri ve renkleri var.
 • Topraklarını fethet, saatlik gelir topla, baskınlara karşı obanı savun.
 
 ALPLERİNİ TOPLA, OBANI BÜYÜT
@@ -37,6 +46,8 @@ DAHA FAZLASI
 Oyun ücretsizdir ve çevrimdışı oynanır. İsteğe bağlı ödüllü reklamlar ve uygulama içi satın almalar içerir. Herhangi bir satın alma yapan oyuncuya geçiş reklamı gösterilmez.""",
 'en-US':"""The gates of myth are open. Closing them is up to you.
 
+NEW: a Campaign Pass every month, real sound effects and music, critical-hit and explosion effects, livelier characters.
+
 Khanborn is a portrait action RPG where you drag your own hero through hordes of monsters. Start on the Steppe and march north to the ice, to the sands of the Nile, the temples of Olympus, the Eastern Isles and finally the Underworld.
 
 FIGHT WITH YOUR OWN HERO
@@ -46,7 +57,7 @@ FIGHT WITH YOUR OWN HERO
 
 120 LANDS, 6 REALMS, 20 BOSSES
 • Tepegöz, Fenrir, Medusa, Yamata no Orochi and many more await.
-• Every realm has its own monsters, music, outfits and colors.
+• Every realm has its own monsters, outfits and colors.
 • Conquer lands, collect hourly income and defend your camp against raids.
 
 GATHER HEROES, GROW YOUR CAMP
@@ -81,3 +92,51 @@ New in 1.1:
 Restore Purchases is at the bottom of the Shop and in Home > Settings. Premium includes all seven look packs, the hero Gökbey, ad-free rewards and no interstitials.
 
 Ads (Google AdMob): rewarded ads are always optional (buttons with the play icon). A small number of interstitial ads may appear only after a won raid, never before the 6th raid, at most once every 3 raids and 3 minutes, and never for players who bought anything. The App Tracking Transparency prompt is shown before ads; ads also work if tracking is declined. EEA players see Google's consent form; it can be reopened in Settings > Ad privacy settings."""
+DESC['en-GB']=DESC['en-US']
+DESC['es-MX']="""Las puertas del mito se han abierto. Cerrarlas depende de ti.
+
+NUEVO: un Pase de Campaña cada mes, efectos de sonido y música reales, efectos de golpes críticos y explosiones, personajes más vivos.
+
+Khanborn es un RPG de acción en vertical: arrastra a tu héroe entre hordas de monstruos y él ataca solo. Empieza en la Estepa y marcha hacia el hielo del Norte, las arenas del Nilo, los templos del Olimpo, las Islas del Este y, por último, el Inframundo.
+
+LUCHA CON TU PROPIO HÉROE
+• Controles con un dedo: tu héroe derrota a los monstruos cercanos automáticamente.
+• Rompe asedios con Embestida y Tambor y desata poderes de batalla en el momento justo.
+• Cacerías, defensa del fuego, asaltos a nidos, escoltas de caravanas y asedios de fortalezas.
+
+120 TIERRAS, 6 REINOS, 20 JEFES
+• Tepegöz, Fenrir, Medusa, Yamata no Orochi y muchos más te esperan.
+• Conquista tierras, cobra ingresos por hora y defiende tu campamento.
+
+HÉROES, CAMPAMENTO Y EQUIPO
+• Asena, Tomris, Bamsı, el Chamán y más luchan a tu lado.
+• Haz crecer tu campamento: yurta, almacén, herrería, bazar, altar, torre y muralla.
+• Cientos de objetos, cinco rarezas, mejoras hasta +9 y encantamientos.
+• Árbol de habilidades, poderes de batalla, clases y rangos.
+
+Y MÁS
+• Torre Infinita, Arena contra héroes rivales y el modo Saqueo de 20 oleadas.
+• Recompensas diarias, jefe semanal y Bestiario.
+
+El juego es gratis y se juega sin conexión. Incluye anuncios con recompensa opcionales y compras dentro de la app. El juego está en inglés y turco."""
+NEWS_ES="""¡Nuevo: Pase de Campaña! Una ruta de 30 niveles de recompensas cada mes.
+Bolsas de cuernos, con el doble en tu primera compra.
+Efectos de sonido y música reales; temas distintos para menús, incursiones y jefes.
+Nuevos efectos: chispas de golpe crítico, explosiones y humo.
+Personajes más vivos, nuevos iconos y texturas pintadas en cada reino."""
+
+NEWS={'tr':"""Yeni: Sefer Pass! Her ay 30 kademelik ödül yolu; akınlarla ilerle, ödülleri topla.
+Boynuz keseleri ve ilk alıma özel iki kat boynuz.
+Gerçek ses efektleri ve müzik: kılıç vuruşları, boss kükremesi, at kişnemesi; menü, akın ve boss için ayrı ezgiler.
+Yeni efektler: kritik vuruş kıvılcımları, patlamalar, ölüm dumanı.
+Karakterler canlandı: vurulunca geriye yaslanma, saldırıda atılma, savrulan düşmanlar.
+Yeni ikonlar: eşyalar, silahlar, yetenek ağacı, güçler, ödüller, lig rozetleri ve rütbe armaları.
+Diyarlara boyalı zemin dokuları ve pek çok iyileştirme.""",
+'en-US':"""New: Campaign Pass! A 30-tier reward track every month; raid to progress and claim rewards.
+Horn pouches, with double horns on your first purchase.
+Real sound effects and music: sword hits, boss roars, horse neighs; separate themes for menus, raids and bosses.
+New effects: critical-hit sparks, explosions, death smoke.
+Livelier characters: recoil on hit, attack lunges, enemies flung away.
+New icons for gear, weapons, the skill tree, powers, rewards, league badges and rank crests.
+Painted ground textures for every realm, plus many improvements."""}
+NEWS['en-GB']=NEWS['en-US'];NEWS['es-MX']=NEWS_ES
