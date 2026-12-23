@@ -12,6 +12,11 @@
 .pw.pw2 .pw-grid.prem-first .pw-prem .pw-buy{background:linear-gradient(180deg,#fff1b8 0%,#f3d26e 40%,#d6a637 75%,#b98a24 100%)!important;color:#1d1405!important}
 .pw.pw2 .pw-grid.prem-first .pw-tam .pw-buy{background:linear-gradient(180deg,#ffffff,#d9dee7)!important;color:#0d1b3d!important}
 .pw-ribbon.pw-rib-val{background:linear-gradient(90deg,#3ddc84,#1fa75c);color:#062113}
+
+/* 1.29: ödeme kapalı uyarısı */
+.pw-down-b{display:grid;gap:8px;margin:0 0 14px;padding:14px;border-radius:14px;background:rgba(255,170,60,.1);border:1px solid rgba(255,170,60,.55)}
+.pw-down-b b{font-size:15px}.pw-down-b small{color:var(--muted);font-size:13px;line-height:1.4}.pw-down-b .chip{justify-self:start}
+.pw.pw-down .pw-buy,.pw.pw-down .pw-cta{opacity:.45}
 </style>
 <meta name="claude:viewport-fit-sides" content="cover">
 
@@ -12346,6 +12351,78 @@ function pwArrange(reason){
   const cta=pw.querySelector('.pw-cta'); if(cta){ const c=[...cta.children]; c.forEach(b=>{ const isP=b.dataset.sku===(pb&&pb.dataset.sku); b.classList.toggle('pri',isP); b.classList.toggle('sec',!isP); }); }
   pw.querySelector('.pw-body').scrollTop=0;
 }
+
+
+// =====================================================
+//   1.29: mağazada olmayan paketleri gizle · ödeme kapalı cihazlar · reklamla Premium denemesi · ilk maça doğrudan
+// =====================================================
+const EXTRA_SKUS=()=>['derbi','finalg','efsh','kural','kasa','kis','sim','zaman','hiz','varoda'].map(k=>SKU[k]).filter(Boolean);
+// mağaza fiyatları geldiyse ama bu paket gelmediyse: mağazada yok (örn. App Store'da tanımlı olmayan Efsane Hakemler)
+function skuMissing(id){ try{ const N=NV(); return !!(N&&N.iapOn&&!iapDemo()&&Object.keys(PRICES).length&&!PRICES[id]&&EXTRA_SKUS().includes(id)); }catch(e){ return false; } }
+function hideMissing(){ try{
+  document.querySelectorAll('.pk-r [data-price]').forEach(el=>{ if(skuMissing(el.dataset.price)){ const r=el.closest('.pk-r'); if(r) r.remove(); } });
+  document.querySelectorAll('.pw-buy[data-sku]').forEach(b=>{ if(skuMissing(b.dataset.sku)&&!b.dataset.miss){ b.dataset.miss='1'; b.disabled=true; b.innerHTML='<em>Bu paket şu an mağazada yok</em>'; } });
+}catch(e){} }
+// ödeme kapalı: fiyatlar hiç gelmiyor ya da satın alma "faturalandırma yok" hatası veriyor (İran gibi ülkeler, Play hesabı olmayan cihazlar)
+const SD_KEY='refmania_storedown';
+let STORE_DOWN=(()=>{ try{ const t=+localStorage.getItem(SD_KEY)||0; return Date.now()-t<3*86400000; }catch(e){ return false; } })();
+let PRICE_FAILS=0;
+function storeDownSet(on,why){ if(STORE_DOWN===on) return; STORE_DOWN=on; try{ on?localStorage.setItem(SD_KEY,String(Date.now())):localStorage.removeItem(SD_KEY); }catch(e){} if(on){ try{ T('store_down',{why:String(why||'').slice(0,60)}); }catch(e){} } }
+const storeDownErr=r=>/BILLING_UNAVAILABLE|rc:noproduct|rc:notready|Billing setup timed out|FEATURE_NOT_SUPPORTED|SERVICE_UNAVAILABLE/i.test(String(r||''));
+// reklamla Premium denemesi (yalnızca ödeme yapılamayan cihazlarda sunulur)
+const PTR_KEY='refmania_premtrial', PTR_MS=2*3600000;
+let PTR_OFF=0;
+function ptrEnd(){ try{ return +localStorage.getItem(PTR_KEY)||0; }catch(e){ return 0; } }
+function ptrOn(){ return !PTR_OFF&&Date.now()<ptrEnd(); }
+function ptrStart(){ const base=Math.max(Date.now(),ptrEnd()); try{ localStorage.setItem(PTR_KEY,String(base+PTR_MS)); }catch(e){} try{ T('prem_trial',{}); }catch(e){} }
+function ptrLeft(){ const m=Math.max(0,Math.round((ptrEnd()-Date.now())/60000)); return m>=60?Math.floor(m/60)+' sa '+(m%60)+' dk':m+' dk'; }
+function storeDownBanner(pw){
+  if(!pw||pw.querySelector('.pw-down-b')) return;
+  pw.classList.add('pw-down');
+  const body=pw.querySelector('.pw-body')||pw; const on=ptrOn();
+  body.insertAdjacentHTML('afterbegin',`<div class="pw-down-b"><b>Bu cihazda mağaza ödemesi şu an kullanılamıyor</b><small>Google Play ya da App Store hesabını ve internet bağlantını kontrol et. O zamana kadar kısa bir reklam izleyerek Premium’u 2 saat ücretsiz kullanabilirsin.</small>${on?'<span class="chip g">Premium denemen açık · kalan '+ptrLeft()+'</span>':''}<button class="btn primary" id="bTrial">▶ Reklam izle: 2 saat Premium</button></div>`);
+  const b=pw.querySelector('#bTrial'); if(b) b.onclick=()=>{ PTR_OFF++; rewarded('Premium deneme',()=>{ ptrStart(); haptic('success'); toast('Premium 2 saat boyunca açık! Kalan: '+ptrLeft()); try{ closePaywall(); }catch(e){} render(); }); PTR_OFF--; };
+}
+(function(){
+  const w=(name,fn)=>{ try{ const o=window[name]; if(typeof o!=='function') return; window[name]=fn(o); }catch(e){} };
+  w('isPremium',o=>function(){ return o.apply(this,arguments)||ptrOn(); });
+  w('loadPrices',o=>function(){ const p=o.apply(this,arguments); Promise.resolve(p).then(()=>{ try{
+    const N=NV(); if(!N||!N.iapOn||iapDemo()) return;
+    if(Object.keys(PRICES).length){ PRICE_FAILS=0; storeDownSet(false); hideMissing(); }
+    else if(++PRICE_FAILS>=2) storeDownSet(true,'prices:'+String(N.priceWhy||'empty'));
+  }catch(e){} }); return p; });
+  // satın alma: mağazada yoksa deneme; ödeme kapalıysa işaretle
+  w('buySku',o=>async function(id){
+    if(skuMissing(id)){ toast('Bu paket şu an mağazada yok.'); return; }
+    const N=NV(); let last=null;
+    if(N&&N.iap&&!N.iap.__sd){ const b=N.iap.buy; N.iap.buy=async function(x){ const r=await b.apply(this,arguments); try{ if(r==='ok') storeDownSet(false); else if(storeDownErr(r)) storeDownSet(true,r); }catch(e){} return r; }; N.iap.__sd=1; }
+    PTR_OFF++; try{ return await o.apply(this,arguments); } finally { PTR_OFF--; }
+  });
+  // paket ekranları: gerçek sahipliğe göre çizilir, denemede "sende" görünmez
+  w('openPaywall',o=>function(){ PTR_OFF++; let x; try{ x=o.apply(this,arguments); } finally { PTR_OFF--; }
+    try{ hideMissing(); const pw=document.querySelector('#modal .pw'); if(pw&&STORE_DOWN&&!OWNED.has(SKU.prem)&&!Object.keys(PRICES).length) storeDownBanner(pw); }catch(e){} return x; });
+  w('packsShop',o=>function(){ const x=o.apply(this,arguments); hideMissing(); return x; });
+  w('restorePremium',o=>function(){ PTR_OFF++; try{ return o.apply(this,arguments); } finally { PTR_OFF--; } });
+})();
+// ilk maça doğrudan: kariyer açıp hiç maça çıkmayanlar (%40) için ilk düdükten sonra maç kendiliğinden başlar
+let FM_DONE=false;
+function firstMatchWatch(ms){
+  if(FM_DONE) return; const t0=Date.now();
+  const iv=setInterval(()=>{ try{
+    if(FM_DONE||Date.now()-t0>ms){ clearInterval(iv); return; }
+    if(!S) return; if(S.totals.matches>0){ FM_DONE=true; clearInterval(iv); return; }
+    const md=$('#modal'), ov=$('#overlay'); if(M||CR||document.querySelector('.tunnel')||(md&&!md.hidden)||(ov&&!ov.hidden)) return;
+    const m=(S.tasks&&S.tasks.matches||[]).find(x=>!x.played); if(!m) return;
+    FM_DONE=true; clearInterval(iv);
+    toast('İlk maçın başlıyor! Tribünler seni bekliyor.');
+    setTimeout(()=>{ try{ const md2=$('#modal'); if(S&&S.totals.matches===0&&(!md2||md2.hidden)){ T('first_auto_match',{}); startMatch(m.id,false); } }catch(e){} },900);
+  }catch(e){} },600);
+}
+(function(){
+  const _fw=firstWhistle; firstWhistle=function(){ const r=_fw.apply(this,arguments); firstMatchWatch(6*60000); return r; };
+  // kariyer açıp çıkan, sonra geri gelen oyuncu: açılışta ilk maça yönlendir
+  setTimeout(()=>{ try{ if(S&&S.totals&&S.totals.matches===0) firstMatchWatch(3*60000); }catch(e){} },2500);
+})();
 
 try{ setTimeout(r3Load,400); }catch(e){}
 </script>
