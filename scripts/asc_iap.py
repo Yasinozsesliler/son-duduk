@@ -158,6 +158,8 @@ elif len(sys.argv)>1 and sys.argv[1]=='submit':
     for p in PRODUCTS:
         iap=existing.get(p['pid'])
         if not iap: print('missing',p['pid']); continue
+        if (iap.get('attributes') or {}).get('state') not in ('READY_TO_SUBMIT',None): continue
+        time.sleep(2)
         r=call('POST','/v1/inAppPurchaseSubmissions',{'data':{'type':'inAppPurchaseSubmissions','relationships':{'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':iap['id']}}}}})
         st=call('GET',f"/v2/inAppPurchases/{iap['id']}").get('data',{}).get('attributes',{}).get('state')
         print('SUBMIT',p['pid'],'ok' if r.get('data') else 'err',st)
