@@ -24,3 +24,8 @@ if len(sys.argv)>1 and sys.argv[1]=='boynuz':
         iid=call('GET',f'/v1/apps/{aid}/inAppPurchasesV2',params={'filter[productId]':'com.ozsstudio.khanborn.'+p})['data'][0]['id']
         r=requests.post(B+'/v1/inAppPurchaseSubmissions',headers={'Authorization':'Bearer '+tok(),'Content-Type':'application/json'},json={'data':{'type':'inAppPurchaseSubmissions','relationships':{'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':iid}}}}})
         print('BOYNUZ',p,r.status_code,r.text[:1500])
+if len(sys.argv)>1 and sys.argv[1]=='taslakbosalt':
+    for s in call('GET','/v1/reviewSubmissions',params={'filter[app]':aid,'filter[state]':'READY_FOR_REVIEW'})['data']:
+        for it in call('GET',f"/v1/reviewSubmissions/{s['id']}/items")['data']:
+            r=requests.delete(B+f"/v1/reviewSubmissionItems/{it['id']}",headers={'Authorization':'Bearer '+tok()});print('KALDIR',it['id'][:10],r.status_code,r.text[:300])
+    for x in call('GET',f'/v1/apps/{aid}/appStoreVersions',params={'limit':3})['data']:print('sürüm sonra',x['attributes']['versionString'],x['attributes']['appStoreState'])
