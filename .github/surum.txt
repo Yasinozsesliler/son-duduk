@@ -1,2 +1,1 @@
-1.2
-# kar dukkani kaydirma duzeltmesi
+1.2.1
