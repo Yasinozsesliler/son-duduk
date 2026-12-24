@@ -39,3 +39,10 @@ if len(sys.argv)>1 and sys.argv[1]=='ekran':
     for il in call('GET',f'/v1/apps/{aid}/appInfos')['data']:
         print('appInfo',il['attributes'].get('appStoreState') or il['attributes'].get('state'))
         for l in call('GET',f"/v1/appInfos/{il['id']}/appInfoLocalizations")['data']:print('  ',l['attributes']['locale'],l['attributes'].get('name'),'|',l['attributes'].get('subtitle'))
+if len(sys.argv)>1 and sys.argv[1]=='iptal':
+    for st in ('WAITING_FOR_REVIEW','IN_REVIEW','UNRESOLVED_ISSUES'):
+        for s in call('GET','/v1/reviewSubmissions',params={'filter[app]':aid,'filter[state]':st})['data']:
+            r=requests.patch(B+f"/v1/reviewSubmissions/{s['id']}",headers={'Authorization':'Bearer '+tok(),'Content-Type':'application/json'},json={'data':{'type':'reviewSubmissions','id':s['id'],'attributes':{'canceled':True}}})
+            print('IPTAL',st,s['id'][:10],r.status_code,r.text[:200])
+    import time as _t;_t.sleep(20)
+    for x in call('GET',f'/v1/apps/{aid}/appStoreVersions',params={'limit':3})['data']:print('sürüm sonra',x['attributes']['versionString'],x['attributes']['appStoreState'])
