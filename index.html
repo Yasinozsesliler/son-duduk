@@ -17,6 +17,10 @@
 .pw-down-b{display:grid;gap:8px;margin:0 0 14px;padding:14px;border-radius:14px;background:rgba(255,170,60,.1);border:1px solid rgba(255,170,60,.55)}
 .pw-down-b b{font-size:15px}.pw-down-b small{color:var(--muted);font-size:13px;line-height:1.4}.pw-down-b .chip{justify-self:start}
 .pw.pw-down .pw-buy,.pw.pw-down .pw-cta{opacity:.45}
+
+/* 1.30: ilk maç rehberi */
+.fm-coach{display:grid;gap:4px;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:rgba(255,211,0,.12);border:1px solid rgba(255,211,0,.55);font-size:13.5px;line-height:1.4}
+.fm-coach>b{font-size:15px;color:#ffd300}
 </style>
 <meta name="claude:viewport-fit-sides" content="cover">
 
@@ -12422,6 +12426,48 @@ function firstMatchWatch(ms){
   const _fw=firstWhistle; firstWhistle=function(){ const r=_fw.apply(this,arguments); firstMatchWatch(6*60000); return r; };
   // kariyer açıp çıkan, sonra geri gelen oyuncu: açılışta ilk maça yönlendir
   setTimeout(()=>{ try{ if(S&&S.totals&&S.totals.matches===0) firstMatchWatch(3*60000); }catch(e){} },2500);
+})();
+
+
+// =====================================================
+//   1.30: SADE İLK MAÇ — tek pozisyon, rehberli karar, ara pencere yok, kısa sürer
+//   + maçtan nerede çıkıldığını ölçen sayaç
+// =====================================================
+(function(){
+  const w=(name,fn)=>{ try{ const o=window[name]; if(typeof o!=='function') return; window[name]=fn(o); }catch(e){} };
+  const isFirst=()=>!!(M&&M.first&&!M.auto);
+  const EASY_T=['penalti_temas','elle_oynama','orta_saha_faul'];
+  w('buildMatch',o=>function(fx){ const m=o.apply(this,arguments); try{
+    if(S&&S.totals&&S.totals.matches<1&&!fx.role){
+      m.first=true;
+      const inc=m.schedule.find(x=>x.kind==='inc')||{kind:'inc',side:0};
+      inc.type=EASY_T.includes(inc.type)?inc.type:EASY_T[ri(0,EASY_T.length-1)]; inc.min=ri(7,10);
+      const q=m.schedule.find(x=>x.kind==='quick');
+      m.schedule=[inc].concat(q?[Object.assign(q,{min:ri(58,66)})]:[]);
+    }
+  }catch(e){} return m; });
+  // maç öncesi ekranı yok: doğrudan başlama düdüğü, 2× hız (ayar kalıcı değişmez)
+  w('prematchUI',o=>function(){ const x=o.apply(this,arguments); try{ if(isFirst()){ const k=$('#bKick'); if(k){ const sp=S.settings.speed, sk=S.settings.skipOn; S.settings.skipOn=false; k.click(); setSpeed(2); S.settings.speed=sp; S.settings.skipOn=sk; M.v13hsAt=[]; } } }catch(e){} return x; });
+  // ilk maçta yardımcı hakem sorgusu, dördüncü hakem telsizi, devre arası ve uzatma seçimi yok
+  w('varCheck',o=>function(){ if(isFirst()) return null; return o.apply(this,arguments); });
+  w('hsOpen',o=>function(){ if(isFirst()) return; return o.apply(this,arguments); });
+  w('halftimeUI',o=>function(resolve){ if(isFirst()){ try{ sceneStop(SC,null); }catch(e){} resolve('dinlen'); M.modal=false; return; } return o.apply(this,arguments); });
+  w('stoppageUI',o=>function(half,rec,resolve){ if(isFirst()){ resolve(rec); M.modal=false; try{ matchBanner('board','+'+rec,'Uzatma'); }catch(e){} return; } return o.apply(this,arguments); });
+  // ilk pozisyon: jest yerine büyük Onayla düğmesi + kısa rehber
+  w('attachGesture',o=>function(){ if(isFirst()) return; return o.apply(this,arguments); });
+  w('incidentMain',o=>function(inc){ const x=o.apply(this,arguments); try{ if(isFirst()){
+    const put=()=>{ const dec=$('#decide'); if(!dec) return false; if(!document.querySelector('.fm-coach')) dec.insertAdjacentHTML('beforebegin',`<div class="fm-coach"><b>İlk kararın!</b><span>1. Tekrarı izle, açıyı değiştirmek için kamera sekmelerine dokun. 2. <b>Belirleyici</b> yazan satırlar kararı verir. 3. Kararını seç, gerekiyorsa kart ver. 4. <b>Düdüğü çal</b> ile onayla. Acele etme, süren bol.</span></div>`); const h=document.querySelector('#decide').parentElement.querySelector('p.hint'); if(h) h.remove(); const b=$('#bConfirm'); if(b){ b.classList.remove('g-hidden'); b.classList.add('lg'); } return true; };
+    if(!put()){ let n=0; const iv=setInterval(()=>{ if(put()||++n>40) clearInterval(iv); },100); }
+    T('first_inc_view',{t:String(inc.type||'')});
+  } }catch(e){} return x; });
+  w('confirmIncident',o=>function(){ try{ if(isFirst()) T('first_inc_done',{}); }catch(e){} return o.apply(this,arguments); });
+  // nerede bırakıldı: maç sürerken uygulama arka plana atılırsa (çoğu zaman kapatma) dakika ve ekranı kaydet
+  let leftAt=null;
+  const leave=()=>{ try{ if(!M||M.auto||M.done) return; const key=M.fx&&M.fx.id; if(leftAt===key) return; leftAt=key;
+    const md=$('#modal'); const scr=M.modal?(document.getElementById('decide')?'karar':(md&&!md.hidden?'pencere':'modal')):(document.getElementById('bKick')?'hazirlik':'oyun');
+    T('match_leave',{min:String(M.min||0),ph:String(M.phase||''),scr,first:M.first?1:0,mn:String(S&&S.totals?S.totals.matches:0)}); }catch(e){} };
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) leave(); });
+  window.addEventListener('pagehide',leave);
 })();
 
 try{ setTimeout(r3Load,400); }catch(e){}
