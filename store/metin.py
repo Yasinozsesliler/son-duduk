@@ -44,7 +44,7 @@ DAHA FAZLASI
 • Günlük ödüller, haftalık boss ve Av defteri.
 
 Oyun ücretsizdir ve çevrimdışı oynanır. İsteğe bağlı ödüllü reklamlar ve uygulama içi satın almalar içerir. Herhangi bir satın alma yapan oyuncuya geçiş reklamı gösterilmez.""",
-'en-US':"""Fix: the New Year Festival screen now scrolls, so the snowflake shop and New Year Pack open again.
+'en-US':"""Stability and performance improvements.
 The gates of myth are open. Closing them is up to you.
 
 NEW: a Campaign Pass every month, real sound effects and music, critical-hit and explosion effects, livelier characters.
@@ -120,14 +120,14 @@ Y MÁS
 • Recompensas diarias, jefe semanal y Bestiario.
 
 El juego es gratis y se juega sin conexión. Incluye anuncios con recompensa opcionales y compras dentro de la app. El juego está en inglés y turco."""
-NEWS_ES="""Corregido: ahora puedes desplazarte en la pantalla del Festival de Año Nuevo y abrir la tienda de copos de nieve.
+NEWS_ES="""Mejoras de estabilidad y rendimiento.
 ¡Festival de Año Nuevo! Hasta el 10 de enero: regalos diarios, el jefe Escarcha Negra y copos de nieve para gastar en la tienda del festival.
 Nuevos cosméticos de invierno: abrigo del Padre Escarcha, Fuego de nieve y Rastro de nieve.
 Guardado en la nube: copia tu progreso y recupéralo en otro teléfono con tu código.
 Vibración en golpes críticos, daño y jefes; notificaciones de almacén lleno y recompensa diaria (puedes desactivarlas).
 Saqueo más vivo: monstruos que aparecen, se tambalean, retroceden al ser golpeados y salen volando al morir."""
 
-NEWS={'tr':"""Düzeltme: Yılbaşı Şenliği ekranı artık kayıyor, Kar tanesi dükkânı ve Yılbaşı Paketi açılıyor.
+NEWS={'tr':"""Kararlılık ve performans iyileştirmeleri.
 Yılbaşı Şenliği başladı! 10 Ocak'a kadar her gün Ayaz Ata'dan hediye, Kara Ayaz boss'u ve şenlik dükkânında harcayacağın kar taneleri.
 Yeni kış görünümleri: Ayaz Ata kürkü, Kar ateşi ve Kar izi.
 Bulut kayıt: ilerlemeni yedekle, telefon değiştirince kayıt kodunla geri yükle.
