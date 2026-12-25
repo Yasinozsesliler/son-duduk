@@ -18,10 +18,14 @@ on:
         description: "Sürüm numarası (App Store'da görünen), örn. 1.0.0"
         required: true
         default: "1.0.0"
+      runner:
+        description: "macOS runner (kuyruk doluysa macos-15 ya da macos-15-intel dene)"
+        required: false
+        default: "macos-26"
 
 jobs:
   release:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 45
     env:
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
