@@ -77,3 +77,9 @@ window.KB_BILDIR={
 };
 try{LN.addListener('localNotificationActionPerformed',function(a){try{window.KB_LOG&&window.KB_LOG('bildirim_ac',{id:String(a&&a.notification&&a.notification.id)})}catch(e){}})}catch(e){}
 })();
+// Meta (Facebook) SDK: yükleme ölçümü otomatik (activateApp); seçili oyun olayları Meta'ya da gider. Satın almalar SDK tarafından otomatik kaydedilir.
+(function(){var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform()||C.getPlatform()!=='ios')return;
+var ME=(C.Plugins&&C.Plugins.MetaEvents)||(C.registerPlugin&&C.registerPlugin('MetaEvents'));if(!ME)return;
+var MAP={akin_kazandi:'fb_mobile_level_achieved',talan_basla:'talan_basla',yilbasi_boss:'yilbasi_boss',bulut_yedek:'bulut_yedek'};
+var eski=window.KB_LOG;window.KB_LOG=function(n,p){try{eski&&eski(n,p)}catch(e){}try{var m=MAP[n];if(!m)return;var q={};if(p&&p.seviye!=null)q.fb_level=String(p.seviye);if(p&&p.diyar)q.diyar=String(p.diyar);ME.logEvent({name:m,params:q}).catch(function(){})}catch(e){}};
+})();

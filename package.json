@@ -20,7 +20,8 @@
     "@capacitor/local-notifications": "^8.3.2",
     "@capacitor/splash-screen": "^8.0.3",
     "@capacitor/status-bar": "^8.0.5",
-    "@revenuecat/purchases-capacitor": "^15.5.0"
+    "@revenuecat/purchases-capacitor": "^15.5.0",
+    "khanborn-meta-events": "file:native/meta-events"
   },
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",
