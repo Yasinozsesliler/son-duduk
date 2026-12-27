@@ -21,6 +21,12 @@
 /* 1.30: ilk maç rehberi */
 .fm-coach{display:grid;gap:4px;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:rgba(255,211,0,.12);border:1px solid rgba(255,211,0,.55);font-size:13.5px;line-height:1.4}
 .fm-coach>b{font-size:15px;color:#ffd300}
+
+/* 1.31: ilk maç giriş kartı */
+.fm-intro{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(4,10,24,.72);backdrop-filter:blur(3px);padding:24px}
+.fm-card{width:min(360px,100%);display:grid;gap:10px;text-align:center;padding:22px 18px;border-radius:18px;background:var(--bg2);border:1.5px solid rgba(255,211,0,.6)}
+.fm-card small{letter-spacing:.14em;color:#ffd300;font-weight:700}.fm-card b{font-size:24px}.fm-card .fm-teams{font-weight:600;color:var(--muted)}
+.fm-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.4}.fm-card .btn.lg{font-size:17px;padding:14px}
 </style>
 <meta name="claude:viewport-fit-sides" content="cover">
 
@@ -8276,7 +8282,11 @@ async function rewarded(label,cb){
   let ok=false; try{ ok=await NV().rewarded(); }catch(e){}
   AD_BUSY=false;
   try{ const why=String((NV()&&NV().rwWhy)||''); if(!ok) T('ad_rewarded_fail',{why}); else if(why==='fallback') T('ad_rewarded_fallback',{}); }catch(e){}
-  if(ok){ cb(); noteRewardedWatched(); } else toast('Reklam şu an yüklenemedi ya da yarıda kapandı. Biraz sonra tekrar dene.');
+  if(ok){ cb(); noteRewardedWatched(); return; }
+  // 1.31: reklam ağı reklam veremediyse (oyuncunun suçu değil) ödül günde 3 kez yine verilir; reklamı yarıda kapatana verilmez
+  try{ const why=String((NV()&&NV().rwWhy)||''); const k='refmania_rwgift_'+new Date().toISOString().slice(0,10); const n=+(localStorage.getItem(k)||0);
+    if(why!=='closed'&&why!=='consent'&&n<3){ localStorage.setItem(k,String(n+1)); T('ad_rewarded_gift',{why:why.slice(0,40)}); toast('Şu an reklam bulunamadı, ödülün yine de verildi.'); cb(); return; } }catch(e){}
+  toast('Reklam yarıda kapandı ya da şu an yüklenemedi. Biraz sonra tekrar dene.');
 }
 function adBtn(id,label,extra){
   const free=isPremium()||hourActive();
@@ -12409,6 +12419,20 @@ function storeDownBanner(pw){
   w('restorePremium',o=>function(){ PTR_OFF++; try{ return o.apply(this,arguments); } finally { PTR_OFF--; } });
 })();
 // ilk maça doğrudan: kariyer açıp hiç maça çıkmayanlar (%40) için ilk düdükten sonra maç kendiliğinden başlar
+
+// 1.31: ilk maç kendiliğinden başlamadan önce kısa giriş kartı (oyuncu ne olduğunu anlasın; istemezse ertelesin)
+function fmIntro(m){
+  if(document.querySelector('.fm-intro')) return;
+  let n=4, iv=null;
+  const go=()=>{ clearInterval(iv); el.remove(); try{ const md2=$('#modal'); if(S&&S.totals.matches===0&&!M&&(!md2||md2.hidden)){ T('first_auto_match',{}); startMatch(m.id,false); } }catch(e){} };
+  const el=document.createElement('div'); el.className='fm-intro';
+  const opp=(()=>{ try{ return tn(m.home)+' – '+tn(m.away); }catch(e){ return ''; } })();
+  el.innerHTML=`<div class="fm-card"><small>İLK MAÇIN</small><b>Düdük senin elinde</b>${opp?`<span class="fm-teams">${esc(opp)}</span>`:''}<p>Birazdan bir pozisyon gelecek. Tekrarı izle, kararını ver, düdüğü çal.</p><button class="btn primary lg" id="fmGo">Sahaya çık · <em id="fmN">${n}</em></button><button class="btn ghost sm" id="fmLater">Sonra</button></div>`;
+  document.body.appendChild(el); try{ T('first_intro',{}); }catch(e){}
+  el.querySelector('#fmGo').onclick=go;
+  el.querySelector('#fmLater').onclick=()=>{ clearInterval(iv); el.remove(); try{ T('first_intro_later',{}); }catch(e){} };
+  iv=setInterval(()=>{ n--; const e=el.querySelector('#fmN'); if(e) e.textContent=n; if(n<=0) go(); },1000);
+}
 let FM_DONE=false;
 function firstMatchWatch(ms){
   if(FM_DONE) return; const t0=Date.now();
@@ -12418,8 +12442,7 @@ function firstMatchWatch(ms){
     const md=$('#modal'), ov=$('#overlay'); if(M||CR||document.querySelector('.tunnel')||(md&&!md.hidden)||(ov&&!ov.hidden)) return;
     const m=(S.tasks&&S.tasks.matches||[]).find(x=>!x.played); if(!m) return;
     FM_DONE=true; clearInterval(iv);
-    toast('İlk maçın başlıyor! Tribünler seni bekliyor.');
-    setTimeout(()=>{ try{ const md2=$('#modal'); if(S&&S.totals.matches===0&&(!md2||md2.hidden)){ T('first_auto_match',{}); startMatch(m.id,false); } }catch(e){} },900);
+    fmIntro(m);
   }catch(e){} },600);
 }
 (function(){
@@ -12441,7 +12464,7 @@ function firstMatchWatch(ms){
     if(S&&S.totals&&S.totals.matches<1&&!fx.role){
       m.first=true;
       const inc=m.schedule.find(x=>x.kind==='inc')||{kind:'inc',side:0};
-      inc.type=EASY_T.includes(inc.type)?inc.type:EASY_T[ri(0,EASY_T.length-1)]; inc.min=ri(7,10);
+      inc.type=EASY_T.includes(inc.type)?inc.type:EASY_T[ri(0,EASY_T.length-1)]; inc.min=ri(3,4);
       const q=m.schedule.find(x=>x.kind==='quick');
       m.schedule=[inc].concat(q?[Object.assign(q,{min:ri(58,66)})]:[]);
     }

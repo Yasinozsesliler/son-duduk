@@ -74,13 +74,13 @@ async function initAds() {
 N.privacyOptions = async () => { try { await AdMob.showPrivacyOptionsForm(); } catch (e) {} };
 /* 1.25: ödüllü reklam önceden yüklenir (istendiği anda yüklemek çoğu kez boş dönüyordu: 49 istekten 16'sı).
    Yüklenemezse bir kez daha denenir, yine olmazsa geçiş reklamı gösterilir ve ödül yine verilir. */
-let rwLoad = null;
+let rwLoad = null, rwAt = 0;
 N.rwWhy = "";
 const withTimeout = (p, ms) => Promise.race([p, new Promise((r) => setTimeout(() => r(false), ms))]);
 function preloadRewarded() {
   if (!isNative || !AD.rewardedId) return Promise.resolve(false);
   rwLoad = AdMob.prepareRewardVideoAd({ adId: AD.rewardedId, isTesting: AD.testing })
-    .then(() => true)
+    .then(() => { rwAt = Date.now(); return true; })
     .catch((e) => { N.rwWhy = "load:" + String((e && (e.code || e.message)) || e).slice(0, 50); rwLoad = null; return false; });
   return rwLoad;
 }
@@ -91,7 +91,7 @@ function showLoadedRewarded() {
     const fin = (v) => { if (done) return; done = true; hs.forEach((h) => h.then((x) => x.remove())); resolve(v); };
     const hs = [
       AdMob.addListener("onRewardedVideoAdReward", () => { got = true; }),
-      AdMob.addListener("onRewardedVideoAdDismissed", () => setTimeout(() => fin(got), 300)),
+      AdMob.addListener("onRewardedVideoAdDismissed", () => setTimeout(() => { if (!got) N.rwWhy = "closed"; fin(got); }, 300)),
       AdMob.addListener("onRewardedVideoAdFailedToShow", () => { N.rwWhy = "show"; fin(false); }),
     ];
     AdMob.showRewardVideoAd().then(() => { got = true; }).catch(() => { N.rwWhy = "show"; fin(false); });
@@ -103,11 +103,17 @@ N.rewarded = async () => {
   if (!adsReady) adsReady = initAds();
   if (!(await adsReady)) { N.rwWhy = "init"; return false; }
   if (!canAds) { N.rwWhy = "consent"; return false; }
+  if (rwLoad && rwAt && Date.now() - rwAt > 50 * 60000) rwLoad = null; /* 1.31: bekleyen reklam ~1 saatte bayatlar, gösterilemiyordu */
   let ok = rwLoad ? await withTimeout(rwLoad, 8000) : false;
   if (!ok) { ok = await withTimeout(preloadRewarded(), 8000); }
   if (!ok) { await new Promise((r) => setTimeout(r, 1200)); ok = await withTimeout(preloadRewarded(), 8000); }
   let res = false;
-  if (ok) { rwLoad = null; res = await showLoadedRewarded(); }
+  if (ok) {
+    rwLoad = null; res = await showLoadedRewarded();
+    if (!res && N.rwWhy === "show") { /* gösterilemediyse taze reklamla bir kez daha */
+      if (await withTimeout(preloadRewarded(), 8000)) { rwLoad = null; N.rwWhy = ""; res = await showLoadedRewarded(); }
+    }
+  }
   else if (AD.interstitialId) { // yedek: geçiş reklamı izlendiyse ödül verilir
     res = await N.interstitial(true);
     N.rwWhy = res ? "fallback" : (N.rwWhy || "nofill");
