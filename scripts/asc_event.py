@@ -46,18 +46,34 @@ if os.environ.get('EVENT_CFG')=='altin':
      'es-MX':('Carrera al Silbato de Oro','Supera a tu rival, sé el mejor árbitro','Cada temporada te espera un árbitro rival. Supera su media, termina líder y gana el Silbato de Oro.')}
     IMG={'EVENT_CARD':'store/event/altin_card.png','EVENT_DETAILS_PAGE':'store/event/altin_details.png'}
 
+if os.environ.get('EVENT_CFG')=='yeni':
+    REF='Yeni Grafikler 1.32'; DEEP=''
+    EV={'badge':'MAJOR_UPDATE','priority':'HIGH','purpose':'APPROPRIATE_FOR_ALL_USERS','primaryLocale':'tr',
+        'publishStart':'2026-12-30T09:00:00Z','eventStart':'2026-12-31T06:00:00Z','eventEnd':'2027-01-30T20:00:00Z'}
+    _tr=('Yepyeni 3D Grafikler','Gerçekçi oyuncular, dolu tribünler, yeni çim','Büyük güncelleme: yeni oyuncu modelleri, taraftarla dolu tribünler ve yenilenen karar ekranı. Düdük sende!')
+    _en=('All-New 3D Graphics','Realistic players, packed stands, fresh pitch','Big update: new player models, stands packed with fans and a redesigned decision screen. The whistle is yours!')
+    _de=('Brandneue 3D-Grafik','Echte Spieler, volle Tribünen, neuer Rasen','Großes Update: neue Spielermodelle, volle Tribünen und ein neuer Entscheidungsbildschirm. Du hast die Pfeife!')
+    _es=('Nuevos gráficos 3D','Jugadores realistas, gradas llenas, césped nuevo','Gran actualización: nuevos jugadores, gradas llenas de aficionados y nueva pantalla de decisión. ¡Tú pitas!')
+    LOC={'tr':_tr,'en-US':_en,'en-GB':_en,'de-DE':_de,'es-ES':_es,'es-MX':_es}
+    IMG={'EVENT_CARD':'store/event/yeni_card.png','EVENT_DETAILS_PAGE':'store/event/yeni_details.png'}
+
 for l,(n,s_,d) in LOC.items(): assert len(n)<=30 and len(s_)<=50 and len(d)<=120,(l,len(n),len(s_),len(d))
 aid=call('GET','/apps',params={'filter[bundleId]':'com.sonduduk.hakem'})['data'][0]['id']
 evs=call('GET',f'/apps/{aid}/appEvents',params={'limit':50}).get('data',[])
 for e in evs: print('event',e['id'],e['attributes'].get('referenceName'),e['attributes'].get('eventState'))
 ev=[e for e in evs if e['attributes'].get('referenceName')==REF]
+if os.environ.get('EVENT_REMOVE')=='remove':
+    for e in evs:
+        if e['attributes'].get('referenceName')==REF: continue
+        r=requests.delete(API+f"/appEvents/{e['id']}",headers={'Authorization':'Bearer '+tok()})
+        print('delete',e['attributes'].get('referenceName'),e['attributes'].get('eventState'),r.status_code,r.text[:400])
 terr=[t['id'] for t in call('GET','/territories',params={'limit':200}).get('data',[])]
 print('territories',len(terr))
 sched=[{'territories':terr,'publishStart':EV['publishStart'],'eventStart':EV['eventStart'],'eventEnd':EV['eventEnd']}]
-attrs={'purchaseRequirement':'NO_COST_ASSOCIATED','deepLink':DEEP,'referenceName':REF,'badge':EV['badge'],'priority':EV['priority'],'purpose':EV['purpose'],'primaryLocale':EV['primaryLocale'],'territorySchedules':sched}
+attrs={'purchaseRequirement':'NO_COST_ASSOCIATED',**({'deepLink':DEEP} if DEEP else {}),'referenceName':REF,'badge':EV['badge'],'priority':EV['priority'],'purpose':EV['purpose'],'primaryLocale':EV['primaryLocale'],'territorySchedules':sched}
 if ev:
     eid=ev[0]['id']; print('exists',eid,ev[0]['attributes'].get('eventState'))
-    call('PATCH',f'/appEvents/{eid}',{'data':{'type':'appEvents','id':eid,'attributes':{'deepLink':DEEP,'purchaseRequirement':'NO_COST_ASSOCIATED'}}})
+    call('PATCH',f'/appEvents/{eid}',{'data':{'type':'appEvents','id':eid,'attributes':{**({'deepLink':DEEP} if DEEP else {}),'purchaseRequirement':'NO_COST_ASSOCIATED'}}})
 else:
     r=call('POST','/appEvents',{'data':{'type':'appEvents','attributes':attrs,'relationships':{'app':{'data':{'type':'apps','id':aid}}}}})
     if 'data' not in r:
