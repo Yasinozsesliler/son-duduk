@@ -47,7 +47,7 @@ if os.environ.get('EVENT_CFG')=='altin':
     IMG={'EVENT_CARD':'store/event/altin_card.png','EVENT_DETAILS_PAGE':'store/event/altin_details.png'}
 
 if os.environ.get('EVENT_CFG')=='yeni':
-    REF='Yeni Grafikler 1.32'; DEEP=''
+    REF='Yeni Grafikler 1.32'; DEEP='refmania://yeni'
     EV={'badge':'MAJOR_UPDATE','priority':'HIGH','purpose':'APPROPRIATE_FOR_ALL_USERS','primaryLocale':'tr',
         'publishStart':'2026-12-30T09:00:00Z','eventStart':'2026-12-31T06:00:00Z','eventEnd':'2027-01-30T20:00:00Z'}
     _tr=('Yepyeni 3D Grafikler','Gerçekçi oyuncular, dolu tribünler, yeni çim','Büyük güncelleme: yeni oyuncu modelleri, taraftarla dolu tribünler ve yenilenen karar ekranı. Düdük sende!')
