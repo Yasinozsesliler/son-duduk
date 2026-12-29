@@ -120,22 +120,17 @@ Y MÁS
 • Recompensas diarias, jefe semanal y Bestiario.
 
 El juego es gratis y se juega sin conexión. Incluye anuncios con recompensa opcionales y compras dentro de la app. El juego está en inglés y turco."""
-NEWS_ES="""Mejoras de estabilidad y rendimiento.
-¡Festival de Año Nuevo! Hasta el 10 de enero: regalos diarios, el jefe Escarcha Negra y copos de nieve para gastar en la tienda del festival.
-Nuevos cosméticos de invierno: abrigo del Padre Escarcha, Fuego de nieve y Rastro de nieve.
-Guardado en la nube: copia tu progreso y recupéralo en otro teléfono con tu código.
-Vibración en golpes críticos, daño y jefes; notificaciones de almacén lleno y recompensa diaria (puedes desactivarlas).
-Saqueo más vivo: monstruos que aparecen, se tambalean, retroceden al ser golpeados y salen volando al morir."""
+NEWS_ES="""¡Bienvenida de vuelta! Al volver ves el oro que tu campamento acumuló mientras no estabas: recógelo o duplícalo con un anuncio.
+Recompensa diaria de 7 días justo al abrir el juego; el día 7 trae equipo épico.
+Primeros minutos más rápidos: subes de nivel antes y tu primera victoria garantiza un objeto raro.
+Mejoras de estabilidad y rendimiento."""
 
-NEWS={'tr':"""Kararlılık ve performans iyileştirmeleri.
-Yılbaşı Şenliği başladı! 10 Ocak'a kadar her gün Ayaz Ata'dan hediye, Kara Ayaz boss'u ve şenlik dükkânında harcayacağın kar taneleri.
-Yeni kış görünümleri: Ayaz Ata kürkü, Kar ateşi ve Kar izi.
-Bulut kayıt: ilerlemeni yedekle, telefon değiştirince kayıt kodunla geri yükle.
-Kritik vuruş, hasar ve boss anlarında titreşim; ambar dolunca ve günlük ödül hazır olunca bildirim (Ayarlar'dan kapatılabilir).
-Talan canlandı: canavarlar yerden çıkıyor, sallanıyor, vurulunca geri itiliyor, ölünce savruluyor.""",
-'en-US':"""The New Year Festival is here! Until January 10: daily gifts from Frost Father, the Black Frost boss, and snowflakes to spend in the festival shop.
-New winter looks: Frost Father coat, Snow fire and Snow trail.
-Cloud save: back up your progress and restore it on a new phone with your save code.
-Vibration on critical hits, damage and bosses; notifications when your storehouse is full or your daily reward is ready (can be turned off in Settings).
-Livelier Plunder: monsters rise from the ground, sway, get knocked back on hit and go flying when they fall."""}
+NEWS={'tr':"""Hoş geldin penceresi: oyuna dönünce sen yokken obanda biriken altını gör, topla ya da reklamla 2 katını al.
+7 günlük giriş ödülü artık oyunu açar açmaz karşında; 7. gün Destan eşya.
+İlk dakikalar daha hızlı: ilk seviyeler çabuk geliyor, ilk zaferinde garanti Nadir eşya.
+Kararlılık ve performans iyileştirmeleri.""",
+'en-US':"""Welcome back screen: see the gold your camp piled up while you were away, collect it or double it with an ad.
+7-day login rewards now greet you as soon as you open the game; day 7 brings Epic gear.
+Faster first minutes: early levels come quicker and your first victory guarantees a Rare item.
+Stability and performance improvements."""}
 NEWS['en-GB']=NEWS['en-US'];NEWS['es-MX']=NEWS_ES
