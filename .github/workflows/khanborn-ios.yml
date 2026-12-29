@@ -18,7 +18,7 @@ on:
 
 jobs:
   release:
-    runs-on: ${{ vars.KB_MAC || 'macos-15' }}
+    runs-on: ${{ vars.KB_MAC || 'macos-26' }}
     timeout-minutes: 45
     env:
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
