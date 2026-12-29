@@ -3221,6 +3221,67 @@ body .wiki h1,body .wiki h2,body .wiki h3,body.sg .wiki h2,body.sg .wiki h3{font
 .replay.rp-full>.rp-top .rp-tap{display:inline}
 .rp-tap{display:none;margin-left:auto;font-size:11px;color:#8b97ad;white-space:nowrap}
 .replay.rp-full>.rp-ctl{position:static!important;order:3;padding:8px 12px 12px;justify-content:center}
+
+/* ===== 1.32: karar ekranı ve maç paneli ===== */
+#modal #decide .dopts.d32w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#modal #decide .dopt.d32{display:flex;align-items:center;gap:10px;min-height:60px;padding:9px 10px;border-radius:10px!important;clip-path:none!important;transform:none!important;border:1px solid rgba(255,255,255,.13);background:linear-gradient(180deg,#152035,#0e1626)!important;color:#eef2f8;text-align:left;box-shadow:none;font-family:inherit;text-transform:none;letter-spacing:0}
+#modal #decide .dopt.d32 .d32-i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.07);color:#cfd8e6}
+#modal #decide .dopt.d32 .d32-i svg{width:22px;height:22px}
+#modal #decide .dopt.d32 .d32-t{display:flex;flex-direction:column;gap:1px;min-width:0}
+#modal #decide .dopt.d32 b{font-size:14.5px;font-weight:700;line-height:1.2;color:#eef2f8}
+#modal #decide .dopt.d32::before,#modal #decide .dopt.d32::after,#modal #decide .cbtn.c32::before,#modal #decide .cbtn.c32::after{display:none!important;content:none!important}
+#modal #decide .dopt.d32.on b{color:#0b1220}
+#modal #decide .cbtn.c32>i.di,#modal #decide .dopt.d32>i.di{display:none!important}
+#modal #decide .dopt.d32 small{font-size:12px;color:#9aa8bd;line-height:1.25}
+#modal #decide .dopt.d32.on{background:#f3f0e6!important;border-color:#f3f0e6;color:#0b1220}
+#modal #decide .dopt.d32.on .d32-i{background:#ffd300;color:#0b1220}
+#modal #decide .dopt.d32.on small{color:#4b5566}
+#modal #decide .cards.c32w{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+#modal #decide .cbtn.c32{width:auto!important;min-height:0!important;display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 6px 9px;border-radius:10px!important;clip-path:none!important;transform:none;border:1px solid rgba(255,255,255,.13)!important;background:linear-gradient(180deg,#152035,#0e1626)!important;color:#eef2f8!important;box-shadow:none!important;outline:0;text-align:center;font-family:inherit;text-transform:none;transition:transform .15s,border-color .15s}
+#modal #decide .cbtn.c32 .c32-k{width:30px;height:42px;border-radius:4px;box-shadow:0 6px 12px -4px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.25);transition:transform .2s}
+#modal #decide .cbtn.c32.y .c32-k{background:linear-gradient(155deg,#ffe878 0%,#f6c62b 55%,#dca312 100%)}
+#modal #decide .cbtn.c32.r .c32-k{background:linear-gradient(155deg,#ff7a7f 0%,#e03a43 55%,#b51f2a 100%)}
+#modal #decide .cbtn.c32.none .c32-k{background:transparent;border:2px dashed rgba(255,255,255,.35);box-shadow:none;position:relative}
+#modal #decide .cbtn.c32.none .c32-k::after{content:'';position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:rgba(255,255,255,.45);transform:rotate(35deg)}
+#modal #decide .cbtn.c32 .c32-t{display:flex;flex-direction:column;gap:1px;min-width:0;width:100%}
+#modal #decide .cbtn.c32 b{color:#eef2f8;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+#modal #decide .cbtn.c32 small{color:#dfe5ee;font-size:12px;font-weight:600;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#modal #decide .cbtn.c32 em{font-style:normal;font-size:11px;color:#9aa8bd}
+#modal #decide .cbtn.c32.on{border-color:#ffd300!important;background:linear-gradient(180deg,#2a2510,#17140a)!important;transform:translateY(-3px)}
+#modal #decide .cbtn.c32.on .c32-k{transform:rotate(-9deg) translateY(-2px)}
+/* saha tansiyonu: tek şerit */
+.mbar .tens.tens2{display:block!important;width:100%;order:-1;padding:10px 12px 9px;border-radius:10px;background:#0e1626;border:1px solid rgba(255,255,255,.1);text-align:left;font-family:inherit;text-transform:none}
+.tens2 .t2-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tens2 .t2-top span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9aa8bd}
+.tens2 .t2-top b{font-family:var(--f-display);font-size:18px;font-style:italic;text-transform:uppercase;color:var(--tc,#4fd36a)}
+.tens2 .t2-bar{position:relative;height:8px;margin:7px 0 5px;border-radius:99px;background:linear-gradient(90deg,#2fbf4a,#c9d53a 38%,#f4c534 55%,#f08a2a 75%,#e53935);overflow:visible}
+.tens2 .t2-f{position:absolute;inset:0 0 0 var(--t,0%);background:rgba(8,12,20,.78);border-radius:0 99px 99px 0;transition:left .8s}
+.tens2 .t2-m{position:absolute;top:-4px;left:var(--t,0%);width:4px;height:16px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px rgba(8,12,20,.8);transition:left .8s cubic-bezier(.3,1.4,.5,1)}
+.tens2 .t2-bar u{position:absolute;top:0;bottom:0;width:2px;background:rgba(8,12,20,.85)}
+.tens2 .t2-s{display:block;font-size:12px;color:#8a97ab}
+/* enerji: parçalı şerit */
+.mbar .meter .bar{height:10px;border-radius:3px;background:rgba(255,255,255,.08);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 3px),transparent calc(10% - 3px) 10%);mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 3px),transparent calc(10% - 3px) 10%)}
+.mbar .meter .bar i{border-radius:0}
+/* yayın tarzı istatistik */
+#side .ts{display:flex;flex-direction:column;gap:12px}
+#side .ts-h{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}
+#side .ts-h b{text-align:center;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9aa8bd}
+#side .ts-h span{min-width:52px;padding:4px 10px;font-family:var(--f-display);font-style:italic;font-size:15px;font-weight:800;color:#fff;text-align:center;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#side .ts-r{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:end;gap:8px}
+#side .ts-v{font-family:var(--f-display);font-size:19px;font-weight:800;line-height:1}
+#side .ts-r .ts-v:last-child{text-align:right}
+#side .ts-c small{display:block;text-align:center;font-size:12px;color:#aab5c6;margin-bottom:4px}
+#side .ts-b{display:flex;gap:3px;height:6px}
+#side .ts-b i{display:block;height:100%;min-width:2px;border-radius:1px;transition:width .6s}
+#side .ts-b i:first-child{border-radius:3px 0 0 3px}#side .ts-b i:last-child{border-radius:0 3px 3px 0}
+#side .ts-me{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px}
+#side .ts-me>div{display:flex;flex-direction:column;gap:2px;padding:9px 8px;border-top:2px solid #ffd300;background:rgba(255,255,255,.04)}
+#side .ts-me b{font-family:var(--f-display);font-size:24px;line-height:1}
+#side .ts-me small{font-size:11.5px;color:#9aa8bd;line-height:1.25}#side .ts-me em{font-style:normal;color:#4fd36a}
+#side .ts-cl{display:flex;flex-direction:column;gap:6px}
+#side .ts-cr{display:grid;grid-template-columns:12px 30px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:13px}
+#side .ts-cd{width:10px;height:14px;border-radius:2px}#side .ts-cd.y{background:#f6c62b}#side .ts-cd.r{background:#e03a43}
+#side .ts-cr small{color:#8a97ab}
 </style>
 
 <div id="app"></div>
@@ -12591,6 +12652,59 @@ function firstMatchWatch(ms){
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) leave(); });
   window.addEventListener('pagehide',leave);
 })();
+
+
+// =====================================================
+//   1.32: KARAR EKRANI ve MAÇ PANELİ yeniden tasarım
+//   Karar seçenekleri hakem işaretli taş kartlar, disiplin gerçek kart görünümünde;
+//   maç istatistikleri TV yayını grafiği gibi, saha tansiyonu tek şerit.
+// =====================================================
+const DIC={
+  arm:'<path d="M5 19l5-6 3 2 6-9" /><circle cx="19" cy="6" r="1.6" fill="currentColor"/>',
+  spot:'<circle cx="12" cy="17" r="2.6" fill="currentColor"/><path d="M12 3v8M8.5 8l3.5 3.5L15.5 8"/>',
+  adv:'<path d="M4 8h11l-3-3M4 16h11l-3 3"/><path d="M15 8l4 4-4 4" opacity=".0"/>',
+  up:'<path d="M12 21V5M7 10l5-5 5 5"/><path d="M9 21h6"/>',
+  side:'<path d="M3 12h15M13 7l5 5-5 5"/><circle cx="4" cy="12" r="1.4" fill="currentColor"/>',
+  goal:'<path d="M3 19V7h18v12"/><path d="M3 11h18M9 7v12M15 7v12" opacity=".45"/>',
+  ok:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+  no:'<path d="M6 6l12 12M18 6L6 18"/>',
+  flag:'<path d="M6 21V4"/><path d="M6 4l11 3.5L6 11" fill="currentColor" opacity=".9"/>',
+  back:'<path d="M9 7H5V3"/><path d="M5.5 7A8 8 0 1 1 4 12"/>',
+  whis:'<circle cx="9" cy="14" r="5"/><path d="M13 11l8-4M14 14h7"/>'
+};
+const DMAP={penalti:'spot',devam:'adv',avantaj:'adv',faul_yok:'adv',simulasyon:'up',endirekt:'up',endirekt_sav:'up',hucum_faulu:'up',direkt:'side',serbest:'side',faul:'side',gol:'goal',gol_gecerli:'ok',gol_iptal:'no',korner:'flag',kale_vurusu:'goal',onceki:'back',tekrar:'back',geri_don:'back'};
+function dIcon(id){ return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${DIC[DMAP[id]||'whis']}</svg>`; }
+function stepsHTML(inc,pre){
+  let h=''; const st=inc.steps;
+  h+=`<div class="eyebrow">${esc(st[0].q)}</div><div class="dopts d32w">${st[0].opts.map(o=>{ const L=String(o.label); const k=L.indexOf(':'); const t=k>0?L.slice(0,k):L, sub=k>0?L.slice(k+1).trim():'';
+    return `<button class="dopt d32 ${pre&&pre.d===o.id?'on':''}" data-step="d" data-id="${o.id}"><span class="d32-i">${dIcon(o.id)}</span><span class="d32-t"><b>${esc(t)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span></button>`; }).join('')}</div>`;
+  if(st[1]) h+=`<div class="eyebrow">${esc(st[1].q)}</div><div class="cards c32w">${st[1].opts.map(o=>{ const L=String(o.label); const k=L.indexOf(' · '); const kind=k>0?L.slice(0,k):L; let who=k>0?L.slice(k+3):''; let role=''; const m=who.match(/^(.*?)\s*\(([^)]+)\)\s*$/); if(m){ who=m[1]; role=m[2]; }
+    return `<button class="cbtn ${o.cls} c32 ${pre&&pre.c===o.id?'on':''}" data-step="c" data-id="${o.id}"><span class="c32-k"></span><span class="c32-t"><b>${esc(kind)}</b>${who?`<small>${esc(who)}</small>`:''}${role?`<em>${esc(role)}</em>`:''}</span></button>`; }).join('')}</div>`;
+  return h;
+}
+function tensUpdate(){ try{
+  if(!M) return; const bar=document.querySelector('.mbar'); if(!bar) return;
+  let g=bar.querySelector('.tens2');
+  if(!g){ const old=bar.querySelector('.tens'); if(old) old.remove();
+    bar.insertAdjacentHTML('afterbegin',`<div class="tens tens2"><div class="t2-top"><span>Saha tansiyonu</span><b id="tensL">Sakin</b></div><div class="t2-bar"><i class="t2-f"></i><i class="t2-m"></i><u style="left:30%"></u><u style="left:55%"></u><u style="left:78%"></u></div><small class="t2-s" id="tensS"></small></div>`); g=bar.querySelector('.tens2'); }
+  const t=clamp(M.temp||0,0,100); g.style.setProperty('--t',t+'%');
+  const col=t<30?'#4fd36a':t<55?'#d9e04a':t<78?'#f4c534':'#ff5a4d'; g.style.setProperty('--tc',col);
+  const L=$('#tensL'); const lb=tensLabel(t); if(L&&L.dataset.v!==lb){ L.dataset.v=lb; L.textContent=lb; }
+  const s=$('#tensS'); const sb=tensSub(t); if(s&&s.dataset.v!==sb){ s.dataset.v=sb; s.textContent=sb; }
+}catch(e){} }
+function renderSide(){
+  const el=$('#side'); if(!el||!M) return;
+  const cards=M.cardsLog.slice(-6).reverse();
+  const nMaj=M.log.filter(d=>d.cat==='major').length, ok=M.log.filter(d=>d.cat==='major'&&['dogru','kabul','durdu','var'].includes(d.v)).length;
+  const pt=SC?SC.possT:[1,1], ph=Math.round(pt[0]/(pt[0]+pt[1])*100);
+  const shots=SC?SC.shots:[0,0]; const k0=SC?SC.kits[0].shirt:'#3f70cf', k1=SC?SC.kits[1].shirt:'#c2453f';
+  const sn=t=>esc(t.short||String(t.name||'').slice(0,3).toUpperCase());
+  const row=(lab,a,b,fmt)=>{ const z=!(a+b), tot=(a+b)||1; return `<div class="ts-r"><span class="ts-v">${fmt?fmt(a):a}</span><div class="ts-c"><small>${lab}</small><div class="ts-b"><i style="width:${z?50:a/tot*100}%;background:${z?'rgba(255,255,255,.12)':k0}"></i><i style="width:${z?50:b/tot*100}%;background:${z?'rgba(255,255,255,.12)':k1}"></i></div></div><span class="ts-v">${fmt?fmt(b):b}</span></div>`; };
+  el.innerHTML=`<div class="ts"><div class="ts-h"><span style="--c:${k0}">${sn(M.H)}</span><b>Maç istatistikleri</b><span style="--c:${k1}">${sn(M.A)}</span></div>
+    ${row('Topla oynama',ph,100-ph,v=>'%'+v)}${row('Şut',shots[0]+M.score[0],shots[1]+M.score[1])}${row('Sarı kart',M.yellow[0].length,M.yellow[1].length)}${row('Kırmızı kart',M.reds[0],M.reds[1])}</div>
+    <div class="ts-me"><div><b class="num">${nMaj}</b><small>Kritik karar${S.settings.feedback?` · <em>${ok} doğru</em>`:''}</small></div><div><b class="num">${M.varCount}</b><small>VAR incelemesi</small></div><div><b class="num">${M.lawUses}</b><small>Kural kitabı</small></div></div>
+    ${cards.length?`<div class="ts-cl">${cards.map(c=>`<div class="ts-cr"><i class="ts-cd ${c.red?'r':'y'}"></i><span class="num">${c.min}</span><span class="ell">${esc(c.label)}</span><small>${esc(sideTeam(c.side).short||'')}</small></div>`).join('')}</div>`:''}`;
+}
 
 try{ setTimeout(r3Load,400); }catch(e){}
 </script>

@@ -3,8 +3,8 @@
 const { chromium } = require('playwright');
 const path = require('path'); const fs = require('fs');
 const ROOT = path.resolve(__dirname, '..');
-const KEYS = ['k2_incident', 'k3_var', 'k4_cine', 'k5_line', 'k10_hub', 'k12_derbi', 'k8_duel', 'k6_tree'];
-const NEW = { 5: 1 };
+const KEYS = ['h1_temas', 'h2_dusus', 'k2_incident', 'h3_hava', 'k3_var', 'k4_cine', 'k5_line', 'k8_duel'];
+const NEW = { 0: 1 };
 const NEWW = { tr: 'YENİ', en: 'NEW', de: 'NEU', es: 'NUEVO' };
 const CAPS = {
   tr: [["Penaltı mı, [değil mi?]", "Futbolun en zor kararı senin elinde"], ["VAR seni [çağırıyor]", "Monitöre git, kararı onayla ya da değiştir"], ["Kırmızı kart [sende]", "Sarı, kırmızı ve penaltı anları tam ekran"], ["Ofsayt çizgisini [sen çek]", "Milim milim ölç, golü ver ya da iptal et"], ["Amatörden [dünya finaline]", "Hakemlik kariyerini adım adım büyüt"], ["Derbi ve [final geceleri]", "En sert 10 derbi ve 8 büyük final gecesi"], ["Arkadaşına [meydan oku]", "Aynı 5 pozisyon: kim daha iyi hakem?"], ["Hakemini [geliştir]", "20 yetenek: göz, kondisyon, otorite, iletişim"]],
@@ -12,6 +12,13 @@ const CAPS = {
   de: [["Elfmeter [oder nicht?]", "Die schwerste Entscheidung im Fußball liegt bei dir"], ["Der VAR [ruft dich]", "Zum Monitor: Entscheidung bestätigen oder ändern"], ["Zeig die [Rote Karte]", "Gelb, Rot und Elfmeter im Vollbild"], ["Zieh die [Abseitslinie]", "Zentimetergenau messen, Tor geben oder aberkennen"], ["Vom Amateur [zum WM-Finale]", "Bau deine Schiri-Karriere Schritt für Schritt auf"], ["Derbys & [Finalnächte]", "Die 10 heißesten Derbys und 8 große Finalnächte"], ["Fordere [Freunde heraus]", "Dieselben 5 Szenen: wer pfeift besser?"], ["Entwickle [deinen Schiri]", "20 Talente: Auge, Fitness, Autorität, Kommunikation"]],
   es: [["¿Penalti [o no?]", "La decisión más difícil del fútbol es tuya"], ["El VAR [te llama]", "Ve al monitor: confirma o cambia tu decisión"], ["Saca la [tarjeta roja]", "Amarillas, rojas y penaltis a pantalla completa"], ["Traza la línea [del fuera de juego]", "Mide al centímetro, da o anula el gol"], ["De amateur [a la final mundial]", "Haz crecer tu carrera de árbitro paso a paso"], ["Derbis y [noches de final]", "Los 10 derbis más duros y 8 grandes finales"], ["Reta [a un amigo]", "Las mismas 5 jugadas: ¿quién arbitra mejor?"], ["Mejora [a tu árbitro]", "20 habilidades: vista, físico, autoridad, comunicación"]],
 };
+const H3D = {
+  tr: [["Yepyeni [gerçekçi 3D]", "Yeni oyuncular, dolu tribünler: her temas ağır çekimde"], ["Faul mü, [rol mü?]", "Gerçekçi düşüşler: kim gerçekten düştü, kim kendini attı?"], ["Havada [dirsek!]", "Hava topu, çekme, itme: kartın rengini sen seç"]],
+  en: [["All-new [realistic 3D]", "New players, packed stands: every contact in slow motion"], ["Foul [or dive?]", "Realistic falls: who was fouled and who threw himself down?"], ["Elbow [in the air!]", "Aerial duels, holding, pushing: you pick the card"]],
+  de: [["Neue [realistische 3D-Grafik]", "Neue Spieler, volle Tribünen: jeder Kontakt in Zeitlupe"], ["Foul [oder Schwalbe?]", "Echte Stürze: wer wurde gefoult, wer hat sich fallen lassen?"], ["Ellbogen [in der Luft!]", "Kopfballduelle, Halten, Stoßen: du wählst die Karte"]],
+  es: [["Nuevo [3D realista]", "Nuevos jugadores, gradas llenas: cada contacto a cámara lenta"], ["¿Falta [o piscinazo?]", "Caídas realistas: ¿quién recibió la falta y quién se tiró?"], ["¡Codazo [en el aire!]", "Duelos aéreos, agarrones y empujones: tú eliges la tarjeta"]],
+};
+const CAPS2 = Object.fromEntries(Object.entries(CAPS).map(([l, c]) => [l, [H3D[l][0], H3D[l][1], c[0], H3D[l][2], c[1], c[2], c[3], c[6]]]));
 const THEME = [['#7a1020','#14030a','#ffd84a'],['#5a2aa8','#12052e','#ff8ae0'],['#6b4a08','#140d02','#ffd84a'],['#0d5c47','#03130e','#4ff0b0'],['#123a7a','#050b1c','#f6c62b'],['#8a1a12','#160403','#ffb84a'],['#1f5222','#040f05','#b6f24a'],['#0d4a72','#03101c','#6fd8ff']];
 const FONT = 'file://' + path.join(ROOT, 'www', 'fonts');
 const hl = (t, c) => t.replace(/\[(.+?)\]/g, (_, x) => `<em style="color:${c};white-space:nowrap">${x}</em>`);
@@ -23,7 +30,7 @@ const W = 1080, H = 1920, TOP = 540, PW = 860;
     const RAW = path.join(ROOT, 'store', 'raw', lang); const OUT = path.join(ROOT, 'store', 'play', lang); fs.mkdirSync(OUT, { recursive: true });
     for (const [i, key] of KEYS.entries()) {
       const img = path.join(RAW, `iphone_${key}.png`); if (!fs.existsSync(img)) { console.log('missing', img); continue; }
-      const [title, sub] = CAPS[lang][i]; const [c1, c2, ac] = THEME[i];
+      const [title, sub] = CAPS2[lang][i]; const [c1, c2, ac] = THEME[i];
       const html = path.join(OUT, '_f.html');
       fs.writeFileSync(html, `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>
 @font-face{font-family:Archivo;src:url(${FONT}/archivo-latin-ext-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0100-02BA,U+1E00-1E9F}

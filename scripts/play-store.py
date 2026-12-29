@@ -27,10 +27,10 @@ LOCALES = {
     'es-419': ('es-MX', 'es'),
 }
 SHORT = {  # en fazla 80 karakter
-    'tr': "3D futbol hakemi ol! Penaltı mı, değil mi? Temas kamerası ve VAR'la karar ver.",
-    'en': "Be the 3D football referee! Penalty or not? Decide with the contact cam and VAR.",
-    'de': "Sei der 3D-Fußballschiri! Elfmeter oder nicht? Entscheide mit Kontakt-Cam & VAR.",
-    'es': "¡Sé el árbitro en 3D! ¿Penalti o no? Decide con la cámara de contacto y el VAR.",
+    'tr': "Gerçekçi 3D hakem ol! Penaltı mı, değil mi? Tekrarı izle, VAR'la karar ver.",
+    'en': "Be the ref in realistic 3D! Penalty or not? Watch the replay, decide with VAR.",
+    'de': "Sei Schiri in echtem 3D! Elfmeter oder nicht? Wiederholung sehen, VAR nutzen.",
+    'es': "¡Sé el árbitro en 3D realista! ¿Penalti o no? Mira la repetición y usa el VAR.",
 }
 # Marka adları Play kurallarına göre genel ifadeyle (Android'de de reklam var)
 FIX = [

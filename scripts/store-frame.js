@@ -12,16 +12,16 @@ const CAPS0 = {
   es: [["El árbitro [eres tú]", "Fútbol 3D en vivo, nuevos marcadores y tensión del partido"], ["¿Penalti [o no?]", "Mira la repetición, lee los hechos y decide"], ["El VAR [te llama]", "Ve al monitor: confirma o cambia tu decisión"], ["Tus tarjetas, [en primer plano]", "Amarillas, rojas y penaltis a pantalla completa"], ["Traza la línea [del fuera de juego]", "Mide al centímetro; los brazos no cuentan"], ["Mejora [a tu árbitro]", "Vista, físico, autoridad, comunicación: 20 habilidades"], ["La prensa [te espera]", "Cada respuesta afecta a tu reputación y a la confianza del comité"], ["Reta [a un amigo]", "Las mismas 5 jugadas, 4 segundos: ¿quién arbitra mejor?"], ["Pase y [logros]", "Premios nuevos cada 30 días y equipaciones exclusivas"], ["De amateur [a la final mundial]", "Semanas de derbi, 3 Segundos, sala VAR y vestuario"]],
 };
 const H3D = {
-  tr: [["Her teması [3D gör]", "Yeni Temas kamerası: en ince dokunuş yerden, ağır çekimde"], ["Faul mü, [rol mü?]", "Gerçekçi düşüşler: kim gerçekten düştü, kim kendini attı?"], ["Havada [dirsek!]", "Hava topu, çekme, itme: kartın rengini sen seç"]],
-  en: [["See every contact [in 3D]", "New contact camera: the slightest touch, low and in slow motion"], ["Foul [or dive?]", "Realistic falls: who was fouled and who threw himself down?"], ["Elbow [in the air!]", "Aerial duels, holding, pushing: you pick the card"]],
-  de: [["Jeder Kontakt [in 3D]", "Neue Kontakt-Kamera: jede Berührung bodennah in Zeitlupe"], ["Foul [oder Schwalbe?]", "Echte Stürze: wer wurde gefoult, wer hat sich fallen lassen?"], ["Ellbogen [in der Luft!]", "Kopfballduelle, Halten, Stoßen: du wählst die Karte"]],
-  es: [["Cada contacto [en 3D]", "Nueva cámara de contacto: el mínimo roce, a ras de suelo y a cámara lenta"], ["¿Falta [o piscinazo?]", "Caídas realistas: ¿quién recibió la falta y quién se tiró?"], ["¡Codazo [en el aire!]", "Duelos aéreos, agarrones y empujones: tú eliges la tarjeta"]],
+  tr: [["Yepyeni [gerçekçi 3D]", "Yeni oyuncular, dolu tribünler: her temas ağır çekimde"], ["Faul mü, [rol mü?]", "Gerçekçi düşüşler: kim gerçekten düştü, kim kendini attı?"], ["Havada [dirsek!]", "Hava topu, çekme, itme: kartın rengini sen seç"]],
+  en: [["All-new [realistic 3D]", "New players, packed stands: every contact in slow motion"], ["Foul [or dive?]", "Realistic falls: who was fouled and who threw himself down?"], ["Elbow [in the air!]", "Aerial duels, holding, pushing: you pick the card"]],
+  de: [["Neue [realistische 3D-Grafik]", "Neue Spieler, volle Tribünen: jeder Kontakt in Zeitlupe"], ["Foul [oder Schwalbe?]", "Echte Stürze: wer wurde gefoult, wer hat sich fallen lassen?"], ["Ellbogen [in der Luft!]", "Kopfballduelle, Halten, Stoßen: du wählst die Karte"]],
+  es: [["Nuevo [3D realista]", "Nuevos jugadores, gradas llenas: cada contacto a cámara lenta"], ["¿Falta [o piscinazo?]", "Caídas realistas: ¿quién recibió la falta y quién se tiró?"], ["¡Codazo [en el aire!]", "Duelos aéreos, agarrones y empujones: tú eliges la tarjeta"]],
 };
 const CAPS = Object.fromEntries(Object.entries(CAPS0).map(([l, c]) => [l, [H3D[l][0], H3D[l][1], c[1], H3D[l][2], c[2], c[3], c[4], c[0], c[7], c[5]]]));
 const DEV = { iphone: { w: 1290, h: 2796, scale: .9, top: 560, title: 128, sub: 46 }, ipad: { w: 2048, h: 2732, scale: .86, top: 520, title: 136, sub: 48 } };
 // her görselin kendi renk teması: [üst, alt, vurgu]
 const THEME = [['#0e5a2c','#02100a','#f6c62b'],['#7a1020','#14030a','#ffd84a'],['#123a7a','#050b1c','#f6c62b'],['#5a2aa8','#12052e','#ff8ae0'],['#0d4a72','#03101c','#6fd8ff'],['#6b4a08','#140d02','#ffd84a'],['#0d5c47','#03130e','#4ff0b0'],['#1d2b3a','#05080c','#f6c62b'],['#1f5222','#040f05','#b6f24a'],['#2a3550','#070a12','#f6c62b']];
-const NEW = { 0: 1, 1: 1, 3: 1 };
+const NEW = { 0: 1 };
 const NEWW = { tr: 'YENİ', en: 'NEW', de: 'NEU', es: 'NUEVO' };
 const FONT = 'file://' + path.join(ROOT, 'www', 'fonts');
 const hl = (t, c) => t.replace(/\[(.+?)\]/g, `<em style="color:${c}">$1</em>`);
