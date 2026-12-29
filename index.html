@@ -5571,7 +5571,7 @@ function r3Load(){
   (async()=>{ try{
     if(!window.THREE) await js('3d/three.min.js');
     if(!THREE.GLTFLoader) await js('3d/GLTFLoader.js');
-    const r=await fetch('3d/oyuncu.glb'); if(!r.ok) throw new Error('glb '+r.status); R3.glb=await r.arrayBuffer();
+    let r=null; try{ r=await fetch('3d/oyuncu2.glb'); if(!r.ok) r=null; }catch(e){ r=null; } if(r) R3.v2=true; else { r=await fetch('3d/oyuncu.glb'); if(!r.ok) throw new Error('glb '+r.status); } R3.glb=await r.arrayBuffer();
     const cv=document.createElement('canvas');
     const gl=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'high-performance'});
     gl.setPixelRatio(1); gl.setClearColor(0x000000,0); gl.outputEncoding=THREE.sRGBEncoding; gl.toneMapping=THREE.ACESFilmicToneMapping; gl.toneMappingExposure=1.18; gl.physicallyCorrectLights=false;
@@ -5586,6 +5586,29 @@ function r3Load(){
     for(let i=0;i<4;i++) R3.rigs.push(await r3Rig());   // ilk birkaçını önceden hazırla
     R3.ok=true;
   }catch(e){ R3.fail=true; console.warn('3D kapalı',e); } R3.busy=false; })();
+}
+
+// 1.32: Tek Sezon'daki dokulu oyuncu modeli (yüz, saç, kas detayları) — forma renkleri Refmania'nın renk alanlarından
+function r3KitMat2(C,U,map){
+  const m=new THREE.MeshStandardMaterial({map,roughness:.8,metalness:0,skinning:true});
+  m.onBeforeCompile=sh=>{
+    ['Shirt','Shorts','Socks','Skin','Hair','Boots','Trim'].forEach(n=>sh.uniforms['c'+n]={value:C[n.toLowerCase()]});
+    sh.uniforms.tNum=U.tNum; sh.uniforms.uNum=U.uNum;
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vB;').replace('#include <begin_vertex>','#include <begin_vertex>\nvB=position;');
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vB;uniform vec3 cShirt,cShorts,cSocks,cSkin,cHair,cBoots,cTrim;uniform sampler2D tNum;uniform float uNum;').replace('#include <map_fragment>',`#include <map_fragment>
+    {vec3 t=diffuseColor.rgb;float y=vB.y,ax=abs(vB.x);float lum=dot(t,vec3(.299,.587,.114));float mx=max(t.r,max(t.g,t.b)),mn=min(t.r,min(t.g,t.b));float sat=(mx-mn)/max(mx,.001);
+     float sh=clamp(lum/.62,.35,1.15);vec3 c=t;bool cloth=sat<.2&&lum>.16;vec3 hL=cHair*1.25;vec3 sL=cSkin;
+     if(y<.115&&lum<.12)c=cBoots*.6+t*.5;
+     else if(cloth&&y<.5)c=(y>.43?cTrim:cSocks)*sh;
+     else if(cloth&&y<.99&&y>.55)c=cShorts*sh;
+     else if(cloth&&y>=.99&&y<1.5){vec3 k=y>1.43&&ax<.12?cTrim*.9:cShirt;
+       vec2 nu=vec2(.5-vB.x/.30,(y-1.07)/.375);if(uNum>.5&&vB.z<-.06&&nu.x>0.&&nu.x<1.&&nu.y>0.&&nu.y<1.){vec4 nt=texture2D(tNum,nu);k=mix(k,nt.rgb,nt.a);}
+       c=k*sh;}
+     else if(y>1.62&&lum<.2&&!(t.r>t.b*1.6&&lum>.12)){c=hL*clamp(lum/.05,.5,2.2);}
+     else if(!cloth){c=t*sL/vec3(.644,.31,.227);}
+     diffuseColor.rgb=c;}`);
+  };
+  return m;
 }
 function r3KitMat(C,U){
   const m=new THREE.MeshStandardMaterial({roughness:.8,metalness:0,skinning:true});
@@ -5641,7 +5664,7 @@ function r3Rig(){
     const o=g.scene, wrap=new THREE.Group(); wrap.rotation.x=Math.PI/2; wrap.add(o);
     const C={shirt:new THREE.Color(),shorts:new THREE.Color(),socks:new THREE.Color(),skin:new THREE.Color(),hair:new THREE.Color(),boots:new THREE.Color(),trim:new THREE.Color()};
     const U={tNum:{value:null},uNum:{value:0}};
-    const B={}; o.traverse(m=>{ if(m.isSkinnedMesh){ r3Smooth(m.geometry); m.material=r3KitMat(C,U); m.frustumCulled=false; } if(m.isBone) B[m.name.replace('mixamorig','')]=m; });
+    const B={}; o.traverse(m=>{ if(m.isSkinnedMesh){ const map=m.material&&m.material.map; if(map){ map.encoding=THREE.sRGBEncoding; m.material=r3KitMat2(C,U,map); } else { r3Smooth(m.geometry); m.material=r3KitMat(C,U); } m.frustumCulled=false; } if(m.isBone) B[m.name.replace('mixamorig','')]=m; });
     const rest={}; for(const k in B) rest[k]=B[k].quaternion.clone();
     const H={wrap,o,B,rest,C,U,key:''}; wrap.visible=false; R3.scene.add(wrap); res(H);
   },rej));
@@ -5725,6 +5748,79 @@ function r3Draw(ctx,c,actors){
   return true;
 }
 
+
+// =====================================================
+//   1.32: TRİBÜN VE ÇİM (Tek Sezon görünümü) — binlerce tek tek kare yerine dokulu tribün:
+//   hem daha gerçekçi hem telefonda daha hafif. Çimde ince doku.
+// =====================================================
+const CRT={};
+function crowdTex(w,h,rows,seed,v){
+  const k=w+'x'+h+'_'+seed+'_'+v; if(CRT[k]) return CRT[k];
+  const cv=document.createElement('canvas'); cv.width=w; cv.height=h; const g=cv.getContext('2d'); const r=seeded(seed);
+  const shirts=['#d9dee4','#c2453f','#e6c24a','#3f70cf','#2c323b','#59636f','#f2f3f5','#b8342e','#2f5fb8','#7f8a96','#e7e2d6','#1f2329','#8e2a26','#d98a2b','#4a7d4f'];
+  const skins=['#e8c4a0','#d6a77e','#b98760','#8d5b3c','#f1d3b6'];
+  const hairs=['#1b1512','#2e2119','#4a3423','#6b4b2e','#14110f','#7a6a55'];
+  const rh=h/rows;
+  for(let i=0;i<rows;i++){ const y0=i*rh, sh=.55+.45*(i/rows); g.fillStyle=`rgb(${Math.round(30*sh)},${Math.round(34*sh)},${Math.round(42*sh)})`; g.fillRect(0,y0,w,rh); g.fillStyle='rgba(0,0,0,.35)'; g.fillRect(0,y0+rh-2,w,2); }
+  for(let i=0;i<rows;i++){
+    const y0=i*rh, pw=rh*.62; let x=r()*pw;
+    while(x<w){
+      if(r()<.06){ x+=pw*(1+r()*2); continue; } // boş koltuk
+      const bob=v&&r()<.35?-rh*.12:0, stand=r()<.08?-rh*.18:0;
+      const sc=shirts[Math.floor(r()*shirts.length)], sk=skins[Math.floor(r()*skins.length)], hr=hairs[Math.floor(r()*hairs.length)];
+      const bw=pw*(.78+r()*.2), by=y0+rh*.42+bob+stand;
+      g.fillStyle=sc; g.beginPath(); g.moveTo(x,by+rh*.58); g.lineTo(x+bw*.08,by+rh*.08); g.quadraticCurveTo(x+bw/2,by-rh*.04,x+bw*.92,by+rh*.08); g.lineTo(x+bw,by+rh*.58); g.fill();
+      g.fillStyle='rgba(0,0,0,.18)'; g.fillRect(x+bw*.5,by+rh*.1,bw*.5,rh*.48);
+      const hx=x+bw/2, hy=by-rh*.1, hr2=rh*.15;
+      g.fillStyle=sk; g.beginPath(); g.arc(hx,hy,hr2,0,7); g.fill();
+      g.fillStyle=hr; g.beginPath(); g.arc(hx,hy-hr2*.35,hr2*.95,Math.PI,0); g.fill();
+      if(v&&r()<.12){ g.fillStyle=sk; g.fillRect(x+(r()<.5?bw*.05:bw*.8),by-rh*.35,bw*.15,rh*.38); } // kol havada
+      if(r()<.015){ g.fillStyle=shirts[Math.floor(r()*4)+1]; g.fillRect(x,by-rh*.5,pw*2.4,rh*.42); g.fillStyle='rgba(255,255,255,.85)'; g.fillRect(x,by-rh*.32,pw*2.4,rh*.06); } // bayrak
+      x+=pw*(.92+r()*.25);
+    }
+  }
+  // stadyum ışığı: üst sıralar biraz karanlık, genel ton hafif kısık
+  const gr=g.createLinearGradient(0,0,0,h); gr.addColorStop(0,'rgba(4,8,16,.42)'); gr.addColorStop(.6,'rgba(4,8,16,.16)'); gr.addColorStop(1,'rgba(4,8,16,.06)'); g.fillStyle=gr; g.fillRect(0,0,w,h);
+  return (CRT[k]=cv);
+}
+// 3B dörtgene dokuyu, perspektif için küçük hücrelere bölüp afin dönüşümle bas
+function texQuad(ctx,c,img,A,B,D,nu,nv){
+  const iw=img.width, ih=img.height, pt=(u,v)=>P(c,[A[0]+(B[0]-A[0])*u+(D[0]-A[0])*v, A[1]+(B[1]-A[1])*u+(D[1]-A[1])*v, A[2]+(B[2]-A[2])*u+(D[2]-A[2])*v]);
+  const ok=q=>q&&isFinite(q[0])&&isFinite(q[1])&&q[2]>1;
+  const G=[]; for(let j=0;j<=nv;j++){ G[j]=[]; for(let i=0;i<=nu;i++) G[j][i]=pt(i/nu,j/nv); }
+  let drawn=0;
+  for(let j=0;j<nv;j++) for(let i=0;i<nu;i++){
+    const s00=G[j][i], s10=G[j][i+1], s01=G[j+1][i], s11=G[j+1][i+1]; if(!ok(s00)||!ok(s10)||!ok(s01)||!ok(s11)) continue;
+    const minx=Math.min(s00[0],s10[0],s01[0],s11[0]), maxx=Math.max(s00[0],s10[0],s01[0],s11[0]), miny=Math.min(s00[1],s10[1],s01[1],s11[1]), maxy=Math.max(s00[1],s10[1],s01[1],s11[1]);
+    if(maxx<0||minx>c.W||maxy<0||miny>c.H) continue;
+    const sx=i/nu*iw, sw=iw/nu, sy=(1-(j+1)/nv)*ih, sh=ih/nv;
+    ctx.save(); ctx.transform((s11[0]-s01[0])/sw,(s11[1]-s01[1])/sw,(s00[0]-s01[0])/sh,(s00[1]-s01[1])/sh,s01[0],s01[1]);
+    ctx.drawImage(img,sx,sy,sw,sh,-.6,-.6,sw+1.2,sh+1.2); ctx.restore(); drawn++;
+  }
+  return drawn;
+}
+function crowdStands(ctx,c,tw){
+  try{
+    if(!window.seeded) return false;
+    const v=(tw>>1)%2; // tezahürat: iki kare arasında hafif hareket
+    const back=crowdTex(2560,352,24,77,v), side=crowdTex(1280,256,19,91,v), near=crowdTex(2560,256,18,55,v);
+    texQuad(ctx,c,back,[-14,75,2.2],[119,75,2.2],[-14,100,19.7],10,3);
+    texQuad(ctx,c,side,[-8,-6,1.2],[-8,74,1.2],[-28,-6,15.2],6,3);
+    texQuad(ctx,c,side,[113,74,1.2],[113,-6,1.2],[133,74,15.2],6,3);
+    texQuad(ctx,c,near,[119,-7,1.2],[-14,-7,1.2],[119,-29,15],10,3);
+    return true;
+  }catch(e){ return false; }
+}
+let GRAIN=null;
+function grassGrain(ctx,c){
+  try{
+    if(!GRAIN){ const cv=document.createElement('canvas'); cv.width=cv.height=192; const g=cv.getContext('2d'); const r=seeded(5);
+      for(let i=0;i<5200;i++){ const x=r()*192, y=r()*192, l=r(); g.fillStyle=l<.5?`rgba(10,40,12,${.10+r()*.16})`:`rgba(170,215,120,${.05+r()*.09})`; g.fillRect(x,y,1+(r()<.3?1:0),1.5+r()*2.5); }
+      GRAIN=ctx.createPattern(cv,'repeat'); }
+    const q=[[-8,-6,0],[113,-6,0],[113,74,0],[-8,74,0]].map(p=>P(c,p)); if(!q.every(p=>p&&isFinite(p[0]))) return;
+    ctx.save(); ctx.beginPath(); q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.fillStyle=GRAIN; ctx.globalAlpha=.9; ctx.fill(); ctx.restore();
+  }catch(e){}
+}
 function drawWorld(ctx,c,o){
   const W=c.W,H=c.H;
   const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#04070c'); g.addColorStop(1,'#0a1510'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
@@ -5734,11 +5830,12 @@ function drawWorld(ctx,c,o){
   fillPoly(ctx,c,[[111,-8,0],[111,76,0],[135,76,18],[135,-8,18]],'#151c26');
   fillPoly(ctx,c,[[-18,-6,0],[123,-6,0],[123,-30,16],[-18,-30,16]],'#151c26');
   const tw=Math.floor((o.t||0)*3);
-  for(let i=0;i<CROWD.length;i++){ const p=CROWD[i]; const s=P(c,p); if(!s||s[2]<14||s[0]<-4||s[0]>W+4||s[1]<-4||s[1]>H+4) continue; const z=c.F/s[2]*.27; ctx.fillStyle=p[3]; ctx.fillRect(s[0]-z/2,s[1]-z*((i+tw)%23===0?1.5:1.25),z,z*1.3); }
+  if(!crowdStands(ctx,c,tw)) for(let i=0;i<CROWD.length;i++){ const p=CROWD[i]; const s=P(c,p); if(!s||s[2]<14||s[0]<-4||s[0]>W+4||s[1]<-4||s[1]>H+4) continue; const z=c.F/s[2]*.27; ctx.fillStyle=p[3]; ctx.fillRect(s[0]-z/2,s[1]-z*((i+tw)%23===0?1.5:1.25),z,z*1.3); }
   fillPoly(ctx,c,[[-26,72.6,0],[131,72.6,0],[131,74.2,1.9],[-26,74.2,1.9]],'#23282e');
   fillPoly(ctx,c,[[-18,74.2,1.9],[123,74.2,1.9],[123,74.4,2.2],[-18,74.4,2.2]],'#454b54');
   fillPoly(ctx,c,[[-8,-6,0],[113,-6,0],[113,74,0],[-8,74,0]],'#2f7a37');
   for(let i=0;i<20;i++){ const x0=i*105/20, x1=(i+1)*105/20; fillPoly(ctx,c,[[x0,0,0],[x1,0,0],[x1,68,0],[x0,68,0]], i%2?'#3a8a3f':'#43974a'); }
+  grassGrain(ctx,c);
   { const a=P(c,[52.5,68,0]), b=P(c,[52.5,0,0]); if(a&&b&&isFinite(a[1])&&isFinite(b[1])&&Math.abs(b[1]-a[1])>1){ const gl=ctx.createLinearGradient(0,a[1],0,b[1]); gl.addColorStop(0,'rgba(10,30,15,.28)'); gl.addColorStop(.6,'rgba(255,255,230,0)'); gl.addColorStop(1,'rgba(255,255,230,.05)'); ctx.save(); ctx.globalCompositeOperation='source-over'; ctx.fillStyle=gl; const q=[[-8,-6,0],[113,-6,0],[113,74,0],[-8,74,0]].map(p=>P(c,p)); if(q.every(Boolean)){ ctx.beginPath(); q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.fill(); } ctx.restore(); } }
   ctx.strokeStyle='rgba(245,248,244,.92)'; ctx.lineWidth=Math.max(1,c.F/700); ctx.beginPath(); for(const l of PITCH_LINES) segPath(ctx,c,l[0],l[1]); ctx.stroke();
   drawBoards(ctx,c,o.t||0);
@@ -8283,9 +8380,6 @@ async function rewarded(label,cb){
   AD_BUSY=false;
   try{ const why=String((NV()&&NV().rwWhy)||''); if(!ok) T('ad_rewarded_fail',{why}); else if(why==='fallback') T('ad_rewarded_fallback',{}); }catch(e){}
   if(ok){ cb(); noteRewardedWatched(); return; }
-  // 1.31: reklam ağı reklam veremediyse (oyuncunun suçu değil) ödül günde 3 kez yine verilir; reklamı yarıda kapatana verilmez
-  try{ const why=String((NV()&&NV().rwWhy)||''); const k='refmania_rwgift_'+new Date().toISOString().slice(0,10); const n=+(localStorage.getItem(k)||0);
-    if(why!=='closed'&&why!=='consent'&&n<3){ localStorage.setItem(k,String(n+1)); T('ad_rewarded_gift',{why:why.slice(0,40)}); toast('Şu an reklam bulunamadı, ödülün yine de verildi.'); cb(); return; } }catch(e){}
   toast('Reklam yarıda kapandı ya da şu an yüklenemedi. Biraz sonra tekrar dene.');
 }
 function adBtn(id,label,extra){
@@ -12483,7 +12577,12 @@ function firstMatchWatch(ms){
     if(!put()){ let n=0; const iv=setInterval(()=>{ if(put()||++n>40) clearInterval(iv); },100); }
     T('first_inc_view',{t:String(inc.type||'')});
   } }catch(e){} return x; });
-  w('confirmIncident',o=>function(){ try{ if(isFirst()) T('first_inc_done',{}); }catch(e){} return o.apply(this,arguments); });
+  w('confirmIncident',o=>function(){ try{ if(isFirst()) T('first_inc_done',{}); }catch(e){} const x=o.apply(this,arguments);
+    // 1.32: ilk maçta karar verildikten sonra boş 85 dakika bekletme — maç hızla sona akar, rapor açılır
+    try{ if(isFirst()&&!M.ffEnd){ M.ffEnd=true; M.schedule=(M.schedule||[]).filter(e=>e.kind==='inc'); let n=0;
+      const iv=setInterval(()=>{ try{ if(!M||M.done||++n>600){ clearInterval(iv); return; } if(M.modal||document.getElementById('decide')) return; clearInterval(iv);
+        const sp=S.settings.speed, sk=S.settings.skipOn; setSpeed(SKIP_SPD); S.settings.speed=sp; S.settings.skipOn=sk; try{ T('first_ff',{min:String(M.min||0)}); }catch(e){} }catch(e){ clearInterval(iv); } },300); } }catch(e){}
+    return x; });
   // nerede bırakıldı: maç sürerken uygulama arka plana atılırsa (çoğu zaman kapatma) dakika ve ekranı kaydet
   let leftAt=null;
   const leave=()=>{ try{ if(!M||M.auto||M.done) return; const key=M.fx&&M.fx.id; if(leftAt===key) return; leftAt=key;
