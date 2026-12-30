@@ -120,17 +120,14 @@ Y MÁS
 • Recompensas diarias, jefe semanal y Bestiario.
 
 El juego es gratis y se juega sin conexión. Incluye anuncios con recompensa opcionales y compras dentro de la app. El juego está en inglés y turco."""
-NEWS_ES="""¡Bienvenida de vuelta! Al volver ves el oro que tu campamento acumuló mientras no estabas: recógelo o duplícalo con un anuncio.
-Recompensa diaria de 7 días justo al abrir el juego; el día 7 trae equipo épico.
-Primeros minutos más rápidos: subes de nivel antes y tu primera victoria garantiza un objeto raro.
+NEWS_ES="""Nuevos efectos de batalla: anillo de energía del Tambor, gran explosión al caer los jefes, llegada del jefe con estallido de luz, cristales de hielo de Ayaz y llamas de Alaz, y luz de victoria.
+Nuevos marcos ornamentados para las ventanas.
 Mejoras de estabilidad y rendimiento."""
 
-NEWS={'tr':"""Hoş geldin penceresi: oyuna dönünce sen yokken obanda biriken altını gör, topla ya da reklamla 2 katını al.
-7 günlük giriş ödülü artık oyunu açar açmaz karşında; 7. gün Destan eşya.
-İlk dakikalar daha hızlı: ilk seviyeler çabuk geliyor, ilk zaferinde garanti Nadir eşya.
+NEWS={'tr':"""Yeni savaş efektleri: Davul enerji halkası, boss ölürken büyük patlama, boss gelişinde ışık patlaması, Ayaz buz kristalleri ve Alaz alevleri, zafer ışığı.
+Pencerelere yeni süslü çerçeveler.
 Kararlılık ve performans iyileştirmeleri.""",
-'en-US':"""Welcome back screen: see the gold your camp piled up while you were away, collect it or double it with an ad.
-7-day login rewards now greet you as soon as you open the game; day 7 brings Epic gear.
-Faster first minutes: early levels come quicker and your first victory guarantees a Rare item.
+'en-US':"""New battle effects: Drum energy ring, big blast when bosses fall, a burst of light as the boss arrives, Ayaz ice crystals and Alaz flames, and a victory glow.
+New ornate frames for windows.
 Stability and performance improvements."""}
 NEWS['en-GB']=NEWS['en-US'];NEWS['es-MX']=NEWS_ES
